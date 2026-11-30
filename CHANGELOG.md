@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.9 -->
-## [2.2.9](https://github.com/habitat-sh/habitat/tree/2.2.9) (2026-11-25)
+<!-- latest_release 2.2.10 -->
+## [2.2.10](https://github.com/habitat-sh/habitat/tree/2.2.10) (2026-11-30)
 
 #### Merged Pull Requests
-- revert changes made to install.ps1 to get windows arm from builder [#10690](https://github.com/habitat-sh/habitat/pull/10690) ([mwrock](https://github.com/mwrock))
+- Bump regex from 1.13.1 to 1.13.2 [#10691](https://github.com/habitat-sh/habitat/pull/10691) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Bump regex from 1.13.1 to 1.13.2 [#10691](https://github.com/habitat-sh/habitat/pull/10691) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.10 -->
 - revert changes made to install.ps1 to get windows arm from builder [#10690](https://github.com/habitat-sh/habitat/pull/10690) ([mwrock](https://github.com/mwrock)) <!-- 2.2.9 -->
 - Bump pin-project from 1.1.13 to 1.2.0 [#10685](https://github.com/habitat-sh/habitat/pull/10685) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.9 -->
 - Bump bytes from 1.12.1 to 1.12.2 [#10687](https://github.com/habitat-sh/habitat/pull/10687) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.9 -->
