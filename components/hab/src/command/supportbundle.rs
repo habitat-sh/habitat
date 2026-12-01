@@ -8,7 +8,7 @@ use crate::{common::ui::{Status,
                     os::net::hostname}};
 use flate2::{Compression,
              write::GzEncoder};
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use std::{env,
           fs::{self,
                File},
@@ -24,7 +24,7 @@ fn lookup_hostname() -> Result<String> {
 }
 
 pub fn start(ui: &mut UI) -> Result<()> {
-    let dt = Zoned::now();
+    let dt = ZonedDateTime::now();
     ui.status(Status::Generating, bundle_status(&dt))?;
     let host = match lookup_hostname() {
         Ok(host) => host,
@@ -63,11 +63,11 @@ pub fn start(ui: &mut UI) -> Result<()> {
     Ok(())
 }
 
-fn bundle_status(dt: &Zoned) -> String {
+fn bundle_status(dt: &ZonedDateTime) -> String {
     format!("New Support Bundle at {}", dt.strftime("%Y-%m-%d %H:%M:%S"))
 }
 
-fn bundle_filename(host: &str, dt: &Zoned) -> String {
+fn bundle_filename(host: &str, dt: &ZonedDateTime) -> String {
     format!("support-bundle-{}-{}.tar.gz",
             host,
             dt.strftime("%Y%m%d%H%M%S"))
@@ -79,7 +79,7 @@ mod tests {
 
     #[test]
     fn timestamp_bundle_uses_local_date_for_status_and_filename() {
-        let dt: Zoned = "2024-03-01T00:01:02.999+05:30[+05:30]".parse().unwrap();
+        let dt: ZonedDateTime = "2024-03-01T00:01:02.999+05:30[+05:30]".parse().unwrap();
         assert_eq!(bundle_status(&dt),
                    "New Support Bundle at 2024-03-01 00:01:02");
         assert_eq!(bundle_filename("node", &dt),
