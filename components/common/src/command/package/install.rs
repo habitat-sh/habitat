@@ -983,13 +983,14 @@ impl InstallTask<'_> {
         }
 
         let named_revision = artifact::artifact_signer(&artifact.path)?;
+        artifact::validate_signer_origin(&named_revision, &artifact_ident.origin)?;
 
         // If we don't have the key locally, fetch it from Builder
         if self.key_cache.public_signing_key(&named_revision).is_err() {
             self.fetch_origin_key(ui, &named_revision, token).await?;
         };
 
-        artifact::verify(&artifact.path, &self.key_cache)?;
+        artifact::verify(&artifact.path, &self.key_cache, &artifact_ident.origin)?;
 
         debug!("Verified {} signed by {}", ident, named_revision);
         Ok(())
