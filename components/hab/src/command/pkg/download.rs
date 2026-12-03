@@ -438,6 +438,10 @@ impl DownloadTask<'_> {
         // Once we have them, it's the natural time to verify.
         // Otherwise, it might make sense to take this fetch out of the verification code.
         let signer = artifact::artifact_signer(&artifact.path)?;
+        let _: habitat_core::origin::Origin = signer.name().parse()?;
+        if self.verify {
+            artifact::validate_signer_origin(&signer, &ident.origin)?;
+        }
 
         let cache = KeyCache::new(self.path_for_keys());
         cache.setup()?;
@@ -451,7 +455,7 @@ impl DownloadTask<'_> {
 
         if self.verify {
             ui.status(Status::Verifying, artifact.ident()?)?;
-            artifact::verify(&artifact.path, &cache)?;
+            artifact::verify(&artifact.path, &cache, &ident.origin)?;
             debug!("Verified {} for {} signed by {}", ident, target, signer);
         }
         Ok(())
