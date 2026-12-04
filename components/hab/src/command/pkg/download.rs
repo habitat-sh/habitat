@@ -439,9 +439,14 @@ impl DownloadTask<'_> {
         // Otherwise, it might make sense to take this fetch out of the verification code.
         let signer = artifact::artifact_signer(&artifact.path)?;
         let _: habitat_core::origin::Origin = signer.name().parse()?;
-        if self.verify {
+        let artifact_ident = if self.verify {
             artifact::validate_signer_origin(&signer, &ident.origin)?;
-        }
+            let artifact_ident = artifact.ident()?;
+            artifact::validate_signer_origin(&signer, &artifact_ident.origin)?;
+            Some(artifact_ident)
+        } else {
+            None
+        };
 
         let cache = KeyCache::new(self.path_for_keys());
         cache.setup()?;
@@ -453,9 +458,9 @@ impl DownloadTask<'_> {
                 .await?;
         };
 
-        if self.verify {
-            ui.status(Status::Verifying, artifact.ident()?)?;
-            artifact::verify(&artifact.path, &cache, &ident.origin)?;
+        if let Some(artifact_ident) = artifact_ident {
+            ui.status(Status::Verifying, &artifact_ident)?;
+            artifact::verify(&artifact.path, &cache, &artifact_ident.origin)?;
             debug!("Verified {} for {} signed by {}", ident, target, signer);
         }
         Ok(())
@@ -532,3 +537,71 @@ impl DownloadTask<'_> {
 }
 
 fn mk_perm_error(msg: String) -> Error { CoreError::PermissionFailed(msg).into() }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use habitat_common::ui::NullUi;
+    use std::{fs::{self,
+                   File},
+              io};
+
+    #[tokio::test]
+    async fn cached_download_verification_checks_requested_and_embedded_origins() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = KeyCache::new(dir.path().join("keys"));
+        cache.setup().unwrap();
+        let (_, acme_key) = cache.new_signing_pair(&"acme".parse().unwrap()).unwrap();
+        let (_, happy_key) = cache.new_signing_pair(&"happyhumans".parse().unwrap())
+                                  .unwrap();
+        let fixture =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+                                                 .join("core")
+                                                 .join("tests")
+                                                 .join("fixtures")
+                                                 .join("happyhumans-possums-8.1.\
+                                                        4-20160427165340-x86_64-linux.hart");
+        let payload = dir.path().join("payload.tar.xz");
+        io::copy(&mut artifact::get_archive_reader(fixture).unwrap(),
+                 &mut File::create(&payload).unwrap()).unwrap();
+
+        let mut task = DownloadTask { package_sets:         &[],
+                                      url:                  "http://localhost",
+                                      api_client:           Client::new("http://localhost",
+                                                                        "hab",
+                                                                        "test",
+                                                                        None).unwrap(),
+                                      token:                None,
+                                      download_path:        dir.path(),
+                                      verify:               true,
+                                      ignore_missing_seeds: false, };
+        fs::create_dir(task.path_for_artifact()).unwrap();
+        let target: PackageTarget = "x86_64-linux".parse().unwrap();
+        let acme: PackageIdent = "acme/possums/8.1.4/20160427165340".parse().unwrap();
+        let happy: PackageIdent = "happyhumans/possums/8.1.4/20160427165340".parse().unwrap();
+        let mut ui = NullUi::new();
+
+        let cached_acme = task.downloaded_artifact_path(&acme, target);
+        artifact::sign(&payload, &cached_acme, &acme_key).unwrap();
+        let error = task.get_downloaded_archive(&mut ui, &acme, target)
+                        .await
+                        .unwrap_err();
+        assert!(error.to_string().contains("does not match package origin"));
+
+        task.verify = false;
+        assert!(task.get_downloaded_archive(&mut ui, &acme, target)
+                    .await
+                    .is_ok());
+        task.verify = true;
+
+        artifact::sign(&payload, &cached_acme, &happy_key).unwrap();
+        assert!(task.get_downloaded_archive(&mut ui, &acme, target)
+                    .await
+                    .is_err());
+        let cached_happy = task.downloaded_artifact_path(&happy, target);
+        artifact::sign(&payload, &cached_happy, &happy_key).unwrap();
+        assert!(task.get_downloaded_archive(&mut ui, &happy, target)
+                    .await
+                    .is_ok());
+    }
+}
