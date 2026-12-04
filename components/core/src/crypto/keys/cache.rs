@@ -210,13 +210,13 @@ impl KeyCache {
     pub fn public_signing_key(&self,
                               named_revision: &NamedRevision)
                               -> Result<PublicOriginSigningKey> {
-        self.fetch_specific_revision::<PublicOriginSigningKey>(named_revision)
+        self.fetch_signing_revision::<PublicOriginSigningKey>(named_revision)
     }
 
     pub fn secret_signing_key(&self,
                               named_revision: &NamedRevision)
                               -> Result<SecretOriginSigningKey> {
-        self.fetch_specific_revision::<SecretOriginSigningKey>(named_revision)
+        self.fetch_signing_revision::<SecretOriginSigningKey>(named_revision)
     }
 
     pub fn user_public_encryption_key(&self,
@@ -295,6 +295,20 @@ impl KeyCache {
         } else {
             Err(Error::CryptoError(format!("Key not found in cache: {}", path_in_cache.display())))
         }
+    }
+
+    fn fetch_signing_revision<K>(&self, named_revision: &NamedRevision) -> Result<K>
+        where K: KeyFile + TryFrom<PathBuf, Error = Error>
+    {
+        let _: Origin = named_revision.name().parse()?;
+        let key = self.fetch_specific_revision::<K>(named_revision)?;
+        if key.named_revision() != named_revision {
+            return Err(Error::CryptoError(format!("Key identity mismatch: \
+                                                   expected {}, found {}",
+                                                  named_revision,
+                                                  key.named_revision())));
+        }
+        Ok(key)
     }
 
     ////////////////////////////////////////////////////////////////////////
@@ -395,6 +409,25 @@ mod tests {
         assert!(!paths.contains(&other.own_filename()));
         assert!(paths.contains(&k1.own_filename()));
         assert!(paths.contains(&k2.own_filename()));
+    }
+
+    #[test]
+    fn existing_ring_and_user_key_names_remain_usable() {
+        let (cache, _dir) = new_cache();
+        let ring = cache.new_ring_key("ring..name").unwrap();
+        assert_eq!(cache.latest_ring_key_revision("ring..name").unwrap(), ring);
+        let (public, secret) = cache.new_user_encryption_pair("user..name").unwrap();
+        assert_eq!(cache.latest_user_secret_key("user..name").unwrap(), secret);
+        assert_eq!(cache.user_public_encryption_key(public.named_revision())
+                        .unwrap(),
+                   public);
+    }
+
+    #[test]
+    fn service_key_generation_accepts_group_with_organization() {
+        let (cache, _dir) = new_cache();
+        assert!(cache.new_service_encryption_pair("org", "foo.default@bazcorp")
+                     .is_ok());
     }
 
     #[test]
