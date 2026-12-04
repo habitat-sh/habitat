@@ -409,11 +409,11 @@ mod tests {
 
         let (cache, dir) = new_cache();
         let origin = "acme".parse().unwrap();
-        let (public, secret) = cache.new_signing_pair(&origin).unwrap();
+        let (public, secret) = crate::crypto::keys::generate_signing_key_pair(&origin).unwrap();
         let dst = dir.path().join("signed.dat");
         sign(&fixture("signme.dat"), &dst, &secret).unwrap();
         let other_origin = "other".parse().unwrap();
-        let (other, _) = cache.new_signing_pair(&other_origin).unwrap();
+        let (other, _) = crate::crypto::keys::generate_signing_key_pair(&other_origin).unwrap();
         std::fs::write(cache.path_in_cache(&public), other.to_key_string()).unwrap();
 
         let error = verify(&dst, &cache, "acme").unwrap_err().to_string();
