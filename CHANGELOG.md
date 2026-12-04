@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.11 -->
-## [2.2.11](https://github.com/habitat-sh/habitat/tree/2.2.11) (2026-11-30)
+<!-- latest_release 2.2.12 -->
+## [2.2.12](https://github.com/habitat-sh/habitat/tree/2.2.12) (2026-12-04)
 
 #### Merged Pull Requests
-- Bump env_logger from 0.11.11 to 0.11.12 [#10692](https://github.com/habitat-sh/habitat/pull/10692) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- bump pin-project-lite [#10707](https://github.com/habitat-sh/habitat/pull/10707) ([mwrock](https://github.com/mwrock))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- bump pin-project-lite [#10707](https://github.com/habitat-sh/habitat/pull/10707) ([mwrock](https://github.com/mwrock)) <!-- 2.2.12 -->
 - Bump env_logger from 0.11.11 to 0.11.12 [#10692](https://github.com/habitat-sh/habitat/pull/10692) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.11 -->
 - Bump walkdir from 2.5.0 to 2.5.1 [#10694](https://github.com/habitat-sh/habitat/pull/10694) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.11 -->
 - Bump url from 2.5.8 to 2.5.9 [#10693](https://github.com/habitat-sh/habitat/pull/10693) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.11 -->
