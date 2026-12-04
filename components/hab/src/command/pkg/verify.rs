@@ -5,16 +5,26 @@ use crate::{common::ui::{Status,
 use habitat_core::{crypto::{artifact,
                             keys::KeyCache},
                    package::PackageArchive};
-use std::path::Path;
+use std::{io::Read,
+          path::Path};
 
 pub fn start(ui: &mut UI, src: &Path, key_cache: &KeyCache) -> Result<()> {
     ui.begin(format!("Verifying artifact {}", src.display()))?;
     let signer = artifact::artifact_signer(src)?;
     let (name_with_rev, hash) = artifact::verify(src, key_cache, signer.name())?;
-    let origin = PackageArchive::new(src)?.ident()?.origin;
-    artifact::validate_signer_origin(&name_with_rev, &origin)?;
+    let mut prefix = Vec::new();
+    artifact::get_archive_reader(src)?.take(6)
+                                      .read_to_end(&mut prefix)?;
+    let verification = if prefix == b"\xfd7zXZ\0" {
+        let origin = PackageArchive::new(src)?.ident()?.origin;
+        artifact::validate_signer_origin(&name_with_rev, &origin)?;
+        ""
+    } else {
+        " (signature only; not a package)"
+    };
     ui.status(Status::Verified,
-              format!("checksum {} signed with {}", hash, name_with_rev))?;
+              format!("checksum {} signed with {}{}",
+                      hash, name_with_rev, verification))?;
     ui.end(format!("Verified artifact {}.", src.display()))?;
     Ok(())
 }
@@ -71,5 +81,36 @@ mod tests {
 
         artifact::sign(&payload, &signed, &happy_key).unwrap();
         assert!(start(&mut UI::with_sinks(), &signed, &cache).is_ok());
+    }
+
+    #[test]
+    fn signed_files_manifest_verifies_without_package_metadata() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = KeyCache::new(dir.path().join("keys"));
+        cache.setup().unwrap();
+        let (_, secret) = cache.new_signing_pair(&"acme".parse().unwrap()).unwrap();
+        let manifest = dir.path().join("manifest");
+        fs::write(&manifest, b"0123456789abcdef  bin/example\n").unwrap();
+        let signed = dir.path().join("FILES");
+        artifact::sign(&manifest, &signed, &secret).unwrap();
+        assert!(start(&mut UI::with_sinks(), &signed, &cache).is_ok());
+
+        let mut bytes = fs::read(&signed).unwrap();
+        *bytes.last_mut().unwrap() ^= 1;
+        fs::write(&signed, bytes).unwrap();
+        assert!(start(&mut UI::with_sinks(), &signed, &cache).is_err());
+    }
+
+    #[test]
+    fn signed_malformed_xz_is_not_treated_as_a_manifest() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = KeyCache::new(dir.path().join("keys"));
+        cache.setup().unwrap();
+        let (_, secret) = cache.new_signing_pair(&"acme".parse().unwrap()).unwrap();
+        let payload = dir.path().join("payload");
+        fs::write(&payload, b"\xfd7zXZ\0invalid").unwrap();
+        let signed = dir.path().join("package.hart");
+        artifact::sign(&payload, &signed, &secret).unwrap();
+        assert!(start(&mut UI::with_sinks(), &signed, &cache).is_err());
     }
 }
