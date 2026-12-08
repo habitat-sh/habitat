@@ -8,14 +8,12 @@ BeforeAll {
     function Get-NginxServerHeader($Timeout = 30) {
         $deadline = (Get-Date).AddSeconds($Timeout)
         while ($true) {
+            # A 403 is expected because nginx is not running any sites
             try {
                 return [string](Invoke-WebRequest "http://127.0.0.1" -UseBasicParsing).Headers.Server
-            }
-            # This will error with a 403 because nginx is not running any sites
-            catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+            } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
                 return [string]$_.Exception.Response.Headers.Server
-            }
-            catch [System.Net.Http.HttpRequestException] {
+            } catch [System.Net.Http.HttpRequestException] {
                 if ((Get-Date) -ge $deadline) { throw }
                 Start-Sleep -Milliseconds 500
             }
