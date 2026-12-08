@@ -25,6 +25,9 @@ fn run_promotion(flags: &[&str], status: &str, body: &str) -> PromoteRun {
         loop {
             match listener.accept() {
                 Ok((mut stream, _)) => {
+                    // On Windows, accepted sockets inherit the listener's non-blocking mode,
+                    // which makes reads fail with WouldBlock before the request arrives.
+                    stream.set_nonblocking(false).unwrap();
                     stream.set_read_timeout(Some(Duration::from_secs(5)))
                           .unwrap();
                     let mut request = Vec::new();
