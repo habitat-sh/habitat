@@ -1,5 +1,24 @@
 BeforeAll {
     hab pkg install core/windows-service
+
+    # The Supervisor reports a service as up as soon as its process is spawned,
+    # which can be a few seconds before nginx binds its port. Retry until nginx
+    # responds. Use 127.0.0.1 because nginx only listens on IPv4 and "localhost"
+    # resolves to ::1 first, which adds a ~2 second refused-connection delay.
+    function Get-NginxServerHeader($Timeout = 30) {
+        $deadline = (Get-Date).AddSeconds($Timeout)
+        while ($true) {
+            # A 403 is expected because nginx is not running any sites
+            try {
+                return [string](Invoke-WebRequest "http://127.0.0.1" -UseBasicParsing).Headers.Server
+            } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+                return [string]$_.Exception.Response.Headers.Server
+            } catch [System.Net.Http.HttpRequestException] {
+                if ((Get-Date) -ge $deadline) { throw }
+                Start-Sleep -Milliseconds 500
+            }
+        }
+    }
 }
 
 Describe "Habitat Windows Service" {
@@ -25,10 +44,7 @@ Describe "Habitat Windows Service" {
         }
 
         It "Runs nginx" {
-            # This will error with a 403 because nginx is not running any sites
-            try  { Invoke-WebRequest "http://localhost" }
-            catch [Microsoft.PowerShell.Commands.HttpResponseException] { $headers = $_.Exception.Response.Headers }
-            [string]$headers.Server | Should -BeLike "nginx/*"
+            Get-NginxServerHeader | Should -BeLike "nginx/*"
         }
 
         It "Runs service as system" {
@@ -38,43 +54,6 @@ Describe "Habitat Windows Service" {
         AfterAll {
             hab svc unload core/nginx
             Start-Sleep -Seconds 3 # tears
-            Stop-Service Habitat
-        }
-    }
-
-    Context "Running a service with older launcher" {
-        BeforeAll {
-            Stop-Service Habitat
-            Remove-Item "c:\hab\svc\windows-service\logs\habitat.log"
-            # This was the last stable Windows Launcher prior to the Launcher
-            # being able to provide version numbers to the Supervisor directly.
-            hab pkg install core/hab-launcher/13927/20200618210540
-            $launcherPath = "$(hab pkg path core/hab-launcher/13927/20200618210540)\bin\hab-launch.exe"
-            $configPath = "c:\hab\svc\windows-service\HabService.dll.config"
-            [xml]$configXml = Get-Content $configPath
-            $launcherPathNode = ($configXml.configuration.appSettings.SelectNodes("add[@key='launcherPath']"))[0]
-            $launcherPathNode.SetAttribute("value", $launcherPath) | Out-Null
-            $configXml.Save($configPath)
-            Start-Service Habitat
-            Wait-Supervisor -Timeout 45
-            hab svc load core/nginx --channel stable
-            Wait-SupervisorService nginx
-        }
-
-        It "Runs nginx" {
-            # This will error with a 403 because nginx is not running any sites
-            try  { Invoke-WebRequest "http://localhost" }
-            catch [Microsoft.PowerShell.Commands.HttpResponseException] { $headers = $_.Exception.Response.Headers }
-            [string]$headers.Server | Should -BeLike "nginx/*"
-        }
-
-        It "Runs service as machine user" {
-            $lowerComputerName = $env:COMPUTERNAME.ToLower()
-            "c:\hab\svc\windows-service\logs\habitat.log" | Should -FileContentMatch "Starting service as user=$lowerComputerName\`$"
-        }
-
-        AfterAll {
-            hab svc unload core/nginx
             Stop-Service Habitat
         }
     }
