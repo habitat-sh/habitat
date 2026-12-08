@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.17 -->
-## [2.2.17](https://github.com/habitat-sh/habitat/tree/2.2.17) (2026-12-08)
+<!-- latest_release 2.2.18 -->
+## [2.2.18](https://github.com/habitat-sh/habitat/tree/2.2.18) (2026-12-08)
 
 #### Merged Pull Requests
-- Bump actix-web from 4.20.0 to 4.21.0 [#10716](https://github.com/habitat-sh/habitat/pull/10716) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Update core deps for sbom and harden a e2e test [#10717](https://github.com/habitat-sh/habitat/pull/10717) ([mwrock](https://github.com/mwrock))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Update core deps for sbom and harden a e2e test [#10717](https://github.com/habitat-sh/habitat/pull/10717) ([mwrock](https://github.com/mwrock)) <!-- 2.2.18 -->
 - Bump actix-web from 4.20.0 to 4.21.0 [#10716](https://github.com/habitat-sh/habitat/pull/10716) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.17 -->
 - Bump aws-config from 1.13.2 to 1.13.4 [#10713](https://github.com/habitat-sh/habitat/pull/10713) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.17 -->
 - Bump cc from 1.12.0 to 1.13.0 [#10715](https://github.com/habitat-sh/habitat/pull/10715) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.16 -->
