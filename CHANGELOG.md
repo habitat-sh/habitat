@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.15 -->
-## [2.2.15](https://github.com/habitat-sh/habitat/tree/2.2.15) (2026-12-08)
+<!-- latest_release 2.2.16 -->
+## [2.2.16](https://github.com/habitat-sh/habitat/tree/2.2.16) (2026-12-08)
 
 #### Merged Pull Requests
-- fix intermittent test failures in ci [#10712](https://github.com/habitat-sh/habitat/pull/10712) ([mwrock](https://github.com/mwrock))
+- Bump cc from 1.12.0 to 1.13.0 [#10715](https://github.com/habitat-sh/habitat/pull/10715) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Bump cc from 1.12.0 to 1.13.0 [#10715](https://github.com/habitat-sh/habitat/pull/10715) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.16 -->
 - fix intermittent test failures in ci [#10712](https://github.com/habitat-sh/habitat/pull/10712) ([mwrock](https://github.com/mwrock)) <!-- 2.2.15 -->
 - Bump jiff from 1.0.3 to 1.1.0 [#10711](https://github.com/habitat-sh/habitat/pull/10711) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.14 -->
 - Bump rustls from 0.23.46 to 0.23.48 [#10709](https://github.com/habitat-sh/habitat/pull/10709) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.13 -->
