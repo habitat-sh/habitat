@@ -573,9 +573,17 @@ mod tests {
             client.exec_hook("tg11", &pkg().await, None::<String>)
                   .unwrap()
         };
-        let handle = process::handle_from_pid(pid).expect("unable to get handle to pipe server");
-        unsafe {
-            synchapi::WaitForSingleObject(handle, 500);
+        // The server polls for connections every 300ms and must then tear down the
+        // PowerShell runtime, which can be slow on a loaded CI host, so allow ample time.
+        // A missing handle means the process has already exited.
+        if let Some(handle) = process::handle_from_pid(pid) {
+            let wait_result = unsafe { synchapi::WaitForSingleObject(handle, 30_000) };
+            unsafe {
+                handleapi::CloseHandle(handle);
+            }
+            assert_eq!(wait_result,
+                       winbase::WAIT_OBJECT_0,
+                       "pipe server {pid} did not exit after client was dropped");
         }
 
         assert!(!process::is_alive(pid));
