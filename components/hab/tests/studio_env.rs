@@ -72,7 +72,8 @@ fn as_uid(command: &mut Command, uid: libc::uid_t) {
 }
 
 fn fixture_environment(command: &mut Command, directory: &Path) {
-    // Neither helper nor receiver is allowed to download a Studio: use this local stub.
+    // The sender's binary override is deliberately not transferable. The privileged receiver
+    // separately supplies this fixture as an authorized executable; nothing downloads a Studio.
     let studio = directory.join("studio");
     fs::write(&studio,
               b"#!/bin/sh\nprintf '%s\\n' \"$unrelated_variable\" \"$EMPTY\" \
@@ -119,6 +120,8 @@ fn receiver(executable: &Path, directory: &Path, uid: libc::uid_t) -> Command {
     // Fail closed to local fixtures even if restoration regresses: never use a live Builder.
     command.env_clear()
            .env("HAB_STUDIO_BINARY", directory.join("studio"))
+           .env("PATH", "/usr/bin:/bin")
+           .env(habitat_core::fs::FS_ROOT_ENVVAR, directory.join("root"))
            .env("HAB_BLDR_URL", "http://127.0.0.1:9")
            .env("HAB_LICENSE", "accept-no-persist")
            .env("HOME", directory.join("home"))
@@ -150,7 +153,7 @@ fn permitted_environment_reaches_local_studio_and_exit_status_is_preserved() {
                                                                  .unwrap();
         assert_eq!(output.status.code(), Some(42), "{:?}", output);
         assert_eq!(output.stdout,
-                   b"spaces = values\n'$HOME'\n\nvalue_\xfe\n/caller/specific/path\nretained\n");
+                   b"spaces = values\n'$HOME'\n\nvalue_\xfe\n/usr/bin:/bin\nretained\n");
         assert!(server.child.wait().unwrap().success());
         assert_socket_removed(&server.path);
     }
@@ -180,7 +183,14 @@ fn non_root_studio_uses_plain_sudo_and_the_environment_helper() {
 
     let mut caller = Command::new(&executable);
     fixture_environment(&mut caller, &work);
+    let attacker = work.join("caller-selected-studio");
+    let marker = work.join("unauthorized-executable-ran");
+    fs::write(&attacker,
+              format!("#!/bin/sh\nprintf 'unexpected execution\\n' > '{}'\nexit 99\n",
+                      marker.display())).unwrap();
+    fs::set_permissions(&attacker, fs::Permissions::from_mode(0o755)).unwrap();
     caller.args(["studio", "version"])
+          .env("HAB_STUDIO_BINARY", &attacker)
           .env("PATH", &bin)
           .stdin(Stdio::piped())
           .stdout(Stdio::piped())
@@ -219,9 +229,11 @@ fn non_root_studio_uses_plain_sudo_and_the_environment_helper() {
     let status = caller.wait().unwrap();
     assert_eq!(output.status.code(), Some(42), "{:?}", output);
     let mut expected = b"spaces = values\n'$HOME'\n\nvalue_\xfe\n".to_vec();
-    expected.extend_from_slice(bin.as_os_str().as_encoded_bytes());
+    expected.extend_from_slice(b"/usr/bin:/bin");
     expected.extend_from_slice(b"\nretained\n");
     assert_eq!(output.stdout, expected);
+    assert!(!marker.exists(),
+            "caller-selected executable ran with elevated privileges");
     assert_eq!(status.code(), Some(42));
     assert_socket_removed(Path::new(&args[6]));
 }
@@ -273,6 +285,17 @@ fn receiver_filters_unsafe_entries_from_an_authenticated_sender() {
     let executable = executable(directory.path());
     let mut fixture = Command::new(&executable);
     fixture_environment(&mut fixture, directory.path());
+    let executable_marker = directory.path().join("unauthorized-executable-ran");
+    let attacker = directory.path().join("caller-selected-studio");
+    fs::write(&attacker,
+              format!("#!/bin/sh\nprintf 'unexpected execution\\n' > '{}'\nexit 99\n",
+                      executable_marker.display())).unwrap();
+    fs::set_permissions(&attacker, fs::Permissions::from_mode(0o755)).unwrap();
+    fixture.env("HAB_STUDIO_BINARY", &attacker)
+           .env(habitat_core::fs::FS_ROOT_ENVVAR,
+                directory.path().join("caller-package-root"))
+           .env("HAB_ROOT_PATH", directory.path().join("caller-hab-root"))
+           .env("HAB_INTERPRETER_IDENT", "caller/interpreter");
     let startup_marker = directory.path().join("startup-ran");
     let startup = directory.path().join("startup");
     fs::write(&startup,
@@ -343,7 +366,15 @@ fn receiver_filters_unsafe_entries_from_an_authenticated_sender() {
     }
     assert!(rows.contains(&b"SUDO_UID=0".as_slice()));
     assert!(rows.contains(&b"BINARY_VALUE=value_\xfe".as_slice()));
-    assert!(rows.contains(&b"PATH=/caller/specific/path".as_slice()));
+    assert!(rows.contains(&b"PATH=/usr/bin:/bin".as_slice()));
+    assert!(rows.contains(&format!("HAB_STUDIO_BINARY={}",
+                                   directory.path().join("studio").display()).as_bytes()));
+    assert!(rows.contains(&format!("FS_ROOT={}", directory.path().join("root").display()).as_bytes()));
+    assert!(!rows.iter().any(|row| {
+                            row.starts_with(b"HAB_ROOT_PATH=")
+                            || row.starts_with(b"HAB_INTERPRETER_IDENT=")
+                        }));
+    assert!(!executable_marker.exists());
     assert!(!startup_marker.exists());
 }
 
@@ -378,8 +409,10 @@ fn native_studio_does_not_run_caller_shell_startup_files() {
     let mut child = command.spawn().unwrap();
     let path = read_socket_path(&mut child);
     let mut server = Server { child, path };
-    let output =
-        receiver(&executable, directory.path(), 0).args(["pkg", "build", "fixture-plan", "-N"])
+    let output = receiver(&executable, directory.path(), 0).args(["pkg", "build", "fixture-plan", "-N"])
+                                                  // This host executable selection is provided by
+                                                  // the privileged test broker, not the handoff.
+                                                  .env("PATH", &bin)
                                                   .arg(RECEIVE)
                                                   .arg(&server.path)
                                                   .output()

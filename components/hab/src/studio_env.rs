@@ -209,9 +209,11 @@ fn receive_environment(path: &Path) -> io::Result<Environment> {
 }
 
 /// Built-in transfer policy: retain ordinary application variables, but never reintroduce
-/// loader paths/options, shell initialization, exported functions, or interpreter startup hooks.
-/// The categories follow sudo's default env_delete policy, with sudo's own metadata protected
-/// as well: https://github.com/sudo-project/sudo/blob/main/plugins/sudoers/env.c
+/// loader paths/options, shell initialization, exported functions, interpreter startup hooks,
+/// or caller-selected host executables/package roots. Keep sudo's authorized values instead.
+/// Loader/shell categories follow sudo's default env_delete policy; application executable
+/// selectors and sudo's own metadata are additionally protected here:
+/// https://github.com/sudo-project/sudo/blob/main/plugins/sudoers/env.c
 /// This deliberately does not claim to reproduce a host's configurable sudoers policy.
 fn transferable(key: &OsStr, value: &OsStr) -> bool {
     const PREFIXES: &[&[u8]] = &[b"LD_",
@@ -273,10 +275,15 @@ fn transferable(key: &OsStr, value: &OsStr) -> bool {
                               b"RUBYOPT",
                               b"NODE_OPTIONS",
                               b"NODE_PATH",
-                              b"GIT_SSH_COMMAND"];
+                              b"GIT_SSH_COMMAND",
+                              b"PATH",
+                              b"FS_ROOT",
+                              b"HAB_ROOT_PATH",
+                              b"HAB_INTERPRETER_IDENT"];
     let key = key.as_bytes();
     !PREFIXES.iter().any(|prefix| key.starts_with(prefix))
     && !NAMES.contains(&key)
+    && !(key.starts_with(b"HAB_") && key.ends_with(b"_BINARY"))
     && !value.as_bytes().starts_with(b"()")
 }
 
@@ -531,8 +538,7 @@ mod tests {
                     "CERT_PATH",
                     "SSL_CERT_FILE",
                     "http_proxy",
-                    "unrelated_variable",
-                    "PATH"]
+                    "unrelated_variable"]
         {
             assert!(transferable(OsStr::new(key), OsStr::new("ordinary value")),
                     "{key}");
@@ -541,8 +547,29 @@ mod tests {
     }
 
     #[test]
+    fn transfer_policy_rejects_host_executable_and_package_root_overrides() {
+        for key in ["HAB_STUDIO_BINARY",
+                    "HAB_SUP_BINARY",
+                    "HAB_LAUNCH_BINARY",
+                    "HAB_PKG_EXPORT_CONTAINER_BINARY",
+                    "HAB_PKG_EXPORT_TAR_BINARY",
+                    "HAB_FUTURE_TOOL_BINARY",
+                    "HAB_INTERPRETER_IDENT",
+                    "PATH",
+                    "FS_ROOT",
+                    "HAB_ROOT_PATH"]
+        {
+            assert!(!transferable(OsStr::new(key), OsStr::new("/caller/controlled")),
+                    "{key}");
+        }
+        assert!(transferable(OsStr::new("HAB_ORIGIN"), OsStr::new("test")));
+        assert!(transferable(OsStr::new("unrelated_variable"), OsStr::new("value")));
+    }
+
+    #[test]
     fn sudo_arguments_keep_existing_command_prefix_rules_matching() {
         for (command, pattern) in [(&["studio", "enter"][..], "/path/to/hab studio *"),
+                                   (&["studio", "version"][..], "/path/to/hab studio version *"),
                                    (&["pkg", "build", "plan"][..], "/path/to/hab pkg build *")]
         {
             let args = sudo_args("/path/to/hab".into(),
