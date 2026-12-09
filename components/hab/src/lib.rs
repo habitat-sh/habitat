@@ -8,7 +8,11 @@ use habitat_sup_protocol as protocol;
 
 mod cli_v4;
 
-pub use cli_v4::cli_driver;
+pub use cli_v4::{cli_driver,
+                 cli_driver_with_args};
+
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+pub mod studio_env;
 
 pub use cli_v4::{sup::sup_run::SupRunOptions,
                  utils::shared_load_cli_to_ctl};

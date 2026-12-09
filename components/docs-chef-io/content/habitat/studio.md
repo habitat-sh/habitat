@@ -24,6 +24,26 @@ In order to explain why that is, so that there is a common starting point, my go
 
 {{< readfile file="content/habitat/reusable/md/habitat_studio_overview.md" >}}
 
+## Environment and sudo
+
+On Linux and macOS, when Studio requires elevated privileges, `hab studio` re-runs
+`hab` through `sudo`. Non-root users still need their usual permission to run
+Habitat through sudo and may receive a password prompt.
+
+Habitat automatically transfers the caller's full environment to the elevated
+process, including variables outside `HAB_*` and the caller's PATH. It restores
+these values before reading configuration or starting Studio. This works without
+sudo's `-E` or `--preserve-env` options and without an additional sudoers rule.
+
+Environment values are transferred in memory over a private Unix socket, rather
+than being placed in command arguments or saved to a file. A short-lived helper
+checks the elevated process's identity and exits after the transfer. The elevated
+process verifies that the helper belongs to the original sudo caller. The socket
+is removed after the transfer or if sudo exits before connecting.
+
+Commands that run without elevation retain their existing environment and do not
+use the handoff.
+
 ## Customizing Studio
 
 When you enter a Studio, Chef Habitat will attempt to locate `/src/.studiorc` on Linux or `/src/studio_profile.ps1` on Windows and source it.

@@ -179,10 +179,10 @@ mod inner {
 
     pub async fn start(ui: &mut UI, args: &[OsString]) -> Result<()> {
         if is_native_studio(args) {
-            rerun_with_sudo_if_needed(ui, args, true)?;
+            rerun_with_sudo_if_needed(ui, args)?;
             native::start_native_studio(ui, args)
         } else {
-            rerun_with_sudo_if_needed(ui, args, false)?;
+            rerun_with_sudo_if_needed(ui, args)?;
             if is_docker_studio(args) {
                 docker::start_docker_studio(ui, args)
             } else {
@@ -254,10 +254,7 @@ mod inner {
         Ok(docker_members.is_some_and(|d| d.contains(&current_user)))
     }
 
-    fn rerun_with_sudo_if_needed(ui: &mut UI,
-                                 args: &[OsString],
-                                 preserve_path: bool)
-                                 -> Result<()> {
+    fn rerun_with_sudo_if_needed(ui: &mut UI, args: &[OsString]) -> Result<()> {
         // If I have root permissions or if I am executing a docker studio
         // and have the appropriate group - early return, we are done.
         if am_i_root() || (is_docker_studio(args) && has_docker_group()?) {
@@ -267,13 +264,13 @@ mod inner {
         // Otherwise we will try to re-run this program using `sudo`
         match find_command(SUDO_CMD) {
             Some(sudo_prog) => {
+                let environment = crate::studio_env::start_server()?;
                 let mut args: Vec<OsString> = vec!["-p".into(),
                                                    "[sudo hab-studio] password for %u: ".into(),
-                                                   "-E".into(),];
-                if preserve_path {
-                    args.push("--preserve-env=PATH".into());
-                }
-                args.append(&mut env::args_os().collect());
+                                                   env::current_exe()?.into(),
+                                                   crate::studio_env::RECEIVE_ARG.into(),
+                                                   environment.socket_path().into()];
+                args.extend(env::args_os().skip(1));
                 process::become_command(sudo_prog, &args)?;
                 Ok(())
             }
