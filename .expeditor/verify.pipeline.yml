@@ -111,6 +111,8 @@ steps:
       executor:
         docker:
           privileged: true
+          # Privileged capabilities are for the tests; Cargo runs as the CI account.
+          user: "buildkite-agent"
     timeout_in_minutes: 20
     retry:
       automatic:

@@ -25,7 +25,9 @@ workspace-wide ignored-test runs, including the non-root Linux jobs. The two
 unprivileged cases remain part of the normal test suite.
 
 The dedicated **privileged Studio environment** Buildkite step uses
-`scripts/verify/run_privileged_studio_test.sh`. It prepares the existing Linux
+`scripts/verify/run_privileged_studio_test.sh`. Its Docker executor explicitly
+selects the `buildkite-agent` user; privileged container mode does not select the
+process user. The runner prepares the existing Linux
 Rust test dependencies, compiles only the Studio integration-test target as the
 CI user with `privileged-tests`, selects the executable from Cargo's JSON output,
 and runs that executable through `sudo -n` with `--ignored`. Cargo itself does not
