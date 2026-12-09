@@ -30,10 +30,21 @@ On Linux and macOS, when Studio requires elevated privileges, `hab studio` re-ru
 `hab` through `sudo`. Non-root users still need their usual permission to run
 Habitat through sudo and may receive a password prompt.
 
-Habitat automatically transfers the caller's full environment to the elevated
-process, including variables outside `HAB_*` and the caller's PATH. It restores
-these values before reading configuration or starting Studio. This works without
-sudo's `-E` or `--preserve-env` options and without an additional sudoers rule.
+Habitat automatically transfers ordinary caller environment variables to the
+elevated process, including variables outside `HAB_*` and the caller's PATH. It
+excludes loader configuration (`LD_*`, `DYLD_*`, and related paths), shell startup
+controls such as `BASH_ENV`, `ENV`, and `SHELLOPTS`, exported shell functions, and
+interpreter startup hooks such as `PYTHONPATH`, `PERL5OPT`, and `NODE_OPTIONS`.
+Caller values also cannot replace sudo's `SUDO_*` metadata. This built-in policy
+is enforced by the receiver and does not reproduce site-specific sudoers filters.
+Permitted values are restored before reading configuration or starting Studio,
+without sudo's `-E` or `--preserve-env` options.
+
+The original command prefix is retained when invoking sudo. Existing rules such
+as `/path/to/hab studio *` or `/path/to/hab pkg build *` continue to match. The
+private arguments `--internal-studio-env <socket>` are appended to that command;
+rules permitting only an exact argument list must be updated to allow this
+suffix. Habitat does not edit sudoers.
 
 Environment values are transferred in memory over a private Unix socket, rather
 than being placed in command arguments or saved to a file. A short-lived helper

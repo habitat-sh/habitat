@@ -11,6 +11,7 @@ fn main() {
     let args = match hab::studio_env::prepare(args) {
         Ok(Some(invocation)) => {
             for (key, value) in invocation.environment {
+                // prepare enforces the transfer policy on the receiving side before returning.
                 // SAFETY: this is before creating the Tokio runtime, logger, or any threads.
                 unsafe { std::env::set_var(key, value) };
             }

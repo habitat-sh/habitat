@@ -59,25 +59,45 @@ pub fn prepare(args: Vec<OsString>) -> io::Result<Option<Invocation>> {
             serve_environment(parent)?;
             Ok(None)
         }
-        Some(RECEIVE_ARG) => {
-            // This entrypoint is only for a Studio elevation, not arbitrary CLI commands.
-            let command = args.get(3..).unwrap_or_default();
-            if !(command.first().is_some_and(|arg| arg == "studio")
-                 || (command.first().is_some_and(|arg| arg == "pkg")
-                     && command.get(1).is_some_and(|arg| arg == "build")))
-            {
-                return Err(invalid("Invalid elevated Studio invocation"));
-            }
-            let environment = receive_environment(Path::new(&args[2]))?;
-            let args = std::iter::once(args[0].clone()).chain(command.iter().cloned())
-                                                       .collect();
-            Ok(Some(Invocation { args, environment }))
-        }
         _ => {
-            Ok(Some(Invocation { args,
-                                 environment: Vec::new() }))
+            // Keep the original command prefix for argument-restricted sudoers entries such
+            // as `hab studio *`. Strip only our private trailing pair before CLI parsing.
+            let trailer = args.len()
+                              .checked_sub(2)
+                              .filter(|position| *position > 0 && args[*position] == RECEIVE_ARG);
+            if let Some(position) = trailer {
+                let command = &args[1..position];
+                if !(command.first().is_some_and(|arg| arg == "studio")
+                     || (command.first().is_some_and(|arg| arg == "pkg")
+                         && command.get(1).is_some_and(|arg| arg == "build")))
+                {
+                    return Err(invalid("Invalid elevated Studio invocation"));
+                }
+                let environment = receive_environment(Path::new(&args[position + 1]))?;
+                let mut args = args;
+                args.truncate(position);
+                Ok(Some(Invocation { args, environment }))
+            } else if args.iter().any(|arg| arg == RECEIVE_ARG) {
+                Err(invalid("Invalid Studio environment argument position"))
+            } else {
+                Ok(Some(Invocation { args,
+                                     environment: Vec::new() }))
+            }
         }
     }
+}
+
+pub fn sudo_args(executable: PathBuf,
+                 command: impl IntoIterator<Item = OsString>,
+                 socket: &Path)
+                 -> Vec<OsString> {
+    let mut args = vec!["-p".into(),
+                        "[sudo hab-studio] password for %u: ".into(),
+                        executable.into_os_string()];
+    args.extend(command);
+    args.push(RECEIVE_ARG.into());
+    args.push(socket.into());
+    args
 }
 
 /// Own the helper until the original hab successfully execs sudo. On an exec/startup failure,
@@ -134,7 +154,8 @@ fn serve_environment(parent: libc::pid_t) -> io::Result<()> {
     let listener = UnixListener::bind(&path)?;
     fs::set_permissions(&path, fs::Permissions::from_mode(0o600))?;
     listener.set_nonblocking(true)?;
-    let environment = encode_environment(env::vars_os())?;
+    let environment =
+        encode_environment(env::vars_os().filter(|(key, value)| transferable(key, value)))?;
     // exec does not change the parent's PID. If sudo fails or is cancelled before connecting,
     // reparenting tells us to remove the socket and exit without imposing a password timeout.
     {
@@ -178,7 +199,85 @@ fn receive_environment(path: &Path) -> io::Result<Environment> {
     let mut stream = UnixStream::connect(path)?;
     require_peer(&stream, uid)?;
     stream.set_read_timeout(Some(SOCKET_TIMEOUT))?;
-    decode_environment(&read_frame(&mut stream, MAX_ENVIRONMENT)?)
+    // Authentication proves who sent the environment, not that every value is safe to restore
+    // in a privileged process. Enforce policy here even if a caller replaces the helper.
+    Ok(decode_environment(&read_frame(&mut stream, MAX_ENVIRONMENT)?)?.into_iter()
+                                                                      .filter(|(key, value)| {
+                                                                          transferable(key, value)
+                                                                      })
+                                                                      .collect())
+}
+
+/// Built-in transfer policy: retain ordinary application variables, but never reintroduce
+/// loader paths/options, shell initialization, exported functions, or interpreter startup hooks.
+/// The categories follow sudo's default env_delete policy, with sudo's own metadata protected
+/// as well: https://github.com/sudo-project/sudo/blob/main/plugins/sudoers/env.c
+/// This deliberately does not claim to reproduce a host's configurable sudoers policy.
+fn transferable(key: &OsStr, value: &OsStr) -> bool {
+    const PREFIXES: &[&[u8]] = &[b"LD_",
+                                 b"DYLD_",
+                                 b"__XPC_DYLD_",
+                                 b"_RLD",
+                                 b"LDR_",
+                                 b"BASH_",
+                                 b"GIT_CONFIG_",
+                                 b"KRB5_CONFIG",
+                                 b"SUDO_"];
+    const NAMES: &[&[u8]] = &[b"LIBPATH",
+                              b"SHLIB_PATH",
+                              b"GLIBC_TUNABLES",
+                              b"GCONV_PATH",
+                              b"IFS",
+                              b"CDPATH",
+                              b"ENV",
+                              b"SHELLOPTS",
+                              b"BASHOPTS",
+                              b"PS4",
+                              b"PROMPT_COMMAND",
+                              b"GLOBIGNORE",
+                              b"FPATH",
+                              b"NULLCMD",
+                              b"READNULLCMD",
+                              b"ZDOTDIR",
+                              b"TMPPREFIX",
+                              b"LOCALDOMAIN",
+                              b"RES_OPTIONS",
+                              b"HOSTALIASES",
+                              b"NLSPATH",
+                              b"PATH_LOCALE",
+                              b"LOCPATH",
+                              b"TERMINFO",
+                              b"TERMINFO_DIRS",
+                              b"TERMPATH",
+                              b"TERMCAP",
+                              b"KRB5_KTNAME",
+                              b"AUTHSTATE",
+                              b"VAR_ACE",
+                              b"USR_ACE",
+                              b"DLC_ACE",
+                              b"JAVA_TOOL_OPTIONS",
+                              b"_JAVA_OPTIONS",
+                              b"JDK_JAVA_OPTIONS",
+                              b"CLASSPATH",
+                              b"PERLIO_DEBUG",
+                              b"PERLLIB",
+                              b"PERL5LIB",
+                              b"PERL5OPT",
+                              b"PERL5DB",
+                              b"PYTHONHOME",
+                              b"PYTHONPATH",
+                              b"PYTHONINSPECT",
+                              b"PYTHONUSERBASE",
+                              b"PYTHONSTARTUP",
+                              b"RUBYLIB",
+                              b"RUBYOPT",
+                              b"NODE_OPTIONS",
+                              b"NODE_PATH",
+                              b"GIT_SSH_COMMAND"];
+    let key = key.as_bytes();
+    !PREFIXES.iter().any(|prefix| key.starts_with(prefix))
+    && !NAMES.contains(&key)
+    && !value.as_bytes().starts_with(b"()")
 }
 
 fn validate_socket_path(path: &Path, uid: libc::uid_t) -> io::Result<()> {
@@ -381,13 +480,84 @@ mod tests {
     #[test]
     fn internal_entrypoint_rejects_non_studio_commands() {
         let args = ["hab",
-                    RECEIVE_ARG,
-                    "/unused/socket",
                     "pkg",
                     "install",
-                    "chef/hab"];
+                    "chef/hab",
+                    RECEIVE_ARG,
+                    "/unused/socket"];
         assert!(prepare(args.map(OsString::from).to_vec()).is_err());
         let args = ["hab", RECEIVE_ARG];
         assert!(prepare(args.map(OsString::from).to_vec()).is_err());
+    }
+
+    #[test]
+    fn transfer_policy_excludes_code_loading_and_shell_startup_controls() {
+        for key in ["LD_PRELOAD",
+                    "LD_LIBRARY_PATH",
+                    "LD_AUDIT",
+                    "DYLD_INSERT_LIBRARIES",
+                    "__XPC_DYLD_LIBRARY_PATH",
+                    "_RLD_LIST",
+                    "LDR_PRELOAD",
+                    "LIBPATH",
+                    "SHLIB_PATH",
+                    "GLIBC_TUNABLES",
+                    "GCONV_PATH",
+                    "ENV",
+                    "BASH_ENV",
+                    "BASH_FUNC_attack%%",
+                    "SHELLOPTS",
+                    "BASHOPTS",
+                    "IFS",
+                    "PS4",
+                    "PROMPT_COMMAND",
+                    "ZDOTDIR",
+                    "PYTHONPATH",
+                    "PERL5OPT",
+                    "RUBYOPT",
+                    "NODE_OPTIONS",
+                    "JAVA_TOOL_OPTIONS",
+                    "GIT_CONFIG_COUNT",
+                    "SUDO_UID"]
+        {
+            assert!(!transferable(OsStr::new(key), OsStr::new("caller value")),
+                    "{key}");
+        }
+        assert!(!transferable(OsStr::from_bytes(b"LD_\xff"), OsStr::new("value")));
+        assert!(!transferable(OsStr::new("function_name"), OsStr::new("() { command; }")));
+        for key in ["HAB_ORIGIN",
+                    "HAB_AUTH_TOKEN",
+                    "ARTIFACT_PATH",
+                    "CERT_PATH",
+                    "SSL_CERT_FILE",
+                    "http_proxy",
+                    "unrelated_variable",
+                    "PATH"]
+        {
+            assert!(transferable(OsStr::new(key), OsStr::new("ordinary value")),
+                    "{key}");
+        }
+        assert!(transferable(OsStr::new("ordinary"), OsStr::new("text with () inside")));
+    }
+
+    #[test]
+    fn sudo_arguments_keep_existing_command_prefix_rules_matching() {
+        for (command, pattern) in [(&["studio", "enter"][..], "/path/to/hab studio *"),
+                                   (&["pkg", "build", "plan"][..], "/path/to/hab pkg build *")]
+        {
+            let args = sudo_args("/path/to/hab".into(),
+                                 command.iter().map(OsString::from),
+                                 Path::new("/tmp/socket"));
+            let invoked = args[2..].iter()
+                                   .map(|arg| arg.to_str().unwrap())
+                                   .collect::<Vec<_>>()
+                                   .join(" ");
+            let pattern = std::ffi::CString::new(pattern).unwrap();
+            let invoked = std::ffi::CString::new(invoked).unwrap();
+            assert_eq!(unsafe { libc::fnmatch(pattern.as_ptr(), invoked.as_ptr(), 0) },
+                       0);
+            assert_eq!(args[args.len() - 2], RECEIVE_ARG);
+            assert_eq!(args[args.len() - 1], "/tmp/socket");
+        }
     }
 }

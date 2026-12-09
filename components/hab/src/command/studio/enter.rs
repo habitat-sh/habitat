@@ -265,12 +265,9 @@ mod inner {
         match find_command(SUDO_CMD) {
             Some(sudo_prog) => {
                 let environment = crate::studio_env::start_server()?;
-                let mut args: Vec<OsString> = vec!["-p".into(),
-                                                   "[sudo hab-studio] password for %u: ".into(),
-                                                   env::current_exe()?.into(),
-                                                   crate::studio_env::RECEIVE_ARG.into(),
-                                                   environment.socket_path().into()];
-                args.extend(env::args_os().skip(1));
+                let args = crate::studio_env::sudo_args(env::current_exe()?,
+                                                        env::args_os().skip(1),
+                                                        environment.socket_path());
                 process::become_command(sudo_prog, &args)?;
                 Ok(())
             }
