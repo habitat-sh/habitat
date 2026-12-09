@@ -102,6 +102,20 @@ steps:
       automatic:
         limit: 1
 
+  - label: "[integration] :linux: privileged Studio environment"
+    env:
+      HAB_LICENSE: "accept-no-persist"
+    command:
+      - .expeditor/scripts/verify/run_privileged_studio_test.sh
+    expeditor:
+      executor:
+        docker:
+          privileged: true
+    timeout_in_minutes: 20
+    retry:
+      automatic:
+        limit: 1
+
   - label: "[unit] :linux: aarch64 ignored"
     agents:
       queue: default-privileged-aarch64

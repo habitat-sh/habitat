@@ -1,13 +1,8 @@
 #![cfg(any(target_os = "linux", target_os = "macos"))]
 
 use std::{ffi::OsString,
-          fs,
-          io::{Read,
-               Write},
-          os::unix::{ffi::OsStringExt,
-                     fs::PermissionsExt,
-                     net::UnixListener,
-                     process::CommandExt},
+          io::Read,
+          os::unix::ffi::OsStringExt,
           path::{Path,
                  PathBuf},
           process::{Child,
@@ -17,14 +12,24 @@ use std::{ffi::OsString,
           time::{Duration,
                  Instant}};
 
+#[cfg(feature = "privileged-tests")]
+use std::{fs,
+          io::Write,
+          os::unix::{fs::PermissionsExt,
+                     net::UnixListener,
+                     process::CommandExt}};
+
 const RECEIVE: &str = "--internal-studio-env";
+#[cfg(feature = "privileged-tests")]
 const SERVE: &str = "--internal-studio-env-server";
 
+#[cfg(feature = "privileged-tests")]
 struct Server {
     child: Child,
     path:  PathBuf,
 }
 
+#[cfg(feature = "privileged-tests")]
 impl Drop for Server {
     fn drop(&mut self) {
         let _ = self.child.kill();
@@ -46,6 +51,7 @@ fn read_socket_path(child: &mut Child) -> PathBuf {
     PathBuf::from(OsString::from_vec(path))
 }
 
+#[cfg(feature = "privileged-tests")]
 fn executable(directory: &Path) -> PathBuf {
     // Fixtures live directly under /tmp, so their ancestors are traversable by the test UID.
     fs::set_permissions(directory, fs::Permissions::from_mode(0o755)).unwrap();
@@ -58,6 +64,7 @@ fn executable(directory: &Path) -> PathBuf {
     target
 }
 
+#[cfg(feature = "privileged-tests")]
 fn as_uid(command: &mut Command, uid: libc::uid_t) {
     // SAFETY: setuid is async-signal-safe and the closure does not allocate or access env.
     unsafe {
@@ -71,6 +78,7 @@ fn as_uid(command: &mut Command, uid: libc::uid_t) {
     }
 }
 
+#[cfg(feature = "privileged-tests")]
 fn fixture_environment(command: &mut Command, directory: &Path) {
     // The sender's binary override is deliberately not transferable. The privileged receiver
     // separately supplies this fixture as an authorized executable; nothing downloads a Studio.
@@ -93,6 +101,7 @@ fn fixture_environment(command: &mut Command, directory: &Path) {
            .env("PATH", "/caller/specific/path");
 }
 
+#[cfg(feature = "privileged-tests")]
 fn start_server(executable: &Path, directory: &Path, uid: libc::uid_t) -> Server {
     let mut command = Command::new(executable);
     fixture_environment(&mut command, directory);
@@ -115,6 +124,7 @@ fn assert_socket_removed(path: &Path) {
             "helper did not clean up its socket");
 }
 
+#[cfg(feature = "privileged-tests")]
 fn receiver(executable: &Path, directory: &Path, uid: libc::uid_t) -> Command {
     let mut command = Command::new(executable);
     // Fail closed to local fixtures even if restoration regresses: never use a live Builder.
@@ -133,6 +143,7 @@ fn receiver(executable: &Path, directory: &Path, uid: libc::uid_t) -> Command {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to simulate the sudo UID boundary without changing sudoers"]
 fn permitted_environment_reaches_local_studio_and_exit_status_is_preserved() {
     assert_eq!(unsafe { libc::geteuid() }, 0);
@@ -160,6 +171,7 @@ fn permitted_environment_reaches_local_studio_and_exit_status_is_preserved() {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to simulate the sudo UID boundary without changing sudoers"]
 fn non_root_studio_uses_plain_sudo_and_the_environment_helper() {
     assert_eq!(unsafe { libc::geteuid() }, 0);
@@ -239,6 +251,7 @@ fn non_root_studio_uses_plain_sudo_and_the_environment_helper() {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to create test processes with different UIDs"]
 fn a_non_root_receiver_cannot_retrieve_the_environment() {
     assert_eq!(unsafe { libc::geteuid() }, 0);
@@ -259,6 +272,7 @@ fn a_non_root_receiver_cannot_retrieve_the_environment() {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to create test processes with different UIDs"]
 fn receiver_rejects_a_helper_owned_by_another_user() {
     assert_eq!(unsafe { libc::geteuid() }, 0);
@@ -278,6 +292,7 @@ fn receiver_rejects_a_helper_owned_by_another_user() {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to authenticate a fixture sender without changing sudoers"]
 fn receiver_filters_unsafe_entries_from_an_authenticated_sender() {
     assert_eq!(unsafe { libc::geteuid() }, 0);
@@ -379,6 +394,7 @@ fn receiver_filters_unsafe_entries_from_an_authenticated_sender() {
 }
 
 #[test]
+#[cfg(feature = "privileged-tests")]
 #[ignore = "requires root to simulate an elevated native Studio without changing sudoers"]
 fn native_studio_does_not_run_caller_shell_startup_files() {
     assert_eq!(unsafe { libc::geteuid() }, 0);

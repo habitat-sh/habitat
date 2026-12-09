@@ -64,3 +64,36 @@ install_hab_pkg() {
     fi
   done
 }
+
+# Prepare the x86_64 Linux Rust test environment as the calling CI user. Privileged and
+# unprivileged test jobs share this setup; only the selected test executable is elevated.
+prepare_linux_rust_tests() {
+  curlbash_hab "x86_64-linux"
+
+  local test_toolchain test_previous_path
+  test_toolchain=$(get_toolchain)
+
+  # TODO: fix this upstream, it looks like it's not saving correctly.
+  if ${BUILDKITE:-false}; then
+    sudo chown -R buildkite-agent /home/buildkite-agent
+  fi
+
+  sudo -E hab pkg install core/zeromq
+  sudo -E hab pkg install core/protobuf
+  sudo -E hab pkg install core/rust/"$test_toolchain"
+  export LIBZMQ_PREFIX
+  LIBZMQ_PREFIX=$(hab pkg path core/zeromq)
+  export LD_LIBRARY_PATH
+  LD_LIBRARY_PATH="$(hab pkg path core/gcc-base)/lib64:$(hab pkg path core/zeromq)/lib"
+  test_previous_path=$PATH
+  eval "$(hab pkg env core/rust/"$test_toolchain")"
+  export PATH=$PATH:$test_previous_path
+
+  export PROTOC_NO_VENDOR=1
+  export PROTOC
+  PROTOC=$(hab pkg path core/protobuf)/bin/protoc
+
+  export FS_ROOT
+  FS_ROOT=$(mktemp -d /tmp/testing-fs-root-XXXXXX)
+  export RUST_BACKTRACE=1
+}
