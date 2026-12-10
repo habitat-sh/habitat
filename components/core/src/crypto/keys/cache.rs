@@ -322,8 +322,11 @@ impl KeyCache {
         let pattern = self.0.join(format!("{}-*.{}", name, key_extension));
         let pattern = pattern.to_string_lossy();
 
-        // TODO (CM): this is a bogus error
-        Ok(glob::glob(&pattern).map_err(|_e| Error::CryptoError("Couldn't glob!".to_string()))?
+        Ok(glob::glob(&pattern).map_err(|e| {
+                                   Error::CryptoError(format!("Couldn't glob key cache pattern \
+                                                               '{}': {}",
+                                                              pattern, e))
+                               })?
                                .filter_map(std::result::Result::ok)
                                .filter(|p| p.metadata().map(|m| m.is_file()).unwrap_or(false)))
     }
@@ -395,6 +398,24 @@ mod tests {
         assert!(!paths.contains(&other.own_filename()));
         assert!(paths.contains(&k1.own_filename()));
         assert!(paths.contains(&k2.own_filename()));
+    }
+
+    #[test]
+    fn invalid_cache_pattern_reports_path_and_underlying_error() {
+        let cache = KeyCache::new(Path::new("invalid[cache"));
+        let pattern = cache.as_ref().join("beyonce-*.sym.key");
+        let pattern = pattern.to_string_lossy();
+        let underlying_error = glob::Pattern::new(&pattern).unwrap_err();
+
+        match cache.latest_ring_key_revision("beyonce") {
+            Err(Error::CryptoError(message)) => {
+                assert!(message.contains(pattern.as_ref()), "{}", message);
+                assert!(message.contains(&underlying_error.to_string()),
+                        "{}",
+                        message);
+            }
+            _ => panic!("Expected a crypto error for an invalid cache pattern"),
+        }
     }
 
     #[test]
