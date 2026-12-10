@@ -323,8 +323,10 @@ impl KeyCache {
         let pattern = pattern.to_string_lossy();
 
         Ok(glob::glob(&pattern).map_err(|e| {
-                                   Error::CryptoError(format!("Couldn't glob key cache pattern \
-                                                               '{}': {}",
+                                   Error::CryptoError(format!("Unable to search the key cache \
+                                                               using '{}'. Check that the cache \
+                                                               path and key name are correct. \
+                                                               Details: {}",
                                                               pattern, e))
                                })?
                                .filter_map(std::result::Result::ok)
