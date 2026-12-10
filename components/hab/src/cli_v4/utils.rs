@@ -118,7 +118,6 @@ impl FromStr for CacheKeyPath {
 
 #[derive(Debug, Clone, Parser)]
 pub(crate) struct BldrUrl {
-    // TODO:agadgil: Use the Url Validator
     /// Specify an alternate Builder endpoint. If not specified, the value will be taken from the
     /// `HAB_BLDR_URL` environment variable or from the config file if specified.
     #[arg(name = "BLDR_URL", short = 'u', long = "url")]
@@ -882,6 +881,33 @@ mod tests {
         struct TestBldrUrl {
             #[command(flatten)]
             u: BldrUrl,
+        }
+
+        #[test]
+        fn valid_cli_urls_are_accepted() {
+            for url in ["https://bldr.example.test/",
+                        "http://localhost:9636/builder/"]
+            {
+                let parsed = TestBldrUrl::try_parse_from(["test-bldr-url", "--url", url]).unwrap();
+                assert_eq!(parsed.u.to_string(), url);
+            }
+        }
+
+        #[test]
+        fn malformed_cli_urls_report_value_and_reason() {
+            for (url, reason) in [("not-a-url", "relative URL without a base"),
+                                  ("https://", "empty host"),
+                                  ("https://example.test:invalid/", "invalid port number")]
+            {
+                let error =
+                    TestBldrUrl::try_parse_from(["test-bldr-url", "--url", url]).unwrap_err();
+                assert_eq!(error.kind(), clap::error::ErrorKind::ValueValidation);
+
+                let message = error.to_string();
+                assert!(message.contains("--url <BLDR_URL>"), "{}", message);
+                assert!(message.contains(url), "{}", message);
+                assert!(message.contains(reason), "{}", message);
+            }
         }
 
         #[test]
