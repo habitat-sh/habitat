@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.18 -->
-## [2.2.18](https://github.com/habitat-sh/habitat/tree/2.2.18) (2026-12-08)
+<!-- latest_release 2.2.19 -->
+## [2.2.19](https://github.com/habitat-sh/habitat/tree/2.2.19) (2026-12-11)
 
 #### Merged Pull Requests
-- Update core deps for sbom and harden a e2e test [#10717](https://github.com/habitat-sh/habitat/pull/10717) ([mwrock](https://github.com/mwrock))
+- Updated cache key error message [#10722](https://github.com/habitat-sh/habitat/pull/10722) ([sougata-progress](https://github.com/sougata-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Updated cache key error message [#10722](https://github.com/habitat-sh/habitat/pull/10722) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.19 -->
 - Update core deps for sbom and harden a e2e test [#10717](https://github.com/habitat-sh/habitat/pull/10717) ([mwrock](https://github.com/mwrock)) <!-- 2.2.18 -->
 - Bump actix-web from 4.20.0 to 4.21.0 [#10716](https://github.com/habitat-sh/habitat/pull/10716) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.17 -->
 - Bump aws-config from 1.13.2 to 1.13.4 [#10713](https://github.com/habitat-sh/habitat/pull/10713) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.17 -->
