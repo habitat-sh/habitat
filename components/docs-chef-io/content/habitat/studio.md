@@ -24,6 +24,43 @@ In order to explain why that is, so that there is a common starting point, my go
 
 {{< readfile file="content/habitat/reusable/md/habitat_studio_overview.md" >}}
 
+## Environment and sudo
+
+On Linux and macOS, when Studio requires elevated privileges, `hab studio` re-runs
+`hab` through `sudo`. Non-root users still need their usual permission to run
+Habitat through sudo and may receive a password prompt.
+
+Habitat automatically transfers ordinary caller environment variables, including
+variables outside `HAB_*`, to the elevated process. It excludes loader
+configuration (`LD_*`, `DYLD_*`, and related paths), shell startup
+controls such as `BASH_ENV`, `ENV`, and `SHELLOPTS`, exported shell functions, and
+interpreter startup hooks such as `PYTHONPATH`, `PERL5OPT`, and `NODE_OPTIONS`.
+Caller values also cannot replace sudo's `SUDO_*` metadata, `PATH`, filesystem roots
+(`FS_ROOT` and `HAB_ROOT_PATH`), interpreter selection (`HAB_INTERPRETER_IDENT`),
+or executable overrides named `HAB_*_BINARY`, including `HAB_STUDIO_BINARY`.
+The elevated process retains the values authorized by sudo instead. For a custom
+host executable, an administrator must explicitly preserve its override through
+sudoers (for example, with `env_keep`), or run Habitat directly as root. The
+handoff never restores these overrides itself. This built-in policy is enforced
+by the receiver and does not reproduce site-specific sudoers filters.
+Permitted values are restored before reading configuration or starting Studio,
+without sudo's `-E` or `--preserve-env` options.
+
+The original command prefix is retained when invoking sudo. Existing rules such
+as `/path/to/hab studio *` or `/path/to/hab pkg build *` continue to match. The
+private arguments `--internal-studio-env <socket>` are appended to that command;
+rules permitting only an exact argument list must be updated to allow this
+suffix. Habitat does not edit sudoers.
+
+Environment values are transferred in memory over a private Unix socket, rather
+than being placed in command arguments or saved to a file. A short-lived helper
+checks the elevated process's identity and exits after the transfer. The elevated
+process verifies that the helper belongs to the original sudo caller. The socket
+is removed after the transfer or if sudo exits before connecting.
+
+Commands that run without elevation retain their existing environment and do not
+use the handoff.
+
 ## Customizing Studio
 
 When you enter a Studio, Chef Habitat will attempt to locate `/src/.studiorc` on Linux or `/src/studio_profile.ps1` on Windows and source it.

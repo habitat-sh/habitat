@@ -17,6 +17,28 @@ A PR should only be merged if its corresponding verify pipeline has run successf
 
 [Buildkite Page for verify pipeline](https://buildkite.com/chef/habitat-sh-habitat-master-verify)
 
+## Privileged Studio environment tests
+
+The six root-only cases in `components/hab/tests/studio_env.rs` require the
+default-off `privileged-tests` Cargo feature. They are absent from ordinary and
+workspace-wide ignored-test runs, including the non-root Linux jobs. The two
+unprivileged cases remain part of the normal test suite.
+
+The dedicated **privileged Studio environment** Buildkite step uses
+`scripts/verify/run_privileged_studio_test.sh`. Its Docker executor explicitly
+selects the `buildkite-agent` user; privileged container mode does not select the
+process user. The runner prepares the existing Linux
+Rust test dependencies, compiles only the Studio integration-test target as the
+CI user with `privileged-tests`, selects the executable from Cargo's JSON output,
+and runs that executable through `sudo -n` with `--ignored`. Cargo itself does not
+run as root. The root assertions remain enabled so a misconfigured privileged
+run fails clearly.
+
+The cases use local Studio/Bash fixtures and do not contact Builder. The shared
+dependency/bootstrap setup still installs CI tooling as usual. These tests are
+also enabled by `--all-features`; combining that with `--ignored` requires the
+privileged runner.
+
 # Release Pipeline
 
 Defined in [release_habitat.pipeline.yml](release_habitat.pipeline.yml), this pipeline runs after a PR has been merged to a release branch of the repository. Here, we build all the Habitat packages in the repository, for all the platforms we support (currently, `x86_64-linux`, `aarch64-linux`, `x86_64-windows`, `aarch64-windows`, `x86_64-darwin`, and `aarch64-darwin`). In particular, we build the packages in dependency order. Everything up to and including the Habitat Studio are built with the currently-released stable Habitat toolchain. Then, once we've built a Studio, we switch to building the rest of the packages with the new toolchain. (This also serves as a kind of implicit acceptance test for the build system itself.)
