@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.20 -->
-## [2.2.20](https://github.com/habitat-sh/habitat/tree/2.2.20) (2026-12-12)
+<!-- latest_release 2.2.21 -->
+## [2.2.21](https://github.com/habitat-sh/habitat/tree/2.2.21) (2026-12-14)
 
 #### Merged Pull Requests
-- Added bldr url validation tests [#10723](https://github.com/habitat-sh/habitat/pull/10723) ([sougata-progress](https://github.com/sougata-progress))
+- bump serde [#10726](https://github.com/habitat-sh/habitat/pull/10726) ([mwrock](https://github.com/mwrock))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- bump serde [#10726](https://github.com/habitat-sh/habitat/pull/10726) ([mwrock](https://github.com/mwrock)) <!-- 2.2.21 -->
 - Added bldr url validation tests [#10723](https://github.com/habitat-sh/habitat/pull/10723) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.20 -->
 - Updated cache key error message [#10722](https://github.com/habitat-sh/habitat/pull/10722) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.19 -->
 - Update core deps for sbom and harden a e2e test [#10717](https://github.com/habitat-sh/habitat/pull/10717) ([mwrock](https://github.com/mwrock)) <!-- 2.2.18 -->
