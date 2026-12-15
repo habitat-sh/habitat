@@ -41,11 +41,14 @@ Habitat requests preservation with `sudo --preserve-env=<names>`, rather than
   `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`,
   `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
 - Build and output settings: `DEBUG`, `DO_CHECK`, `NO_INSTALL_DEPS`,
-  `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `RUST_LOG`, and `TERM`.
+  `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `NO_SRC_PATH`, `SRC_PATH`, `STUDIO_TYPE`,
+  `NO_MOUNT`, `QUIET`, `VERBOSE`, `RUST_LOG`, and `TERM`.
 - `PATH` only for native builds (`-N`). Other Studio modes use sudo's PATH policy.
 
-Host executable overrides named `HAB_*_BINARY` (including `HAB_STUDIO_BINARY`),
+Host executable overrides named `HAB_*_BINARY` (including `HAB_STUDIO_BINARY`), `HAB_BIN`,
 `HAB_ROOT_PATH`, and `HAB_INTERPRETER_IDENT` are excluded from Habitat's request.
+Studio secrets beginning with `HAB_STUDIO_SECRET_` are preserved even when their
+names end in `_BINARY`, because their values are passed into the Studio.
 Only ordinary identifier names containing ASCII letters, digits, and underscores
 are included, so names cannot inject additional entries or wildcard patterns into
 the preservation list. Values, including secrets, are never added to command arguments.

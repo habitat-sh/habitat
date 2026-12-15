@@ -265,6 +265,12 @@ mod inner {
                                           "NO_INSTALL_DEPS",
                                           "NO_ARTIFACT_PATH",
                                           "NO_CERT_PATH",
+                                          "NO_SRC_PATH",
+                                          "SRC_PATH",
+                                          "STUDIO_TYPE",
+                                          "NO_MOUNT",
+                                          "QUIET",
+                                          "VERBOSE",
                                           "RUST_LOG",
                                           "TERM",
                                           "http_proxy",
@@ -300,7 +306,9 @@ mod inner {
                 continue;
             }
             let habitat_variable = name.starts_with("HAB_")
-                                   && !name.ends_with("_BINARY")
+                                   && (!name.ends_with("_BINARY")
+                                       || name.starts_with("HAB_STUDIO_SECRET_"))
+                                   && name != "HAB_BIN"
                                    && name != "HAB_ROOT_PATH"
                                    && name != "HAB_INTERPRETER_IDENT";
             if habitat_variable
@@ -368,11 +376,18 @@ mod inner {
             let mut env = environment(&[("HAB_ORIGIN", "origin"),
                                         ("HAB_AUTH_TOKEN", "secret token"),
                                         ("HAB_STUDIO_SECRET_custom", "a=b\n'$HOME'"),
+                                        ("HAB_STUDIO_SECRET_TOOL_BINARY", "/studio/tool"),
                                         ("ARTIFACT_PATH", "/artifacts"),
                                         ("CERT_PATH", "/certs"),
                                         ("SSL_CERT_FILE", "/certs/custom.pem"),
                                         ("DO_CHECK", "1"),
                                         ("NO_INSTALL_DEPS", "1"),
+                                        ("NO_SRC_PATH", "1"),
+                                        ("SRC_PATH", "/caller/source"),
+                                        ("STUDIO_TYPE", "stage1"),
+                                        ("NO_MOUNT", "1"),
+                                        ("QUIET", "1"),
+                                        ("VERBOSE", "1"),
                                         ("http_proxy", "http://proxy"),
                                         ("no_proxy", "localhost"),
                                         ("DOCKER_HOST", "unix:///docker.sock"),
@@ -389,8 +404,10 @@ mod inner {
                        ["-p",
                         "[sudo hab-studio] password for %u: ",
                         "--preserve-env=ARTIFACT_PATH,CERT_PATH,DOCKER_HOST,DO_CHECK,\
-                         HAB_AUTH_TOKEN,HAB_BINARY_VALUE,HAB_ORIGIN,HAB_STUDIO_SECRET_custom,\
-                         NO_INSTALL_DEPS,SSL_CERT_FILE,http_proxy,no_proxy",
+                         HAB_AUTH_TOKEN,HAB_BINARY_VALUE,HAB_ORIGIN,\
+                         HAB_STUDIO_SECRET_TOOL_BINARY,HAB_STUDIO_SECRET_custom,NO_INSTALL_DEPS,\
+                         NO_MOUNT,NO_SRC_PATH,QUIET,SRC_PATH,SSL_CERT_FILE,STUDIO_TYPE,VERBOSE,\
+                         http_proxy,no_proxy",
                         "/path to/hab",
                         "studio",
                         "run",
@@ -414,6 +431,7 @@ mod inner {
         #[test]
         fn excludes_host_execution_overrides_and_unsafe_names() {
             let mut env = environment(&[("HAB_STUDIO_BINARY", "/caller/studio"),
+                                        ("HAB_BIN", "/caller/hab"),
                                         ("HAB_SUP_BINARY", "/caller/sup"),
                                         ("HAB_LAUNCH_BINARY", "/caller/launcher"),
                                         ("HAB_PKG_EXPORT_TAR_BINARY", "/caller/exporter"),
