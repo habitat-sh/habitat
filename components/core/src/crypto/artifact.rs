@@ -163,13 +163,29 @@ fn artifact_header_and_archive<P>(path: P) -> Result<(ArtifactHeader, impl BufRe
 
 /// Returns a tuple of the `NamedRevision` of the key that verified
 /// the `.hart` file, along with the Blake2b hash of its contents.
-pub fn verify<P>(hart_file_path: P, cache: &KeyCache) -> Result<(NamedRevision, Blake2bHash)>
+pub fn verify<P>(hart_file_path: P,
+                 cache: &KeyCache,
+                 expected_origin: &str)
+                 -> Result<(NamedRevision, Blake2bHash)>
     where P: AsRef<Path>
 {
     let (header, mut reader) = artifact_header_and_archive(hart_file_path)?;
+    validate_signer_origin(&header.signer, expected_origin)?;
     let key = cache.public_signing_key(&header.signer)?;
     let hash = key.verify(header.signature.as_slice(), &mut reader)?;
     Ok((key.named_revision().clone(), hash))
+}
+
+/// Reject an artifact signer that does not match the expected package origin.
+pub fn validate_signer_origin(signer: &NamedRevision, expected_origin: &str) -> Result<()> {
+    let _: crate::origin::Origin = signer.name().parse()?;
+    if signer.name() != expected_origin {
+        return Err(Error::CryptoError(format!("Artifact signer '{}' does \
+                                               not match package origin '{}'",
+                                              signer.name(),
+                                              expected_origin)));
+    }
+    Ok(())
 }
 
 /// Parse a HART file (referred to by filesystem path) to discover the
@@ -197,7 +213,7 @@ mod tests {
         let mut f = File::create(&dst).unwrap();
         f.write_all(b"").unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -209,7 +225,7 @@ mod tests {
         let mut f = File::create(&dst).unwrap();
         f.write_all(b"SOME-VERSION\nuhoh").unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -221,7 +237,7 @@ mod tests {
         let mut f = File::create(&dst).unwrap();
         f.write_all(b"HART-1\n\nuhoh").unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -233,7 +249,7 @@ mod tests {
         let mut f = File::create(&dst).unwrap();
         f.write_all(b"HART-1\nnope-nope\nuhoh").unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -248,7 +264,7 @@ mod tests {
         f.write_all(format!("HART-1\n{}\n", public.named_revision()).as_bytes())
          .unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -263,7 +279,7 @@ mod tests {
         f.write_all(format!("HART-1\n{}\nBESTEST\nuhoh", public.named_revision()).as_bytes())
          .unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -278,7 +294,7 @@ mod tests {
         f.write_all(format!("HART-1\n{}\nBLAKE2b\n", public.named_revision()).as_bytes())
          .unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -294,7 +310,7 @@ mod tests {
                             public.named_revision()).as_bytes())
          .unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -310,7 +326,7 @@ mod tests {
                             public.named_revision()).as_bytes())
          .unwrap();
 
-        verify(&dst, &cache).unwrap();
+        verify(&dst, &cache, "unicorn").unwrap();
     }
 
     #[test]
@@ -343,7 +359,65 @@ mod tests {
         corrupted.write_all(b"payload-wont-match-signature")
                  .unwrap(); // archive
 
-        verify(&dst_corrupted, &cache).unwrap();
+        verify(&dst_corrupted, &cache, "unicorn").unwrap();
+    }
+
+    #[test]
+    fn verify_requires_signer_to_match_expected_origin() {
+        let (cache, dir) = new_cache();
+        let (_, secret) = cache.new_signing_pair(&"acme".parse().unwrap()).unwrap();
+        let (_, matching_secret) = cache.new_signing_pair(&"happyhumans".parse().unwrap())
+                                        .unwrap();
+        let payload = dir.path().join("package.tar.xz");
+        let fixture = fixture("happyhumans-possums-8.1.4-20160427165340-x86_64-linux.hart");
+        io::copy(&mut get_archive_reader(fixture).unwrap(),
+                 &mut File::create(&payload).unwrap()).unwrap();
+        let dst = dir.path().join("signed.dat");
+        sign(&payload, &dst, &secret).unwrap();
+        let ident = crate::package::PackageArchive::new(&dst).unwrap()
+                                                             .ident()
+                                                             .unwrap();
+        assert_eq!(ident.origin, "happyhumans");
+
+        let error = verify(&dst, &cache, &ident.origin).unwrap_err().to_string();
+        assert!(error.contains("does not match package origin"));
+        sign(&payload, &dst, &matching_secret).unwrap();
+        assert!(verify(&dst, &cache, &ident.origin).is_ok());
+    }
+
+    #[test]
+    fn signer_must_be_a_valid_origin_even_when_it_matches() {
+        let (cache, _) = new_cache();
+        for name in ["Invalid.Name",
+                     "../other",
+                     "dir/key",
+                     r"dir\key",
+                     "a..b",
+                     "C:key"]
+        {
+            let signer: NamedRevision = format!("{}-20260101000000", name).parse().unwrap();
+            assert!(validate_signer_origin(&signer, name).is_err(), "{name:?}");
+            assert!(matches!(cache.public_signing_key(&signer),
+                             Err(crate::error::Error::InvalidOrigin(_))),
+                    "{name:?}");
+        }
+    }
+
+    #[test]
+    fn verify_rejects_key_with_wrong_cached_identity() {
+        use crate::crypto::keys::KeyFile;
+
+        let (cache, dir) = new_cache();
+        let origin = "acme".parse().unwrap();
+        let (public, secret) = crate::crypto::keys::generate_signing_key_pair(&origin).unwrap();
+        let dst = dir.path().join("signed.dat");
+        sign(&fixture("signme.dat"), &dst, &secret).unwrap();
+        let other_origin = "other".parse().unwrap();
+        let (other, _) = crate::crypto::keys::generate_signing_key_pair(&other_origin).unwrap();
+        std::fs::write(cache.path_in_cache(&public), other.to_key_string()).unwrap();
+
+        let error = verify(&dst, &cache, "acme").unwrap_err().to_string();
+        assert!(error.contains("Key identity mismatch"));
     }
 
     #[test]
