@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.21 -->
-## [2.2.21](https://github.com/habitat-sh/habitat/tree/2.2.21) (2026-12-14)
+<!-- latest_release 2.2.22 -->
+## [2.2.22](https://github.com/habitat-sh/habitat/tree/2.2.22) (2026-12-15)
 
 #### Merged Pull Requests
-- bump serde [#10726](https://github.com/habitat-sh/habitat/pull/10726) ([mwrock](https://github.com/mwrock))
+- Bump github/codeql-action from 4.39.5 to 4.39.6 [#10725](https://github.com/habitat-sh/habitat/pull/10725) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Bump github/codeql-action from 4.39.5 to 4.39.6 [#10725](https://github.com/habitat-sh/habitat/pull/10725) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.22 -->
 - bump serde [#10726](https://github.com/habitat-sh/habitat/pull/10726) ([mwrock](https://github.com/mwrock)) <!-- 2.2.21 -->
 - Added bldr url validation tests [#10723](https://github.com/habitat-sh/habitat/pull/10723) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.20 -->
 - Updated cache key error message [#10722](https://github.com/habitat-sh/habitat/pull/10722) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.19 -->
