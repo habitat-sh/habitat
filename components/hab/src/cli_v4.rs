@@ -170,13 +170,8 @@ pub(crate) struct SvcStartCommand;
 pub(crate) struct SvcStopCommand;
 
 pub async fn cli_driver(ui: &mut UI, feature_flags: FeatureFlag) -> HabResult<()> {
-    cli_driver_with_args(ui, feature_flags, std::env::args_os().collect()).await
-}
+    let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
 
-pub async fn cli_driver_with_args(ui: &mut UI,
-                                  feature_flags: FeatureFlag,
-                                  args: Vec<std::ffi::OsString>)
-                                  -> HabResult<()> {
     // We must manually detect a supervisor version check and call the `hab-sup` binary to get the
     // true Supervisor version.
     if args.len() >= 3

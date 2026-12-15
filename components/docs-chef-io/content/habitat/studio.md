@@ -30,36 +30,35 @@ On Linux and macOS, when Studio requires elevated privileges, `hab studio` re-ru
 `hab` through `sudo`. Non-root users still need their usual permission to run
 Habitat through sudo and may receive a password prompt.
 
-Habitat automatically transfers ordinary caller environment variables, including
-variables outside `HAB_*`, to the elevated process. It excludes loader
-configuration (`LD_*`, `DYLD_*`, and related paths), shell startup
-controls such as `BASH_ENV`, `ENV`, and `SHELLOPTS`, exported shell functions, and
-interpreter startup hooks such as `PYTHONPATH`, `PERL5OPT`, and `NODE_OPTIONS`.
-Caller values also cannot replace sudo's `SUDO_*` metadata, `PATH`, filesystem roots
-(`FS_ROOT` and `HAB_ROOT_PATH`), interpreter selection (`HAB_INTERPRETER_IDENT`),
-or executable overrides named `HAB_*_BINARY`, including `HAB_STUDIO_BINARY`.
-The elevated process retains the values authorized by sudo instead. For a custom
-host executable, an administrator must explicitly preserve its override through
-sudoers (for example, with `env_keep`), or run Habitat directly as root. The
-handoff never restores these overrides itself. This built-in policy is enforced
-by the receiver and does not reproduce site-specific sudoers filters.
-Permitted values are restored before reading configuration or starting Studio,
-without sudo's `-E` or `--preserve-env` options.
+Habitat requests preservation with `sudo --preserve-env=<names>`, rather than
+`-E`. It builds the list from variables present in the caller's environment:
 
-The original command prefix is retained when invoking sudo. Existing rules such
-as `/path/to/hab studio *` or `/path/to/hab pkg build *` continue to match. The
-private arguments `--internal-studio-env <socket>` are appended to that command;
-rules permitting only an exact argument list must be updated to allow this
-suffix. Habitat does not edit sudoers.
+- Names beginning with uppercase `HAB_`, including Studio secrets and values
+  loaded from CLI configuration before elevation.
+- Artifact and certificate settings: `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE`.
+- Proxy settings (`http_proxy`, `https_proxy`, `no_proxy`, `all_proxy`, and uppercase equivalents).
+- Docker client settings: `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`,
+  `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`,
+  `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
+- Build and output settings: `DEBUG`, `DO_CHECK`, `NO_INSTALL_DEPS`,
+  `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `RUST_LOG`, and `TERM`.
+- `PATH` only for native builds (`-N`). Other Studio modes use sudo's PATH policy.
 
-Environment values are transferred in memory over a private Unix socket, rather
-than being placed in command arguments or saved to a file. A short-lived helper
-checks the elevated process's identity and exits after the transfer. The elevated
-process verifies that the helper belongs to the original sudo caller. The socket
-is removed after the transfer or if sudo exits before connecting.
+Host executable overrides named `HAB_*_BINARY` (including `HAB_STUDIO_BINARY`),
+`HAB_ROOT_PATH`, and `HAB_INTERPRETER_IDENT` are excluded from Habitat's request.
+Only ordinary identifier names containing ASCII letters, digits, and underscores
+are included, so names cannot inject additional entries or wildcard patterns into
+the preservation list. Values, including secrets, are never added to command arguments.
 
-Commands that run without elevation retain their existing environment and do not
-use the handoff.
+Sudo controls authorization and environment filtering. A request may be denied
+if the user's sudoers policy does not permit preserving the selected variables;
+Habitat does not bypass that policy or edit sudoers. Variables retained separately
+by administrator policy remain available. No private arguments are added to the
+`hab` command, so argument-restricted sudoers rules see the original Studio command.
+
+This requires sudo with support for `--preserve-env=list`. Sudo-rs supports that
+option starting with [version 0.2.7](https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.7).
+Commands that run without elevation retain their existing environment.
 
 ## Customizing Studio
 

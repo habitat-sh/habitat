@@ -78,6 +78,4 @@ winreg = "*"
 aarch64-linux = ["habitat_core/aarch64-linux"]
 default = ["supported_targets"]
 functional = []
-# Opt-in UID-boundary tests; execute their compiled test binary as root.
-privileged-tests = []
 supported_targets = ["habitat_core/supported_targets"]
