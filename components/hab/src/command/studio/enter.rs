@@ -260,6 +260,7 @@ mod inner {
     const STUDIO_ENVIRONMENT: &[&str] = &[super::ARTIFACT_PATH_ENVVAR,
                                           super::CERT_PATH_ENVVAR,
                                           super::SSL_CERT_FILE_ENVVAR,
+                                          "BUILD_PKG_TARGET",
                                           "DEBUG",
                                           "DO_CHECK",
                                           "NO_INSTALL_DEPS",
@@ -372,6 +373,7 @@ mod inner {
                                         ("HAB_STUDIO_SECRET_custom", "a=b\n'$HOME'"),
                                         ("HAB_STUDIO_SECRET_TOOL_BINARY", "/studio/tool"),
                                         ("ARTIFACT_PATH", "/artifacts"),
+                                        ("BUILD_PKG_TARGET", "aarch64-linux"),
                                         ("CERT_PATH", "/certs"),
                                         ("SSL_CERT_FILE", "/certs/custom.pem"),
                                         ("DO_CHECK", "1"),
@@ -397,8 +399,8 @@ mod inner {
             assert_eq!(args,
                        ["-p",
                         "[sudo hab-studio] password for %u: ",
-                        "--preserve-env=ARTIFACT_PATH,CERT_PATH,DOCKER_HOST,DO_CHECK,\
-                         HAB_AUTH_TOKEN,HAB_BINARY_VALUE,HAB_ORIGIN,\
+                        "--preserve-env=ARTIFACT_PATH,BUILD_PKG_TARGET,CERT_PATH,DOCKER_HOST,\
+                         DO_CHECK,HAB_AUTH_TOKEN,HAB_BINARY_VALUE,HAB_ORIGIN,\
                          HAB_STUDIO_SECRET_TOOL_BINARY,HAB_STUDIO_SECRET_custom,NO_INSTALL_DEPS,\
                          NO_MOUNT,NO_SRC_PATH,QUIET,SRC_PATH,SSL_CERT_FILE,STUDIO_TYPE,VERBOSE,\
                          http_proxy,no_proxy",
