@@ -168,7 +168,8 @@ mod inner {
                                  PackageInstall},
                        users};
     use log::debug;
-    use std::{env,
+    use std::{collections::BTreeSet,
+              env,
               ffi::OsString,
               path::PathBuf,
               str::FromStr};
@@ -254,6 +255,74 @@ mod inner {
         Ok(docker_members.is_some_and(|d| d.contains(&current_user)))
     }
 
+    // Non-HAB variables read by Studio setup/build scripts, the HTTP client, and Docker.
+    // Keep host loader/shell controls, HOME, and unrelated application variables out of the list.
+    const STUDIO_ENVIRONMENT: &[&str] = &[super::ARTIFACT_PATH_ENVVAR,
+                                          super::CERT_PATH_ENVVAR,
+                                          super::SSL_CERT_FILE_ENVVAR,
+                                          "BUILD_PKG_TARGET",
+                                          "DEBUG",
+                                          "DO_CHECK",
+                                          "NO_INSTALL_DEPS",
+                                          "NO_ARTIFACT_PATH",
+                                          "NO_CERT_PATH",
+                                          "NO_SRC_PATH",
+                                          "SRC_PATH",
+                                          "STUDIO_TYPE",
+                                          "NO_MOUNT",
+                                          "QUIET",
+                                          "VERBOSE",
+                                          "RUST_LOG",
+                                          "TERM",
+                                          "http_proxy",
+                                          "https_proxy",
+                                          "no_proxy",
+                                          "all_proxy",
+                                          "HTTP_PROXY",
+                                          "HTTPS_PROXY",
+                                          "NO_PROXY",
+                                          "ALL_PROXY",
+                                          "DOCKER_HOST",
+                                          "DOCKER_CONTEXT",
+                                          "DOCKER_CONFIG",
+                                          "DOCKER_CERT_PATH",
+                                          "DOCKER_TLS_VERIFY",
+                                          "DOCKER_API_VERSION",
+                                          "DOCKER_DEFAULT_PLATFORM",
+                                          "SSH_AUTH_SOCK"];
+
+    fn sudo_args(environment: impl IntoIterator<Item = (OsString, OsString)>,
+                 command: impl IntoIterator<Item = OsString>,
+                 preserve_path: bool)
+                 -> Vec<OsString> {
+        let mut names = BTreeSet::new();
+        for (key, _) in environment {
+            let Some(name) = key.to_str() else { continue };
+            // A name must not inject commas or sudoers glob patterns into the preserve list.
+            // Values stay in the inherited environment, including non-UTF-8 values.
+            if name.is_empty()
+               || !name.bytes()
+                       .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+            {
+                continue;
+            }
+            if name.starts_with("HAB_")
+               || STUDIO_ENVIRONMENT.contains(&name)
+               || (preserve_path && name == "PATH")
+            {
+                names.insert(name.to_owned());
+            }
+        }
+
+        let mut args = vec!["-p".into(), "[sudo hab-studio] password for %u: ".into()];
+        if !names.is_empty() {
+            args.push(format!("--preserve-env={}",
+                              names.into_iter().collect::<Vec<_>>().join(",")).into());
+        }
+        args.extend(command);
+        args
+    }
+
     fn rerun_with_sudo_if_needed(ui: &mut UI,
                                  args: &[OsString],
                                  preserve_path: bool)
@@ -267,13 +336,9 @@ mod inner {
         // Otherwise we will try to re-run this program using `sudo`
         match find_command(SUDO_CMD) {
             Some(sudo_prog) => {
-                let mut args: Vec<OsString> = vec!["-p".into(),
-                                                   "[sudo hab-studio] password for %u: ".into(),
-                                                   "-E".into(),];
-                if preserve_path {
-                    args.push("--preserve-env=PATH".into());
-                }
-                args.append(&mut env::args_os().collect());
+                let command = std::iter::once(env::current_exe()?.into_os_string())
+                                       .chain(env::args_os().skip(1));
+                let args = sudo_args(env::vars_os(), command, preserve_path);
                 process::become_command(sudo_prog, &args)?;
                 Ok(())
             }
@@ -286,6 +351,125 @@ mod inner {
                 ui.br()?;
                 Err(Error::RootRequired)
             }
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::sudo_args;
+        use std::{ffi::OsString,
+                  os::unix::ffi::OsStringExt};
+
+        fn environment(entries: &[(&str, &str)]) -> Vec<(OsString, OsString)> {
+            entries.iter()
+                   .map(|(key, value)| ((*key).into(), (*value).into()))
+                   .collect()
+        }
+
+        #[test]
+        fn preserves_present_studio_variables_by_name_without_exposing_values() {
+            let mut env = environment(&[("HAB_ORIGIN", "origin"),
+                                        ("HAB_AUTH_TOKEN", "secret token"),
+                                        ("HAB_STUDIO_SECRET_custom", "a=b\n'$HOME'"),
+                                        ("HAB_STUDIO_SECRET_TOOL_BINARY", "/studio/tool"),
+                                        ("ARTIFACT_PATH", "/artifacts"),
+                                        ("BUILD_PKG_TARGET", "aarch64-linux"),
+                                        ("CERT_PATH", "/certs"),
+                                        ("SSL_CERT_FILE", "/certs/custom.pem"),
+                                        ("DO_CHECK", "1"),
+                                        ("NO_INSTALL_DEPS", "1"),
+                                        ("NO_SRC_PATH", "1"),
+                                        ("SRC_PATH", "/caller/source"),
+                                        ("STUDIO_TYPE", "stage1"),
+                                        ("NO_MOUNT", "1"),
+                                        ("QUIET", "1"),
+                                        ("VERBOSE", "1"),
+                                        ("http_proxy", "http://proxy"),
+                                        ("no_proxy", "localhost"),
+                                        ("DOCKER_HOST", "unix:///docker.sock"),
+                                        ("PATH", "/caller/bin"),
+                                        ("HOME", "/caller/home"),
+                                        ("unrelated_variable", "unrelated"),
+                                        ("hab_lowercase", "ignored")]);
+            env.push(("HAB_BINARY_VALUE".into(), OsString::from_vec(b"value_\xff".to_vec())));
+            let args =
+                sudo_args(env,
+                          ["/path to/hab", "studio", "run", "echo hello"].map(OsString::from),
+                          false);
+            assert_eq!(args,
+                       ["-p",
+                        "[sudo hab-studio] password for %u: ",
+                        "--preserve-env=ARTIFACT_PATH,BUILD_PKG_TARGET,CERT_PATH,DOCKER_HOST,\
+                         DO_CHECK,HAB_AUTH_TOKEN,HAB_BINARY_VALUE,HAB_ORIGIN,\
+                         HAB_STUDIO_SECRET_TOOL_BINARY,HAB_STUDIO_SECRET_custom,NO_INSTALL_DEPS,\
+                         NO_MOUNT,NO_SRC_PATH,QUIET,SRC_PATH,SSL_CERT_FILE,STUDIO_TYPE,VERBOSE,\
+                         http_proxy,no_proxy",
+                        "/path to/hab",
+                        "studio",
+                        "run",
+                        "echo hello"].map(OsString::from));
+        }
+
+        #[test]
+        fn preserves_path_only_for_native_builds_and_only_when_present() {
+            let env = environment(&[("PATH", "/caller/bin"), ("HAB_ORIGIN", "origin")]);
+            let command = ["hab", "pkg", "build", "-N", "plan"].map(OsString::from);
+            let ordinary = sudo_args(env.clone(), command.clone(), false);
+            let native = sudo_args(env, command, true);
+            assert_eq!(ordinary[2], "--preserve-env=HAB_ORIGIN");
+            assert_eq!(native[2], "--preserve-env=HAB_ORIGIN,PATH");
+            let absent = sudo_args(environment(&[("HAB_ORIGIN", "origin")]),
+                                   ["hab".into()],
+                                   true);
+            assert_eq!(absent[2], "--preserve-env=HAB_ORIGIN");
+        }
+
+        #[test]
+        fn requests_habitat_overrides_for_sudo_to_authorize() {
+            let env = environment(&[("HAB_STUDIO_BINARY", "/caller/studio"),
+                                    ("HAB_BIN", "/caller/hab"),
+                                    ("HAB_SUP_BINARY", "/caller/sup"),
+                                    ("HAB_LAUNCH_BINARY", "/caller/launcher"),
+                                    ("HAB_PKG_EXPORT_TAR_BINARY", "/caller/exporter"),
+                                    ("HAB_ROOT_PATH", "/caller/packages"),
+                                    ("HAB_INTERPRETER_IDENT", "caller/bash")]);
+            let args = sudo_args(env, ["hab", "studio", "version"].map(OsString::from), false);
+            assert_eq!(args,
+                       ["-p",
+                        "[sudo hab-studio] password for %u: ",
+                        "--preserve-env=HAB_BIN,HAB_INTERPRETER_IDENT,HAB_LAUNCH_BINARY,\
+                         HAB_PKG_EXPORT_TAR_BINARY,HAB_ROOT_PATH,HAB_STUDIO_BINARY,\
+                         HAB_SUP_BINARY",
+                        "hab",
+                        "studio",
+                        "version"].map(OsString::from));
+        }
+
+        #[test]
+        fn excludes_unrelated_controls_and_unsafe_names() {
+            let mut env = environment(&[("FS_ROOT", "/caller/root"),
+                                        ("LD_PRELOAD", "/caller/library"),
+                                        ("BASH_ENV", "/caller/startup"),
+                                        ("SUDO_UID", "0"),
+                                        ("HAB_FAKE,HAB_STUDIO_BINARY", "injection"),
+                                        ("HAB_*", "glob injection"),
+                                        ("HAB_BAD\nNAME", "newline"),
+                                        ("HAB_KEY=value", "assignment")]);
+            env.push((OsString::from_vec(b"HAB_\xff".to_vec()), "invalid name".into()));
+            let args = sudo_args(env, ["hab", "studio", "version"].map(OsString::from), false);
+            assert_eq!(args,
+                       ["-p",
+                        "[sudo hab-studio] password for %u: ",
+                        "hab",
+                        "studio",
+                        "version"].map(OsString::from));
+        }
+
+        #[test]
+        fn an_empty_selection_never_requests_blanket_preservation() {
+            let args = sudo_args(Vec::new(), ["hab".into()], true);
+            assert_eq!(args,
+                       ["-p", "[sudo hab-studio] password for %u: ", "hab"].map(OsString::from));
         }
     }
 }
