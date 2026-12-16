@@ -305,13 +305,7 @@ mod inner {
             {
                 continue;
             }
-            let habitat_variable = name.starts_with("HAB_")
-                                   && (!name.ends_with("_BINARY")
-                                       || name.starts_with("HAB_STUDIO_SECRET_"))
-                                   && name != "HAB_BIN"
-                                   && name != "HAB_ROOT_PATH"
-                                   && name != "HAB_INTERPRETER_IDENT";
-            if habitat_variable
+            if name.starts_with("HAB_")
                || STUDIO_ENVIRONMENT.contains(&name)
                || (preserve_path && name == "PATH")
             {
@@ -429,15 +423,29 @@ mod inner {
         }
 
         #[test]
-        fn excludes_host_execution_overrides_and_unsafe_names() {
-            let mut env = environment(&[("HAB_STUDIO_BINARY", "/caller/studio"),
-                                        ("HAB_BIN", "/caller/hab"),
-                                        ("HAB_SUP_BINARY", "/caller/sup"),
-                                        ("HAB_LAUNCH_BINARY", "/caller/launcher"),
-                                        ("HAB_PKG_EXPORT_TAR_BINARY", "/caller/exporter"),
-                                        ("HAB_ROOT_PATH", "/caller/packages"),
-                                        ("HAB_INTERPRETER_IDENT", "caller/bash"),
-                                        ("FS_ROOT", "/caller/root"),
+        fn requests_habitat_overrides_for_sudo_to_authorize() {
+            let env = environment(&[("HAB_STUDIO_BINARY", "/caller/studio"),
+                                    ("HAB_BIN", "/caller/hab"),
+                                    ("HAB_SUP_BINARY", "/caller/sup"),
+                                    ("HAB_LAUNCH_BINARY", "/caller/launcher"),
+                                    ("HAB_PKG_EXPORT_TAR_BINARY", "/caller/exporter"),
+                                    ("HAB_ROOT_PATH", "/caller/packages"),
+                                    ("HAB_INTERPRETER_IDENT", "caller/bash")]);
+            let args = sudo_args(env, ["hab", "studio", "version"].map(OsString::from), false);
+            assert_eq!(args,
+                       ["-p",
+                        "[sudo hab-studio] password for %u: ",
+                        "--preserve-env=HAB_BIN,HAB_INTERPRETER_IDENT,HAB_LAUNCH_BINARY,\
+                         HAB_PKG_EXPORT_TAR_BINARY,HAB_ROOT_PATH,HAB_STUDIO_BINARY,\
+                         HAB_SUP_BINARY",
+                        "hab",
+                        "studio",
+                        "version"].map(OsString::from));
+        }
+
+        #[test]
+        fn excludes_unrelated_controls_and_unsafe_names() {
+            let mut env = environment(&[("FS_ROOT", "/caller/root"),
                                         ("LD_PRELOAD", "/caller/library"),
                                         ("BASH_ENV", "/caller/startup"),
                                         ("SUDO_UID", "0"),

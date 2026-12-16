@@ -170,7 +170,7 @@ pub(crate) struct SvcStartCommand;
 pub(crate) struct SvcStopCommand;
 
 pub async fn cli_driver(ui: &mut UI, feature_flags: FeatureFlag) -> HabResult<()> {
-    let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
+    let args: Vec<String> = std::env::args().collect();
 
     // We must manually detect a supervisor version check and call the `hab-sup` binary to get the
     // true Supervisor version.
@@ -179,7 +179,8 @@ pub async fn cli_driver(ui: &mut UI, feature_flags: FeatureFlag) -> HabResult<()
        && args.get(2)
               .is_some_and(|arg| arg == "--version" || arg == "-V")
     {
-        return start(ui, &args[2..]).await;
+        let os_args: Vec<std::ffi::OsString> = std::env::args_os().skip(2).collect();
+        return start(ui, &os_args).await;
     }
 
     // Skip license check if user is accepting the license or just asking for help or version
@@ -192,6 +193,6 @@ pub async fn cli_driver(ui: &mut UI, feature_flags: FeatureFlag) -> HabResult<()
         check_for_license_acceptance_and_prompt(ui)?;
     }
 
-    let cli = Hab::parse_from(args);
+    let cli = Hab::parse();
     cli.do_cli_command(ui, feature_flags).await
 }
