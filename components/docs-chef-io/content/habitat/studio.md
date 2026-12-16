@@ -24,45 +24,6 @@ In order to explain why that is, so that there is a common starting point, my go
 
 {{< readfile file="content/habitat/reusable/md/habitat_studio_overview.md" >}}
 
-## Environment and sudo
-
-On Linux and macOS, when Studio requires elevated privileges, `hab studio` re-runs
-`hab` through `sudo`. Non-root users still need their usual permission to run
-Habitat through sudo and may receive a password prompt.
-
-Habitat requests preservation with `sudo --preserve-env=<names>`, rather than
-`-E`. It builds the list from variables present in the caller's environment:
-
-- Names beginning with uppercase `HAB_`, including Studio secrets and values
-  loaded from CLI configuration before elevation.
-- Artifact and certificate settings: `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE`.
-- Proxy settings (`http_proxy`, `https_proxy`, `no_proxy`, `all_proxy`, and uppercase equivalents).
-- Docker client settings: `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`,
-  `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`,
-  `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
-- Build and output settings: `DEBUG`, `DO_CHECK`, `NO_INSTALL_DEPS`,
-  `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `NO_SRC_PATH`, `SRC_PATH`, `STUDIO_TYPE`,
-  `NO_MOUNT`, `QUIET`, `VERBOSE`, `RUST_LOG`, and `TERM`.
-- `PATH` only for native builds (`-N`). Other Studio modes use sudo's PATH policy.
-
-Host executable overrides named `HAB_*_BINARY` (including `HAB_STUDIO_BINARY`), `HAB_BIN`,
-`HAB_ROOT_PATH`, and `HAB_INTERPRETER_IDENT` are excluded from Habitat's request.
-Studio secrets beginning with `HAB_STUDIO_SECRET_` are preserved even when their
-names end in `_BINARY`, because their values are passed into the Studio.
-Only ordinary identifier names containing ASCII letters, digits, and underscores
-are included, so names cannot inject additional entries or wildcard patterns into
-the preservation list. Values, including secrets, are never added to command arguments.
-
-Sudo controls authorization and environment filtering. A request may be denied
-if the user's sudoers policy does not permit preserving the selected variables;
-Habitat does not bypass that policy or edit sudoers. Variables retained separately
-by administrator policy remain available. No private arguments are added to the
-`hab` command, so argument-restricted sudoers rules see the original Studio command.
-
-This requires sudo with support for `--preserve-env=list`. Sudo-rs supports that
-option starting with [version 0.2.7](https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.7).
-Commands that run without elevation retain their existing environment.
-
 ## Customizing Studio
 
 When you enter a Studio, Chef Habitat will attempt to locate `/src/.studiorc` on Linux or `/src/studio_profile.ps1` on Windows and source it.
