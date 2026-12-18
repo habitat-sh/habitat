@@ -1,16 +1,19 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.25 -->
-## [2.2.25](https://github.com/habitat-sh/habitat/tree/2.2.25) (2026-12-18)
+<!-- latest_release 2.2.26 -->
+## [2.2.26](https://github.com/habitat-sh/habitat/tree/2.2.26) (2026-12-18)
 
 #### Merged Pull Requests
-- Bump ctrlc from 3.5.3 to 3.5.4 [#10719](https://github.com/habitat-sh/habitat/pull/10719) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump actix-http from 3.22.2 to 3.22.3 [#10720](https://github.com/habitat-sh/habitat/pull/10720) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- Bump actix-http from 3.22.2 to 3.22.3 [#10720](https://github.com/habitat-sh/habitat/pull/10720) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.26 -->
+- Bump rcgen from 0.14.11 to 0.14.12 [#10724](https://github.com/habitat-sh/habitat/pull/10724) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.26 -->
+- Bump github/codeql-action from 4.39.6 to 4.39.7 [#10727](https://github.com/habitat-sh/habitat/pull/10727) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.26 -->
 - Bump ctrlc from 3.5.3 to 3.5.4 [#10719](https://github.com/habitat-sh/habitat/pull/10719) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.25 -->
 - Removed sudo -E from studio privilege escalation call [#10721](https://github.com/habitat-sh/habitat/pull/10721) ([sougata-progress](https://github.com/sougata-progress)) <!-- 2.2.24 -->
 - Validate artifact signing keys against package origins at install/download/verify [#10705](https://github.com/habitat-sh/habitat/pull/10705) ([mwrock](https://github.com/mwrock)) <!-- 2.2.23 -->
