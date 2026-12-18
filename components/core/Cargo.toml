@@ -68,7 +68,7 @@ winapi = { version = "^0.3", features = [
   "ws2def",
 ] }
 windows-acl = "*"
-windows-sys = { version = "^0.61.2", features = ["Win32_Foundation", "Win32_System_Environment"] }
+windows-sys = { version = "^0.101.0", features = ["Win32_Foundation", "Win32_System_Environment"] }
 
 [dev-dependencies]
 num_cpus = "*"                                       # For doc tests
