@@ -1,12 +1,8 @@
 Describe "`hab` correctly executes external binaries" {
     It "container exporter help" {
-        $le = "`n"
-        if ($IsWindows) {
-            $le = "`r`n"
-        }
         $out = (hab pkg export container --help | Out-String)
         $LastExitCode | Should -Be 0
-        $out | Should -BeLike "*Creates a container image from a set of Habitat packages (and optionally pushes to a remote${le}repository)*"
+        ($out -replace '\s+', ' ') | Should -BeLike "*Creates a container image from a set of Habitat packages (and optionally pushes to a remote repository)*"
     }
 
     It "tar exporter help" {
