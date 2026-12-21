@@ -2015,7 +2015,7 @@ dependencies = [
  "log",
  "prost",
  "prost-build",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "tempfile",
  "tokio",
@@ -2036,7 +2036,7 @@ dependencies = [
  "log",
  "pbr",
  "percent-encoding",
- "rand 0.10.4",
+ "rand 0.10.5",
  "regex",
  "reqwest",
  "serde",
@@ -2063,7 +2063,7 @@ dependencies = [
  "prometheus",
  "prost",
  "prost-build",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "serde_json",
  "tempfile",
@@ -2142,7 +2142,7 @@ dependencies = [
  "os_info",
  "pem",
  "pin-project",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rcgen",
  "regex",
  "reqwest",
@@ -2273,7 +2273,7 @@ dependencies = [
  "prost",
  "prost-build",
  "prost-types",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rants",
  "regex",
  "reqwest",
@@ -4028,9 +4028,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.1",
@@ -4073,7 +4073,7 @@ dependencies = [
  "native-tls",
  "nom",
  "pin-project",
- "rand 0.10.4",
+ "rand 0.9.5",
  "safer_owning_ref",
  "serde",
  "serde_json",
@@ -4235,7 +4235,7 @@ name = "retry"
 version = "1.0.0"
 source = "git+https://github.com/habitat-sh/retry#f2fca07dac8c17820352ad329109a5652f19ff07"
 dependencies = [
- "rand 0.10.4",
+ "rand 0.9.5",
  "tokio",
 ]
 
