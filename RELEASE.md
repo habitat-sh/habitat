@@ -236,7 +236,7 @@ The [Habitat Homebrew](https://github.com/habitat-sh/homebrew-habitat) repositor
 We currently use Expeditor (an internal tool) to _partially_ manage our changelog. It adds items to `CHANGELOG.md` for every PR that is merged, based on certain labels that are attached to the PR. This is all well and good.
 
 However, due to how our pipeline is structured, we can't really use
-Expeditor's built-in changelog rollup functionaltiy.
+Expeditor's built-in changelog rollup functionality.
 
 (The rollup is something Expeditor does at the current head of master;
 when we release, we are almost always going to be dealing with
@@ -346,7 +346,7 @@ a release:
 5. Container Images
 
    There are no steps currently needed to yank any container images,
-   since the binaries pull them in specifially by version tag.
+   since the binaries pull them in specifically by version tag.
 
 6. User Remediation Steps
 
