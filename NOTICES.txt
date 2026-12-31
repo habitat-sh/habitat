@@ -1,17 +1,18 @@
- Progress Chef Habitat 2.1                                                                          Updated June 2026
+
+ Progress Chef Habitat 2.2                                                                          Updated December 2026
 
  ----------------------------------------------------------------------------------------------------------------------------
  NOTICES REPORT
  ----------------------------------------------------------------------------------------------------------------------------
 
  Portions of the Products include certain open source and commercial third-party components listed below ("Third-Party
- Components"). The authors of the Third-Party Components require Progress Software Corporation ("PSC") to include the
- following notices and additional licensing terms as a condition of PSC's use of such Third-Party Components. You
- acknowledge that the authors of the Third-Party Components have no obligation to provide support to you for the Third-Party
- Components or the Product. You hereby undertake to comply with all licenses related to the applicable Third-Party
+ Components"). The authors of the Third-Party Components require Progress Software Corporation ("PSC") to include
+ the following notices and additional licensing terms as a condition of PSC's use of such Third-Party Components. You
+ acknowledge that the authors of the Third-Party Components have no obligation to provide support to you for the Third-
+ Party Components or the Product. You hereby undertake to comply with all licenses related to the applicable Third-Party
  Components. Notwithstanding anything to the contrary, to the extent that any of the terms and conditions of the Progress
- Agreement conflict, vary, or are in addition to the terms and conditions of the aforementioned third-party licenses for these
- technologies, such terms and conditions are offered by PSC alone and not by any other party.
+ Agreement conflict, vary, or are in addition to the terms and conditions of the aforementioned third-party licenses for
+ these technologies, such terms and conditions are offered by PSC alone and not by any other party.
 
  ----------------------------------------------------------------------------------------------------------------------------
  Report Content
@@ -24,31 +25,32 @@
 
  ----------------------------------------------------------------------------------------------------------------------------
 
- GENERATIVE ARTIFICIAL INTELLIGENCE INTEGRATION
-   If the Software documentation specifies integration with some form of generative artificial intelligence (AI), then the
-   Software will include a configuration to connect to AI. You acknowledge that a separate license or subscription access to
-   AI governed by the terms and conditions of a license agreement from AI licensor will be required for use and access of AI
-   capabilities integrated with the Software. You will be responsible to comply with the terms of such license agreement for a
-   valid use of AI. You acknowledge and accept that Progress is not a party to the license agreement between You and AI
-   licensor for AI use, and as a result Progress does not have any control over AI and its availability, and Progress disclaims
-   any and all liabilities for any output, error, damages, loss, etc., or any other result of Your use of AI integrated with
-   the Software.
+  GENERATIVE ARTIFICIAL INTELLIGENCE INTEGRATION
+  If the Software documentation specifies integration with some form of generative artificial intelligence (AI), then the
+  Software will include a configuration to connect to AI. You acknowledge that a separate license or subscription access
+  to AI governed by the terms and conditions of a license agreement from AI licensor will be required for use and access
+  of AI capabilities integrated with the Software. You will be responsible to comply with the terms of such license agreement
+  for a valid use of AI. You acknowledge and accept that Progress is not a party to the license agreement between You
+  and AI licensor for AI use, and as a result Progress does not have any control over AI and its availability, and Progress
+  disclaims any and all liabilities for any output, error, damages, loss, etc., or any other result of Your use of AI
+  integrated with the Software.
 
  ----------------------------------------------------------------------------------------------------------------------------
 
- NOTICE FROM PROGRESS SOFTWARE CORPORATION: Additional notices may be included in the release notes or other
- documentation that accompanies updates  received in connection with support of the Product.
+ NOTICE FROM PROGRESS SOFTWARE CORPORATION: Additional notices may be included in the release notes or
+ other documentation that accompanies updates received in connection with support of the Product.
 
  ----------------------------------------------------------------------------------------------------------------------------
 
  PUBLISH SOURCE REQUIREMENTS
- The Product contains the following third-party technologies licensed to PSC for which User is subject to the terms of a third-
- party license, a copy of which is included herein. PSC will, at Licensee's request, provide a copy of the source code for
- these third-party technologies, including modifications, if any, made by PSC. PSC may charge reasonable shipping and
- handling charges for such distribution. Licensee may also obtain the source code for these third-party technologies through
- http://iue.progress.com/3dpartysoftwares/Pages/default.aspx by following the instructions set forth therein.
+ The Product contains the following third-party technologies licensed to PSC for which User is subject to the terms of a
+ third-party license, a copy of which is included herein. PSC will, at Licensee's request, provide a copy of the source
+ code for these third-party technologies, including modifications, if any, made by PSC. PSC may charge reasonable
+ shipping and handling charges for such distribution. Licensee may also obtain the source code for these third-party
+ technologies through http://iue.progress.com/3dpartysoftwares/Pages/default.aspx by following the instructions set
+ forth therein.
 
-  Habitat core_7zip | 26.01
+  Habitat core_7zip | 26.04
   Habitat core_acl | 2.3.2
   Habitat core_attr | 2.5.2
   Habitat core_bash | 5.2.37
@@ -64,14 +66,14 @@
   Habitat core_glibc | 2.41
   Habitat core_gmp | 6.3.0
   Habitat core_grep | 3.11
-  Habitat core_gzip | 1.14
+  Habitat core_gzip | 1.15
   Habitat core_less | 668
   Habitat core_libiconv | 1.18
   Habitat core_libidn2 | 2.3.3
-  Habitat core_libunistring | 1
+  Habitat core_libunistring | 1.0
   Habitat core_linux-headers | 5.19.8
   Habitat core_lzip | 1.25
-  Habitat core_lzo | 2.1
+  Habitat core_lzo | 2.10
   Habitat core_lzop | 1.04
   Habitat core_make | 4.4.1
   Habitat core_mpfr | 4.2.1
@@ -79,9 +81,9 @@
   Habitat core_readline | 8.2.13
   Habitat core_sed | 4.9
   Habitat core_tar | 1.35
-  Habitat core_util-linux | 2.40.4
+  Habitat core_util-linux | 2.41.6
   Habitat core_wget | 1.25.0
-  Habitat core_xz | 5.8.1
+  Habitat core_xz | 5.8.3
   Habitat core_zeromq | 4.3.4
   Habitat core_zeromq | 4.3.5
   mktemp | 0.5.1
@@ -91,17 +93,18 @@
 
  LGPL LICENSE REQUIREMENTS
  The Product contains the following third-party technologies, which are subject to the terms of the GNU Library General
- Public License Version 2 (LGPL v2), GNU Lesser General Public License Version 2.1 (LGPL v2.1) or GNU Lesser General
- Public License Version 3 (LGPL v3).  In compliance with such Licenses, PSC provides You with reverse-engineering
- permission solely to the extent necessary in order to debug modifications made to libraries licensed under the LGPL v2,
- LGPL v2.1, or LGPL v3 (as identified herein).
+ Public License Version 2 (LGPL v2), GNU Lesser General Public License Version 2.1 (LGPL v2.1) or GNU Lesser
+ General Public License Version 3 (LGPL v3).  In compliance with such Licenses, PSC provides You with reverse-
+ engineering permission solely to the extent necessary in order to debug modifications made to libraries licensed under
+ the LGPL v2, LGPL v2.1, or LGPL v3 (as identified herein).
 
-  Habitat core_7zip | 26.01
+  Habitat core_7zip | 26.04
   Habitat core_acl | 2.3.2
   Habitat core_attr | 2.5.2
   Habitat core_glibc | 2.41
   Habitat core_gmp | 6.3.0
-  Habitat core_libunistring | 1
+  Habitat core_gzip | 1.15
+  Habitat core_libunistring | 1.0
   Habitat core_mpfr | 4.2.1
   Habitat core_zeromq | 4.3.4
 
@@ -114,15 +117,15 @@ Components:
 | -------------------------------------- | ------------------------------------- | ---------------------------------------- |
 | a8m/pb 1.1.1                           |                                       | MIT License                              |
 | actix-codec 0.5.2                      | https://actix.rs                      | Apache License 2.0                       |
-| actix-http 3.12.1                      | https://actix.rs                      | Apache License 2.0                       |
-| actix-macros 0.2.4                     | https://crates.io/crates/actix-macros | Apache License 2.0                       |
+| actix-http 3.22.3                      | https://actix.rs                      | (MIT License AND Apache License 2.0)     |
+| actix-macros 0.2.4                     |                                       | Apache License 2.0                       |
 | actix-router 0.5.4                     | https://actix.rs                      | Apache License 2.0                       |
-| actix-rt 2.11.0                        | https://actix.rs                      | Apache License 2.0                       |
-| actix-server 2.6.0                     | https://actix.rs                      | Apache License 2.0                       |
+| actix-rt 2.16.0                        | https://actix.rs                      | Apache License 2.0                       |
+| actix-server 2.7.0                     | https://actix.rs                      | Apache License 2.0                       |
 | actix-service 2.0.3                    | https://actix.rs                      | Apache License 2.0                       |
 | actix-tls 3.5.0                        | https://actix.rs                      | Apache License 2.0                       |
 | actix-utils 3.0.1                      | https://actix.rs                      | Apache License 2.0                       |
-| actix-web 4.13.0                       | https://actix.rs                      | Apache License 2.0                       |
+| actix-web 4.21.0                       | https://actix.rs                      | Apache License 2.0                       |
 | addr2line 0.24.2                       |                                       | Apache License 2.0                       |
 | adler2 2.0.1                           | https://crates.io/crates/adler2       | Apache License 2.0                       |
 | ahash 0.8.12                           | https://crates.io/crates/ahash        | Apache License 2.0                       |
@@ -134,61 +137,57 @@ Components:
 |                                        |   rver-rs                             |                                          |
 | alexcrichton/openssl-probe 0.2.1       | https://github.com/alexcrichton/opens | Apache License 2.0                       |
 |                                        |   sl-probe                            |                                          |
-| alexcrichton/proc-macro2 1.0.106       | https://github.com/alexcrichton/proc- | Apache License 2.0                       |
+| alexcrichton/proc-macro2 1.0.107       | https://github.com/alexcrichton/proc- | Apache License 2.0                       |
 |                                        |   macro2                              |                                          |
 | alexcrichton/rustc-demangle 0.1.26     | https://github.com/alexcrichton/rustc | Apache License 2.0                       |
 |                                        |   -demangle                           |                                          |
-| alexcrichton/socket2-rs 0.5.10         | https://github.com/alexcrichton/socke | Apache License 2.0                       |
-|                                        |   t2-rs                               |                                          |
 | alexcrichton/socket2-rs 0.6.3          | https://github.com/alexcrichton/socke | MIT License                              |
 |                                        |   t2-rs                               |                                          |
 | allocator-api2 0.2.21                  | https://github.com/zakarumych/allocat | Apache License 2.0                       |
 |                                        |   or-api2                             |                                          |
 | anstream 1.0.0                         | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
-| anstyle 1.0.13                         | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
+| anstyle 1.0.14                         | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
 | anstyle-parse 1.0.0                    | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
-| anstyle-query 1.1.4                    |                                       | Apache License 2.0                       |
-| anstyle-wincon 3.0.10                  | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
-| anyhow 1.0.102                         |                                       | Apache License 2.0                       |
-| arrayref 0.3.9                         | https://crates.io/crates/arrayref     | BSD 2-clause "Simplified" License        |
+| anstyle-query 1.1.5                    |                                       | Apache License 2.0                       |
+| anstyle-wincon 3.0.11                  | https://github.com/rust-cli/anstyle   | Apache License 2.0                       |
+| anyhow 1.0.105                         |                                       | Apache License 2.0                       |
 | asn1-rs 0.7.1                          | https://github.com/rusticata/der-pars | Apache License 2.0                       |
 |                                        |   er                                  |                                          |
 | asn1-rs-derive 0.6.0                   | https://github.com/rusticata/asn1-rs  | Apache License 2.0                       |
 | asn1-rs-impl 0.2.0                     | https://github.com/rusticata/asn1-rs  | Apache License 2.0                       |
-| async-trait 0.1.89                     | https://crates.io/crates/async-trait  | Apache License 2.0                       |
+| async-trait 0.1.92                     |                                       | Apache License 2.0                       |
 | atomic-waker 1.1.2                     | https://github.com/stjepang/atomic-wa | Apache License 2.0                       |
 |                                        |   ker                                 |                                          |
 | autocfg 1.5.0                          |                                       | Apache License 2.0                       |
-| aws-config 1.8.18                      |                                       | Apache License 2.0                       |
-| aws-credential-types 1.2.14            |                                       | Apache License 2.0                       |
-| aws-lc-rs 1.16.2                       | https://github.com/awslabs/aws-lc-rs  | Apache License 2.0                       |
-| aws-lc-sys 0.39.0                      |                                       | (MIT License AND ISC License AND Apache  |
+| aws-config 1.13.4                      |                                       | Apache License 2.0                       |
+| aws-credential-types 1.3.1             |                                       | Apache License 2.0                       |
+| aws-lc-rs 1.18.0                       | https://github.com/awslabs/aws-lc-rs  | ISC License                              |
+| aws-lc-sys 0.44.0                      |                                       | (MIT License AND ISC License AND Apache  |
 |                                        |                                       |   License 2.0 AND BSD 3-clause "New" or  |
 |                                        |                                       |   "Revised" License)                     |
-| aws-runtime 1.7.4                      |                                       | Apache License 2.0                       |
-| aws-sdk-ecr 1.119.0                    |                                       | Apache License 2.0                       |
-| aws-sdk-sso 1.101.0                    |                                       | Apache License 2.0                       |
-| aws-sdk-ssooidc 1.103.0                |                                       | Apache License 2.0                       |
-| aws-sdk-sts 1.106.0                    |                                       | Apache License 2.0                       |
-| aws-sigv4 1.4.4                        | https://github.com/davidbarsky/sigv4  | Apache License 2.0                       |
-| aws-smithy-async 1.2.14                |                                       | Apache License 2.0                       |
-| aws-smithy-http 0.63.6                 |                                       | Apache License 2.0                       |
-| aws-smithy-http-client 1.1.12          |                                       | Apache License 2.0                       |
-| aws-smithy-json 0.62.7                 |                                       | Apache License 2.0                       |
-| aws-smithy-observability 0.2.6         |                                       | Apache License 2.0                       |
-| aws-smithy-query 0.60.15               |                                       | Apache License 2.0                       |
-| aws-smithy-runtime 1.11.3              |                                       | Apache License 2.0                       |
-| aws-smithy-runtime-api 1.12.3          |                                       | Apache License 2.0                       |
-| aws-smithy-runtime-api-macros 1.0.0    | https://crates.io/crates/aws-smithy-r | Apache License 2.0                       |
-|                                        |   untime-api-macros                   |                                          |
-| aws-smithy-schema 0.1.0                |                                       | Apache License 2.0                       |
-| aws-smithy-types 1.4.9                 |                                       | Apache License 2.0                       |
-| aws-smithy-xml 0.60.15                 |                                       | Apache License 2.0                       |
-| aws-types 1.3.16                       |                                       | Apache License 2.0                       |
+| aws-runtime 1.10.4                     |                                       | Apache License 2.0                       |
+| aws-sdk-ecr 1.144.0                    |                                       | Apache License 2.0                       |
+| aws-sdk-sso 1.123.0                    |                                       | Apache License 2.0                       |
+| aws-sdk-ssooidc 1.125.0                |                                       | Apache License 2.0                       |
+| aws-sdk-sts 1.131.0                    |                                       | Apache License 2.0                       |
+| aws-sigv4 1.6.5                        | https://github.com/davidbarsky/sigv4  | Apache License 2.0                       |
+| aws-smithy-async 1.3.1                 |                                       | Apache License 2.0                       |
+| aws-smithy-http 0.64.3                 |                                       | Apache License 2.0                       |
+| aws-smithy-http-client 1.6.0           |                                       | Apache License 2.0                       |
+| aws-smithy-json 0.65.1                 |                                       | Apache License 2.0                       |
+| aws-smithy-observability 0.3.1         |                                       | Apache License 2.0                       |
+| aws-smithy-query 0.64.0                |                                       | Apache License 2.0                       |
+| aws-smithy-runtime 1.17.0              |                                       | Apache License 2.0                       |
+| aws-smithy-runtime-api 1.22.2          |                                       | Apache License 2.0                       |
+| aws-smithy-runtime-api-macros 1.2.0    |                                       | Apache License 2.0                       |
+| aws-smithy-schema 1.3.0                |                                       | Apache License 2.0                       |
+| aws-smithy-types 1.10.0                |                                       | Apache License 2.0                       |
+| aws-smithy-xml 0.64.1                  |                                       | Apache License 2.0                       |
+| aws-types 1.7.0                        |                                       | Apache License 2.0                       |
 | base64-simd 0.8.0                      | https://crates.io/crates/base64-simd  | MIT License                              |
 | bimap 0.6.3                            | https://crates.io/crates/bimap        | Apache License 2.0                       |
 | bitflags 1.3.2                         | https://github.com/bitflags/bitflags  | Apache License 2.0                       |
-| bitflags 2.12.1                        | https://github.com/bitflags/bitflags  | Apache License 2.0                       |
+| bitflags 2.13.2                        | https://github.com/bitflags/bitflags  | Apache License 2.0                       |
 | bit-vec 0.8.0                          | https://github.com/contain-rs/bit-vec | Apache License 2.0                       |
 | bit-vec 0.9.1                          | https://github.com/contain-rs/bit-vec | Apache License 2.0                       |
 | block2 0.6.2                           | https://crates.io/crates/block2       | MIT License                              |
@@ -196,7 +195,7 @@ Components:
 | block-buffer 0.12.0                    |                                       | Apache License 2.0                       |
 | bluss/arrayvec 0.7.6                   |                                       | Apache License 2.0                       |
 | bluss/either 1.15.0                    |                                       | Apache License 2.0                       |
-| bluss/indexmap 2.13.0                  | https://docs.rs/indexmap/             | Apache License 2.0                       |
+| bluss/indexmap 2.14.2                  |                                       | (MIT License AND Apache License 2.0)     |
 | bluss/scopeguard 1.2.0                 |                                       | Apache License 2.0                       |
 | borrow-or-share 0.2.4                  | https://crates.io/crates/borrow-or-sh | MIT License                              |
 |                                        |   are                                 |                                          |
@@ -204,31 +203,30 @@ Components:
 | briansmith/untrusted 0.9.0             |                                       | ISC License                              |
 | broadcast 0.1.0                        | https://github.com/softprops/broadcas | MIT License                              |
 |                                        |   t                                   |                                          |
-| BurntSushi/byteorder 1.5.0             | https://github.com/BurntSushi/byteord | The Unlicense                            |
+| BurntSushi/byteorder 1.5.1             | https://github.com/BurntSushi/byteord | MIT License                              |
 |                                        |   er                                  |                                          |
-| BurntSushi/regex-automata 0.4.12       | https://github.com/BurntSushi/regex-a | MIT License                              |
+| BurntSushi/regex-automata 0.4.19       | https://github.com/BurntSushi/regex-a | Apache License 2.0                       |
 |                                        |   utomata                             |                                          |
 | BurntSushi/rust-memchr 2.7.5           | https://github.com/BurntSushi/rust-me | MIT License                              |
 |                                        |   mchr                                |                                          |
-| BurntSushi/same-file 1.0.6             | https://github.com/BurntSushi/same-fi | MIT License                              |
+| BurntSushi/same-file 1.0.6             | https://github.com/BurntSushi/same-fi | (MIT License AND The Unlicense)          |
 |                                        |   le                                  |                                          |
 | BurntSushi/termcolor 1.4.1             | https://github.com/BurntSushi/termcol | The Unlicense                            |
 |                                        |   or                                  |                                          |
-| BurntSushi/walkdir 2.5.0               | https://github.com/BurntSushi/walkdir | The Unlicense                            |
+| BurntSushi/walkdir 2.5.1               | https://github.com/BurntSushi/walkdir | MIT License                              |
 | bytecount 0.6.9                        | https://crates.io/crates/bytecount    | Apache License 2.0                       |
 | bytestring 1.4.0                       | https://actix.rs                      | Apache License 2.0                       |
 | bytes-utils 0.1.4                      | https://crates.io/crates/bytes-utils  | Apache License 2.0                       |
 | caps 0.5.6                             |                                       | Apache License 2.0                       |
-| cc 1.2.63                              |                                       | Apache License 2.0                       |
+| cc-rs 1.13.0                           | https://docs.rs/cc                    | Apache License 2.0                       |
 | cesarb/constant_time_eq 0.4.2          |                                       | Apache License 2.0                       |
-| cfg_aliases 0.2.1                      | https://github.com/katharostech/cfg_a | MIT License                              |
+| cesarb/constant_time_eq 0.6.1          |                                       | Apache License 2.0                       |
+| cfg_aliases 0.2.2                      | https://github.com/katharostech/cfg_a | MIT License                              |
 |                                        |   liases                              |                                          |
-| cfg-expr 0.15.8                        | https://github.com/EmbarkStudios/cfg- | Apache License 2.0                       |
-|                                        |   expr                                |                                          |
-| chacha20 0.10.0                        | https://crates.io/crates/chacha20     | Apache License 2.0                       |
+| chacha20 0.10.2                        |                                       | Apache License 2.0                       |
 | chronotope/chrono 0.4.45               | https://github.com/chronotope/chrono  | Apache License 2.0                       |
-| clap_complete 4.6.5                    |                                       | Apache License 2.0                       |
-| clap-rs/clap 4.6.1                     | https://github.com/clap-rs/clap       | Apache License 2.0                       |
+| clap_complete 4.6.12                   |                                       | Apache License 2.0                       |
+| clap-rs/clap 4.6.10                    | https://github.com/clap-rs/clap       | Apache License 2.0                       |
 | cobs 0.3.0                             |                                       | Apache License 2.0                       |
 | colin-kiegel/rust-derive-builder       |                                       | Apache License 2.0                       |
 |   0.20.2                               |                                       |                                          |
@@ -241,60 +239,50 @@ Components:
 | cpu-time 1.0.0                         | https://github.com/tailhook/cpu-time  | Apache License 2.0                       |
 | crossbeam-channel 0.5.15               | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
 |                                        |   beam                                |                                          |
-| crossbeam-deque 0.8.6                  | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
-|                                        |   beam/tree/master/crossbeam-deque    |                                          |
-| crossbeam-epoch 0.9.18                 | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
-|                                        |   beam                                |                                          |
-| crossbeam-queue 0.3.12                 | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
-|                                        |   beam/tree/master/crossbeam-utils    |                                          |
-| crossbeam (rust) 0.8.4                 | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
-|                                        |   beam                                |                                          |
 | crossbeam-utils 0.8.21                 | https://github.com/crossbeam-rs/cross | Apache License 2.0                       |
 |                                        |   beam/tree/master/crossbeam-utils    |                                          |
-| ct-codecs 1.1.6                        | https://github.com/jedisct1/rust-ct-c | MIT License                              |
+| ct-codecs 1.1.8                        | https://github.com/jedisct1/rust-ct-c | MIT License                              |
 |                                        |   odecs                               |                                          |
-| ctor 0.9.1                             |                                       | MIT License                              |
+| ctor 1.0.13                            |                                       | Apache License 2.0                       |
 | danburkert/fs2-rs 0.4.3                |                                       | Apache License 2.0                       |
-| danburkert/prost 0.14.3                |                                       | Apache License 2.0                       |
+| danburkert/prost 0.14.6                |                                       | Apache License 2.0                       |
 | dary_heap 0.3.8                        |                                       | Apache License 2.0                       |
 | deranged 0.5.5                         |                                       | Apache License 2.0                       |
 | der-parser 10.0.0                      | https://github.com/rusticata/der-pars | Apache License 2.0                       |
 |                                        |   er                                  |                                          |
 | destructure_traitobject 0.2.0          |                                       | Apache License 2.0                       |
-| Detegr/rust-ctrlc 3.5.2                | https://github.com/Detegr/rust-ctrlc  | Apache License 2.0                       |
+| Detegr/rust-ctrlc 3.5.4                | https://github.com/Detegr/rust-ctrlc  | Apache License 2.0                       |
 | dguo/strsim-rs 0.11.1                  | https://github.com/dguo/strsim-rs     | MIT License                              |
 | digest 0.10.7                          |                                       | Apache License 2.0                       |
 | digest 0.11.2                          |                                       | Apache License 2.0                       |
-| dircpy 0.3.19                          |                                       | MIT License                              |
-| dirs 6.0.0                             | https://crates.io/crates/dirs         | Apache License 2.0                       |
+| dirs 7.0.0                             |                                       | Apache License 2.0                       |
 | dirs-sys 0.5.0                         | https://crates.io/crates/dirs-sys     | Apache License 2.0                       |
 | dispatch2 0.3.0                        | https://www.github.com/marysaka/dispa | Apache License 2.0                       |
 |                                        |   tch2                                |                                          |
 | displaydoc 0.2.5                       | https://github.com/yaahc/displaydoc   | Apache License 2.0                       |
-| dns-lookup 3.0.1                       |                                       | Apache License 2.0                       |
+| dns-lookup 4.0.2                       |                                       | Apache License 2.0                       |
 | dtolnay/itoa 1.0.17                    |                                       | Apache License 2.0                       |
-| dtolnay/quote 1.0.45                   |                                       | Apache License 2.0                       |
+| dtolnay/quote 1.0.47                   |                                       | Apache License 2.0                       |
 | dtolnay/ryu 1.0.23                     |                                       | Apache License 2.0                       |
 | dtolnay/serde-yaml 0.9.34+deprecated   | http://github.com/dtolnay/serde-yaml/ | Apache License 2.0                       |
 | dunce 1.0.5                            | https://gitlab.com/kornelski/dunce    | Apache License 2.0                       |
-| email_address 0.2.9                    | https://crates.io/crates/email_addres | MIT License                              |
-|                                        |   s                                   |                                          |
+| email_address 0.2.9                    |                                       | MIT License                              |
 | embedded-io 0.4.0                      | https://crates.io/crates/embedded-io  | Apache License 2.0                       |
 | embedded-io 0.6.1                      | https://crates.io/crates/embedded-io  | Apache License 2.0                       |
 | encoding_rs 0.8.35                     | https://docs.rs/encoding_rs/          | BSD 3-clause "New" or "Revised" License  |
-| env_logger 0.11.10                     |                                       | MIT License                              |
+| env_logger 0.11.12                     |                                       | Apache License 2.0                       |
 | env_proxy 0.4.1                        | https://github.com/inejge/env_proxy   | Apache License 2.0                       |
-| equivalent 1.0.2                       | https://crates.io/crates/equivalent   | Apache License 2.0                       |
-| errno 0.3.14                           |                                       | Apache License 2.0                       |
+| equivalent 1.0.2                       |                                       | Apache License 2.0                       |
+| errno 0.3.15                           |                                       | Apache License 2.0                       |
 | fancy-regex 0.16.2                     | https://github.com/fancy-regex/fancy- | MIT License                              |
 |                                        |   regex                               |                                          |
 | fastrand 2.3.0                         | https://github.com/smol-rs/fastrand   | Apache License 2.0                       |
-| field-offset 0.3.6                     | https://crates.io/crates/field-offset | Apache License 2.0                       |
-| filetime 0.2.26                        | https://github.com/alexcrichton/filet | Apache License 2.0                       |
+| field-offset 0.3.6                     |                                       | Apache License 2.0                       |
+| filetime 0.2.30                        | https://github.com/alexcrichton/filet | Apache License 2.0                       |
 |                                        |   ime                                 |                                          |
 | fitzgen/bumpalo 3.19.0                 |                                       | Apache License 2.0                       |
-| fixedbitset 0.5.7                      | https://crates.io/crates/fixedbitset  | Apache License 2.0                       |
-| flate2 1.1.9                           | https://github.com/alexcrichton/flate | Apache License 2.0                       |
+| fixedbitset 0.5.7                      |                                       | Apache License 2.0                       |
+| flate2 1.1.11                          | https://github.com/alexcrichton/flate | Apache License 2.0                       |
 |                                        |   2-rs                                |                                          |
 | fluent-uri 0.3.2                       | https://crates.io/crates/fluent-uri   | MIT License                              |
 | foldhash 0.1.5                         | https://crates.io/crates/foldhash     | zlib License                             |
@@ -303,12 +291,10 @@ Components:
 |                                        |   ypes                                |                                          |
 | foreign-types 0.3.2                    | https://github.com/sfackler/foreign-t | Apache License 2.0                       |
 |                                        |   ypes                                |                                          |
-| form_urlencoded 1.2.2                  | https://crates.io/crates/form_urlenco | Apache License 2.0                       |
-|                                        |   ded                                 |                                          |
+| form_urlencoded 1.2.3                  |                                       | Apache License 2.0                       |
 | fraction 0.15.4                        | https://github.com/dnsl48/fraction.gi | Apache License 2.0                       |
 |                                        |   t                                   |                                          |
-| fsevent-sys 4.1.0                      |                                       | MIT License                              |
-| futures-task 0.3.32                    | https://rust-lang-nursery.github.io/f | Apache License 2.0                       |
+| futures-task 0.3.34                    | https://rust-lang-nursery.github.io/f | Apache License 2.0                       |
 |                                        |   utures-rs                           |                                          |
 | generic-array 0.14.7                   | https://crates.io/crates/generic-arra | MIT License                              |
 |                                        |   y                                   |                                          |
@@ -317,9 +303,9 @@ Components:
 | getrandom 0.4.1                        |                                       | Apache License 2.0                       |
 | Gilnaa/memoffset 0.9.1                 |                                       | MIT License                              |
 | gimli-rs 0.31.1                        | https://docs.rs/gimli/                | Apache License 2.0                       |
-| glob 0.3.3                             | https://github.com/rust-lang/glob     | Apache License 2.0                       |
-| Habitat core_7zip 26.01                |                                       | GNU Lesser General Public License v2.1   |
-|                                        |                                       |   only                                   |
+| glob 0.3.4                             | https://github.com/rust-lang/glob     | Apache License 2.0                       |
+| Habitat core_7zip 26.04                |                                       | GNU Lesser General Public License v2.1   |
+|                                        |                                       |   or later                               |
 | Habitat core_acl 2.3.2                 |                                       | (GNU Lesser General Public License v2.1  |
 |                                        |                                       |   only AND GNU General Public License    |
 |                                        |                                       |   v2.0 only)                             |
@@ -346,8 +332,9 @@ Components:
 | Habitat core_gmp 6.3.0                 |                                       | GNU Lesser General Public License v3.0   |
 |                                        |                                       |   only                                   |
 | Habitat core_grep 3.11                 |                                       | GNU General Public License v3.0 only     |
-| Habitat core_gzip 1.14                 |                                       | GNU General Public License v3.0 or later |
-| Habitat core_hab-cc-wrapper 1.0.0      |                                       | PSC Product License                      |
+| Habitat core_gzip 1.15                 |                                       | GNU Lesser General Public License v3.0   |
+|                                        |                                       |   or later                               |
+| Habitat core_hab-cc-wrapper 1.0.0      |                                       | Apache License 2.0                       |
 | Habitat core_hab-ld-wrapper 1.0.0      |                                       | PSC Product License                      |
 | Habitat core_icu 74.2                  |                                       | Unicode License v3                       |
 | Habitat core_less 668                  |                                       | GNU General Public License v3.0 only     |
@@ -369,7 +356,7 @@ Components:
 | Habitat core_mpfr 4.2.1                |                                       | GNU Lesser General Public License v3.0   |
 |                                        |                                       |   or later                               |
 | Habitat core_ncurses 6.5               |                                       | MIT License                              |
-| Habitat core_openssl 3.5.6             |                                       | OpenSSL Combined License                 |
+| Habitat core_openssl 3.5.10            |                                       | Apache License 2.0                       |
 | Habitat core_patch 2.7.6               |                                       | GNU General Public License v3.0 or later |
 | Habitat core_pcre2 10.42               |                                       | BSD 3-clause "New" or "Revised" License  |
 | Habitat core_powershell 7.5.7          |                                       | MIT License                              |
@@ -379,13 +366,14 @@ Components:
 | Habitat core_tar 1.35                  |                                       | GNU General Public License v3.0 or later |
 | Habitat core_toml-cli 0.2.3            |                                       | MIT License                              |
 | Habitat core_unzip 6.0                 |                                       | Info-ZIP License                         |
-| Habitat core_util-linux 2.40.4         |                                       | GNU General Public License v2.0 only     |
+| Habitat core_util-linux 2.41.6         |                                       | GNU Library General Public License v2    |
+|                                        |                                       |   or later                               |
 | Habitat core_vim 9.1.1166              |                                       | Vim License                              |
 | Habitat core_visual-cpp-redist-2022    |                                       | Microsoft Visual Studio Enterprise       |
 |   14.44.35208.0                        |                                       |   2022, Visual Studio Professional       |
 |                                        |                                       |   2022, and Trial Edition                |
 | Habitat core_wget 1.25.0               |                                       | GNU General Public License v3.0 or later |
-| Habitat core_xz 5.8.1                  |                                       | GNU General Public License v2.0 or later |
+| Habitat core_xz 5.8.3                  |                                       | GNU General Public License v2.0 or later |
 | Habitat core_zeromq 4.3.4              |                                       | (GNU Lesser General Public License v3.0  |
 |                                        |                                       |   or later AND GNU General Public        |
 |                                        |                                       |   License v3.0 or later)                 |
@@ -394,82 +382,93 @@ Components:
 | Habitat core_zstd 1.5.7                |                                       | BSD 3-clause "New" or "Revised" License  |
 | heck 0.5.0                             | https://github.com/withoutboats/heck  | Apache License 2.0                       |
 | hex 0.4.3                              | https://crates.io/crates/hex          | Apache License 2.0                       |
-| httpdate 1.0.3                         | https://crates.io/crates/httpdate     | Apache License 2.0                       |
+| httpdate 1.0.3                         |                                       | Apache License 2.0                       |
 | hybrid-array 0.4.10                    |                                       | Apache License 2.0                       |
-| hyper 1.10.1                           |                                       | MIT License                              |
-| hyperium/h2 0.3.27                     | https://github.com/crates-patch       | MIT License                              |
-| hyperium/h2 0.4.14                     | https://github.com/crates-patch       | MIT License                              |
+| Hyper HTTP library 1.13.0              | https://hyper.rs                      | MIT License                              |
+| hyperium/h2 0.4.16                     | https://github.com/crates-patch       | MIT License                              |
 | hyperium/http 0.2.12                   | https://github.com/hyperium/http      | Apache License 2.0                       |
 | hyperium/http 1.3.1                    | https://github.com/hyperium/http      | Apache License 2.0                       |
 | hyperium/http-body 0.1.3               | https://github.com/hyperium/http-body | MIT License                              |
-| hyperium/http-body 0.4.6               | https://github.com/hyperium/http-body | MIT License                              |
 | hyperium/http-body 1.0.1               | https://github.com/hyperium/http-body | MIT License                              |
-| hyperium/mime 0.3.17                   | https://github.com/hyperium/mime      | MIT License                              |
+| hyperium/mime 0.3.17                   |                                       | MIT License                              |
 | hyper-rustls 0.27.7                    | https://github.com/ctz/hyper-rustls   | Apache License 2.0                       |
 | hyper-tls 0.6.0                        | https://crates.io/crates/hyper-tls    | Apache License 2.0                       |
 | hyper-util 0.1.16                      | https://hyper.rs                      | MIT License                              |
 | ia0/data-encoding 2.9.0                |                                       | MIT License                              |
 | iana-time-zone 0.1.63                  | https://crates.io/crates/iana-time-zo | Apache License 2.0                       |
 |                                        |   ne                                  |                                          |
+| icu_collections 2.0.0                  | https://icu4x.unicode.org             | Unicode License v3                       |
+| icu_locale_core 2.0.0                  | https://icu4x.unicode.org             | Unicode License v3                       |
 | icu_normalizer 2.0.0                   | https://icu4x.unicode.org             | Unicode License v3                       |
+| icu_normalizer_data 2.0.0              | https://icu4x.unicode.org             | Unicode License v3                       |
+| icu_properties 2.0.1                   | https://icu4x.unicode.org             | Unicode License v3                       |
+| icu_properties_data 2.0.1              | https://icu4x.unicode.org             | Unicode License v3                       |
 | icu_provider 2.0.0                     | https://icu4x.unicode.org             | Unicode License v3                       |
 | idna 1.1.0                             | https://crates.io/crates/idna         | Apache License 2.0                       |
 | idna_adapter 1.2.1                     | https://docs.rs/crate/idna_adapter/la | Apache License 2.0                       |
 |                                        |   test                                |                                          |
-| impl-more 0.1.9                        | https://crates.io/crates/impl-more    | Apache License 2.0                       |
-| inotify 0.11.0                         |                                       | ISC License                              |
-| inotify-sys 0.1.5                      | https://crates.io/crates/inotify-sys  | ISC License                              |
+| impl-more 0.1.9                        |                                       | Apache License 2.0                       |
+| impl-more 0.3.11                       |                                       | (MIT License AND Apache License 2.0)     |
+| inotify 0.11.5                         |                                       | ISC License                              |
+| inotify-sys 0.1.8                      |                                       | ISC License                              |
 | ipnet 2.11.0                           |                                       | Apache License 2.0                       |
 | iri-string 0.7.8                       |                                       | Apache License 2.0                       |
 | is_terminal_polyfill 1.70.1            |                                       | Apache License 2.0                       |
 | JelteF/derive_more 2.0.1               | http://github.com/JelteF/derive_more/ | MIT License                              |
-| jiff 0.2.23                            |                                       | MIT License                              |
+| jiff 1.1.0                             |                                       | MIT License                              |
+| jiff-core 1.1.0                        | https://github.com/BurntSushi/jiff/tr | MIT License                              |
+|                                        |   ee/master/crates/jiff-core          |                                          |
+| jiff-static 1.1.0                      | https://github.com/BurntSushi/jiff/tr | MIT License                              |
+|                                        |   ee/master/crates/jiff-static        |                                          |
+| jiff-tzdb 1.0.0                        | https://github.com/BurntSushi/jiff/tr | MIT License                              |
+|                                        |   ee/master/jiff-tzdb                 |                                          |
+| jiff-tzdb-platform 1.0.0               | https://github.com/BurntSushi/jiff/tr | MIT License                              |
+|                                        |   ee/master/jiff-tzdb-platform        |                                          |
 | jsonschema 0.33.0                      |                                       | MIT License                              |
-| jwalk 0.8.1                            | https://github.com/jessegrosjean/jwal | MIT License                              |
-|                                        |   k                                   |                                          |
-| Kimundi/rustc-version-rs 0.4.1         | https://github.com/Kimundi/rustc-vers | Apache License 2.0                       |
-|                                        |   ion-rs.git                          |                                          |
+| Kimundi/rustc-version-rs 0.4.1         |                                       | Apache License 2.0                       |
 | language-tags 0.3.2                    | https://crates.io/crates/language-tag | Apache License 2.0                       |
 |                                        |   s                                   |                                          |
-| lazy_static 1.5.0                      | https://github.com/rust-lang-nursery/ | Apache License 2.0                       |
+| lazy_static 1.5.1                      | https://github.com/rust-lang-nursery/ | Apache License 2.0                       |
 |                                        |   lazy-static.rs                      |                                          |
-| libflate 2.3.0                         | https://github.com/sile/libflate      | MIT License                              |
+| libflate 2.3.2                         | https://github.com/sile/libflate      | MIT License                              |
 | libflate_lz77 2.3.0                    | https://github.com/sile/libflate      | MIT License                              |
-| libsodium-rs 0.2.4                     | https://github.com/jedisct1/libsodium | MIT License                              |
+| libsodium-rs 0.3.1                     | https://github.com/jedisct1/libsodium | MIT License                              |
 |                                        |   -rs                                 |                                          |
-| libsodium-sys-stable 1.24.0            |                                       | MIT License                              |
+| libsodium-sys-stable 1.24.5            |                                       | Apache License 2.0                       |
 | linked-hash-map 0.5.6                  | https://github.com/contain-rs/linked- | Apache License 2.0                       |
 |                                        |   hash-map                            |                                          |
 | linux-raw-sys 0.12.1                   |                                       | Apache License 2.0                       |
 | litemap 0.8.0                          |                                       | Unicode License v3                       |
-| local-waker 0.1.4                      | https://crates.io/crates/local-waker  | Apache License 2.0                       |
+| local-waker 0.1.4                      |                                       | Apache License 2.0                       |
 | lock_api 0.4.14                        |                                       | Apache License 2.0                       |
-| log 0.4.32                             |                                       | Apache License 2.0                       |
+| log 0.4.35                             |                                       | Apache License 2.0                       |
 | log4rs 1.4.0                           |                                       | Apache License 2.0                       |
 | log-mdc 0.1.0                          | https://crates.io/crates/log-mdc      | Apache License 2.0                       |
 | lzma-sys 0.1.20                        | https://github.com/alexcrichton/xz2-r | Apache License 2.0                       |
 |                                        |   s                                   |                                          |
+| madsmtm/objc2 0.3.2                    |                                       | Apache License 2.0                       |
 | matklad/once_cell 1.21.3               |                                       | Apache License 2.0                       |
 | maybe-dangling 0.1.2                   |                                       | Apache License 2.0                       |
+| metadeps 1.1.2                         | https://crates.io/crates/metadeps     | Apache License 2.0                       |
 | minimal-lexical 0.2.1                  | https://crates.io/crates/minimal-lexi | Apache License 2.0                       |
 |                                        |   cal                                 |                                          |
-| minisign-verify 0.2.5                  | https://github.com/jedisct1/rust-mini | MIT License                              |
+| minisign-verify 0.3.0                  | https://github.com/jedisct1/rust-mini | MIT License                              |
 |                                        |   sign-verify                         |                                          |
-| miniz_oxide 0.8.9                      | https://github.com/Frommi/miniz_oxide | Apache License 2.0                       |
+| miniz_oxide 0.9.1                      | https://github.com/Frommi/miniz_oxide | Apache License 2.0                       |
 |                                        |   /tree/master/miniz_oxide            |                                          |
-| miniz-oxide 0.8.9                      |                                       | MIT License                              |
-| mitsuhiko/rust-sha1 0.10.6             |                                       | Apache License 2.0                       |
+| miniz-oxide 0.9.1                      |                                       | MIT License                              |
 | mktemp 0.5.1                           | https://samgiles.github.io/rs-mktemp/ | Mozilla Public License 2.0               |
 |                                        |   mktemp                              |                                          |
-| mmastrac/rust-ctor 0.0.12              |                                       | MIT License                              |
-| mmastrac/rust-ctor 0.6.0               |                                       | MIT License                              |
+| mmastrac/rust-ctor 0.19.3              |                                       | Apache License 2.0                       |
+| mmastrac/rust-ctor 0.2.3               |                                       | Apache License 2.0                       |
 | mock_instant 0.6.0                     |                                       | BSD Zero Clause License                  |
 | multimap 0.10.1                        | https://crates.io/crates/multimap     | Apache License 2.0                       |
 | native-tls 0.2.18                      | https://lib.rs/crates/native-tls      | Apache License 2.0                       |
-| nix 0.31.3                             |                                       | MIT License                              |
+| nix-rust/nix 0.31.4                    | https://github.com/nix-rust/nix       | MIT License                              |
+| nix-rust/nix 0.32.0                    | https://github.com/nix-rust/nix       | MIT License                              |
 | no_std_io2 0.9.3                       |                                       | Apache License 2.0                       |
-| notify 2.0.0                           | https://github.com/notify-rs/notify   | Creative Commons Zero v1.0 Universal     |
-| notify 8.2.0                           | https://github.com/notify-rs/notify   | Creative Commons Zero v1.0 Universal     |
+| notify 2.3.1                           | https://github.com/notify-rs/notify   | Creative Commons Zero v1.0 Universal     |
+| notify 9.0.0                           | https://github.com/notify-rs/notify   | Creative Commons Zero v1.0 Universal     |
 | nox/serde_urlencoded 0.7.1             |                                       | Apache License 2.0                       |
 | num 0.4.3                              | https://github.com/rust-num/num       | Apache License 2.0                       |
 | num-bigint 0.4.6                       | https://github.com/rust-num/num-bigin | Apache License 2.0                       |
@@ -481,37 +480,35 @@ Components:
 | num-integer 0.1.46                     | https://github.com/rust-num/num-integ | Apache License 2.0                       |
 |                                        |   er                                  |                                          |
 | num-iter 0.1.45                        | https://github.com/rust-num/num-iter  | Apache License 2.0                       |
-| num-modular 0.6.1                      | https://crates.io/crates/num-modular  | Apache License 2.0                       |
+| num-modular 0.6.1                      |                                       | Apache License 2.0                       |
 | num-order 1.2.0                        | https://crates.io/crates/num-order    | Apache License 2.0                       |
 | num-rational 0.4.2                     | https://github.com/rust-num/num-ratio | Apache License 2.0                       |
 |                                        |   nal                                 |                                          |
 | num-traits 0.2.19                      | https://github.com/rust-num/num-trait | Apache License 2.0                       |
 |                                        |   s                                   |                                          |
-| objc2 0.6.3                            | https://crates.io/crates/objc2        | MIT License                              |
+| objc2 0.6.3                            |                                       | MIT License                              |
 | objc2-core-foundation 0.3.2            | https://crates.io/crates/objc2-core-f | Apache License 2.0                       |
 |                                        |   oundation                           |                                          |
 | objc2-encode 4.1.0                     | https://crates.io/crates/objc2-encode | MIT License                              |
 | objc2-foundation 0.3.2                 | https://crates.io/crates/objc2-founda | MIT License                              |
 |                                        |   tion                                |                                          |
 | object-rs 0.36.7                       | https://crates.io/crates/object       | Apache License 2.0                       |
-| oconnor663/blake2_simd 1.0.4           |                                       | MIT License                              |
+| oconnor663/blake2_simd 1.0.5           |                                       | MIT License                              |
 | oid-registry 0.8.1                     | https://github.com/rusticata/oid-regi | Apache License 2.0                       |
 |                                        |   stry                                |                                          |
 | once_cell_polyfill 1.70.1              | https://crates.io/crates/once_cell_po | Apache License 2.0                       |
 |                                        |   lyfill                              |                                          |
-| openssl-macros 0.1.1                   | https://crates.io/crates/openssl-macr | Apache License 2.0                       |
-|                                        |   os                                  |                                          |
+| openssl-macros 0.1.1                   |                                       | Apache License 2.0                       |
 | openssl-src 300.5.2+3.5.2              |                                       | Apache License 2.0                       |
 | option-ext 0.2.0                       | https://github.com/soc/option-ext     | Mozilla Public License 2.0               |
 | ordered-float 2.10.1                   |                                       | MIT License                              |
-| ordian/toml_edit 0.22.27               |                                       | Apache License 2.0                       |
 | os_info 3.15.0                         |                                       | MIT License                              |
 | outref 0.5.2                           | https://crates.io/crates/outref       | MIT License                              |
 | paholg/typenum 1.18.0                  |                                       | Apache License 2.0                       |
 | parking_lot 0.12.5                     |                                       | Apache License 2.0                       |
 | parking_lot_core 0.9.12                |                                       | Apache License 2.0                       |
 | pastey 0.2.3                           |                                       | Apache License 2.0                       |
-| pem 3.0.6                              | https://github.com/jcreekmore/pem-rs. | MIT License                              |
+| pem 4.0.0                              | https://github.com/jcreekmore/pem-rs. | MIT License                              |
 |                                        |   git                                 |                                          |
 | percent-encoding 2.3.2                 | https://crates.io/crates/percent-enco | Apache License 2.0                       |
 |                                        |   ding                                |                                          |
@@ -519,104 +516,106 @@ Components:
 | petgraph 0.8.3                         |                                       | Apache License 2.0                       |
 | pingcap/rust-prometheus 0.14.0         | https://github.com/pingcap/rust-prome | Apache License 2.0                       |
 |                                        |   theus                               |                                          |
-| pin-project 1.1.13                     | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
+| pin-project 1.2.0                      | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
 |                                        |   t                                   |                                          |
-| pin-project-internal 1.1.13            | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
+| pin-project-internal 1.2.0             | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
 |                                        |   t                                   |                                          |
-| pin-project-lite 0.2.16                | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
+| pin-project-lite 0.2.19                | https://github.com/taiki-e/pin-projec | Apache License 2.0                       |
 |                                        |   t-lite                              |                                          |
-| pin-utils 0.1.0                        | https://crates.io/crates/pin-utils    | Apache License 2.0                       |
-| pkg-config 0.3.32                      |                                       | Apache License 2.0                       |
-| postcard 1.1.3                         | https://crates.io/crates/postcard     | Apache License 2.0                       |
-| powerfmt 0.2.0                         | https://crates.io/crates/powerfmt     | Apache License 2.0                       |
+| pkg-config 0.3.34                      |                                       | Apache License 2.0                       |
+| postcard 1.1.3                         |                                       | Apache License 2.0                       |
+| potential_utf 0.1.2                    | https://icu4x.unicode.org             | Unicode License Agreement - Data Files   |
+|                                        |                                       |   and Software (2016)                    |
+| powerfmt 0.2.0                         |                                       | Apache License 2.0                       |
 | ppv-lite86 0.2.21                      | https://crates.io/crates/ppv-lite86   | Apache License 2.0                       |
-| prettyplease 0.2.37                    | https://crates.io/crates/prettyplease | Apache License 2.0                       |
-| prost-build 0.14.3                     |                                       | Apache License 2.0                       |
-| prost-derive 0.14.3                    |                                       | Apache License 2.0                       |
-| prost-types 0.14.3                     |                                       | Apache License 2.0                       |
+| prettyplease 0.3.0                     |                                       | Apache License 2.0                       |
+| prost-build 0.14.6                     |                                       | Apache License 2.0                       |
+| prost-derive 0.14.6                    |                                       | Apache License 2.0                       |
+| prost-types 0.14.6                     |                                       | Apache License 2.0                       |
 | rand_chacha 0.9.0                      | https://crates.io/crates/rand_chacha  | Apache License 2.0                       |
 | rand_core 0.10.0                       | https://crates.io/crates/rand_core    | Apache License 2.0                       |
-| rand_core 0.9.3                        | https://crates.io/crates/rand_core    | Apache License 2.0                       |
+| rand_core 0.9.5                        | https://crates.io/crates/rand_core    | Apache License 2.0                       |
 | rants 0.6.1                            |                                       | Apache License 2.0                       |
-| rayon 1.11.0                           | https://github.com/rayon-rs/rayon     | Apache License 2.0                       |
-| rayon 1.13.0                           | https://github.com/rayon-rs/rayon     | Apache License 2.0                       |
-| rcgen 0.14.8                           |                                       | Apache License 2.0                       |
-| ref-cast 1.0.25                        | https://crates.io/crates/ref-cast     | Apache License 2.0                       |
-| ref-cast-impl 1.0.25                   | https://crates.io/crates/ref-cast-imp | Apache License 2.0                       |
-|                                        |   l                                   |                                          |
+| rcgen 0.14.12                          |                                       | Apache License 2.0                       |
+| ref-cast 1.0.25                        |                                       | Apache License 2.0                       |
+| ref-cast-impl 1.0.25                   |                                       | Apache License 2.0                       |
 | referencing 0.33.0                     |                                       | MIT License                              |
-| regex-syntax 0.8.6                     | https://github.com/rust-lang/regex    | Apache License 2.0                       |
-| remram44/adler32-rs 1.2.0              | https://github.com/remram44/adler32-r | zlib License                             |
-|                                        |   s.git                               |                                          |
+| regex-lite 0.1.7                       | https://github.com/rust-lang/regex/is | Apache License 2.0                       |
+|                                        |   sues/961                            |                                          |
+| regex-syntax 0.8.12                    | https://github.com/rust-lang/regex    | Apache License 2.0                       |
+| remram44/adler32-rs 1.2.0              |                                       | zlib License                             |
 | retry 1.0.0                            | https://github.com/jimmycuadra/retry  | MIT License                              |
 | rle-decode-fast 1.0.3                  | https://crates.io/crates/rle-decode-f | Apache License 2.0                       |
 |                                        |   ast                                 |                                          |
 | rust-aho-corasick 1.1.3                | https://github.com/BurntSushi/aho-cor | The Unlicense                            |
 |                                        |   asick                               |                                          |
 | rust-base64 0.22.1                     |                                       | Apache License 2.0                       |
+| rust-base64 0.23.1                     |                                       | Apache License 2.0                       |
 | rustc-hash 2.1.1                       |                                       | Apache License 2.0                       |
-| rust-clap_builder 4.6.0                | https://crates.io/crates/clap_builder | Apache License 2.0                       |
-| rust-clap_derive 4.6.1                 | https://crates.io/crates/clap_derive  | Apache License 2.0                       |
+| rust-clap_builder 4.6.10               | https://crates.io/crates/clap_builder | Apache License 2.0                       |
+| rust-clap_derive 4.6.9                 | https://crates.io/crates/clap_derive  | Apache License 2.0                       |
 | rust-clap_lex 1.0.0                    | https://crates.io/crates/clap_lex     | Apache License 2.0                       |
-| rust-cli/env_logger 1.0.0              |                                       | Apache License 2.0                       |
+| rust-cli/env_logger 2.0.0              |                                       | Apache License 2.0                       |
+| RustCrypto/hashes 0.10.6               | https://github.com/RustCrypto/hashes  | Apache License 2.0                       |
 | RustCrypto/hashes 0.10.9               | https://github.com/RustCrypto/hashes  | Apache License 2.0                       |
 | RustCrypto/hashes 0.11.0               | https://github.com/RustCrypto/hashes  | Apache License 2.0                       |
 | RustCrypto/MACs 0.13.0                 | https://github.com/RustCrypto/MACs    | Apache License 2.0                       |
 | RustCrypto/traits 0.1.6                | https://github.com/RustCrypto/traits  | Apache License 2.0                       |
 | RustCrypto/traits 0.2.1                | https://github.com/RustCrypto/traits  | Apache License 2.0                       |
-| RustCrypto/traits 0.5.3                | https://github.com/RustCrypto/traits  | Apache License 2.0                       |
-| RustCrypto/utils 0.4.2                 | https://github.com/RustCrypto/utils   | Apache License 2.0                       |
+| RustCrypto/traits 0.5.4                | https://github.com/RustCrypto/traits  | MIT License                              |
+| RustCrypto/utils 0.4.4                 | https://github.com/RustCrypto/utils   | Apache License 2.0                       |
 | rusticata-macros 4.1.0                 | https://github.com/rusticata/rusticat | Apache License 2.0                       |
 |                                        |   a-macros                            |                                          |
 | rust-itertools/itertools 0.14.0        |                                       | Apache License 2.0                       |
-| rustix 1.1.4                           |                                       | Apache License 2.0                       |
-| rust-lang/cc-rs 0.1.9                  |                                       | Apache License 2.0                       |
+| rustix 1.1.6                           |                                       | Apache License 2.0                       |
+| rust-lang/cc-rs 0.1.17                 |                                       | Apache License 2.0                       |
 | rust-lang/hashbrown 0.15.5             | https://github.com/rust-lang/hashbrow | Apache License 2.0                       |
 |                                        |   n                                   |                                          |
 | rust-lang/hashbrown 0.16.1             | https://github.com/rust-lang/hashbrow | Apache License 2.0                       |
 |                                        |   n                                   |                                          |
-| rust-lang/libc 0.2.186                 | https://github.com/rust-lang/libc     | Apache License 2.0                       |
-| rust-lang-nursery/futures-rs 0.3.32    | http://rust-lang-nursery.github.io/fu | Apache License 2.0                       |
+| rust-lang/hashbrown 0.17.2             | https://github.com/rust-lang/hashbrow | Apache License 2.0                       |
+|                                        |   n                                   |                                          |
+| rust-lang/libc 0.2.191                 | https://github.com/rust-lang/libc     | Apache License 2.0                       |
+| rust-lang-nursery/error-chain 0.10.0   |                                       | Apache License 2.0                       |
+| rust-lang-nursery/futures-rs 0.3.34    | http://rust-lang-nursery.github.io/fu | Apache License 2.0                       |
 |                                        |   tures-rs                            |                                          |
-| rustls 0.23.40                         | https://github.com/ctz/rustls         | Apache License 2.0                       |
+| rustls 0.23.48                         | https://github.com/ctz/rustls         | Apache License 2.0                       |
 | rustls-native-certs 0.8.3              | https://github.com/ctz/rustls-native- | Apache License 2.0                       |
 |                                        |   certs                               |                                          |
-| rustls-pki-types 1.14.1                | https://github.com/rustls/pki-types   | Apache License 2.0                       |
-| rustls-webpki 0.103.13                 |                                       | ISC License                              |
-| rust-mio 1.2.1                         | https://github.com/carllerche/mio     | MIT License                              |
+| rustls-pki-types 1.16.0                | https://github.com/rustls/pki-types   | Apache License 2.0                       |
+| rustls-webpki 0.103.17                 |                                       | ISC License                              |
+| rust-mio 1.2.5                         | https://github.com/carllerche/mio     | MIT License                              |
 | rust-nom 7.1.3                         | https://github.com/Geal/nom           | MIT License                              |
 | rust-num/num-complex 0.4.6             | https://github.com/rust-num/num-compl | Apache License 2.0                       |
 |                                        |   ex                                  |                                          |
 | rust-openssl 0.10.80                   |                                       | Apache License 2.0                       |
 | rust-openssl 0.9.116                   |                                       | MIT License                              |
-| rust-random/rand 0.10.1                | https://crates.io/crates/rand         | Apache License 2.0                       |
-| rust-random/rand 0.9.4                 | https://crates.io/crates/rand         | Apache License 2.0                       |
-| rust-regex 0.1.7                       | https://docs.rs/regex                 | Apache License 2.0                       |
-| rust-regex 1.12.3                      | https://docs.rs/regex                 | Apache License 2.0                       |
+| rust-random/rand 0.10.4                | https://crates.io/crates/rand         | Apache License 2.0                       |
+| rust-random/rand 0.9.5                 | https://crates.io/crates/rand         | Apache License 2.0                       |
+| rust-regex 1.13.2                      | https://docs.rs/regex                 | Apache License 2.0                       |
 | rust-threadpool/rust-threadpool 1.8.1  | https://github.com/rust-threadpool/ru | Apache License 2.0                       |
 |                                        |   st-threadpool                       |                                          |
-| rust-url 2.5.8                         | https://docs.rs/url/                  | Apache License 2.0                       |
+| rust-url 2.5.9                         | https://docs.rs/url/                  | Apache License 2.0                       |
+| rustversion 1.0.22                     |                                       | Apache License 2.0                       |
 | rust-xattr 1.5.1                       | https://github.com/Stebalien/xattr    | Apache License 2.0                       |
-| rust-zmq 0.10.0                        |                                       | Apache License 2.0                       |
-| rust-zmq 0.12.0                        |                                       | Apache License 2.0                       |
+| rust-zmq 0.11.0                        |                                       | Apache License 2.0                       |
+| rust-zmq 0.9.2                         |                                       | Apache License 2.0                       |
 | safer_owning_ref 0.5.1                 |                                       | MIT License                              |
 | seanmonstar/httparse 1.10.1            | https://github.com/seanmonstar/httpar | Apache License 2.0                       |
 |                                        |   se                                  |                                          |
-| seanmonstar/reqwest 0.13.4             | https://github.com/seanmonstar/reqwes | Apache License 2.0                       |
+| seanmonstar/reqwest 0.13.5             | https://github.com/seanmonstar/reqwes | Apache License 2.0                       |
 |                                        |   t                                   |                                          |
 | seanmonstar/try-lock 0.2.5             | https://github.com/seanmonstar/try-lo | MIT License                              |
 |                                        |   ck                                  |                                          |
-| seanmonstar/want 0.3.1                 | https://github.com/seanmonstar/want   | MIT License                              |
+| seanmonstar/want 0.3.2                 |                                       | MIT License                              |
 | security-framework 2.15.0              |                                       | Apache License 2.0                       |
 | security-framework 3.5.1               |                                       | Apache License 2.0                       |
 | semver 1.0.27                          | https://docs.rs/crate/semver/         | Apache License 2.0                       |
-| serde_derive 1.0.228                   | https://serde.rs/                     | Apache License 2.0                       |
-| serde_json 1.0.150                     | http://docs.serde.rs/serde_json/      | Apache License 2.0                       |
-| serde_spanned 0.6.9                    | https://github.com/toml-rs/toml       | Apache License 2.0                       |
-| serde_spanned 1.1.1                    | https://github.com/toml-rs/toml       | MIT License                              |
+| serde_derive 1.0.230                   | https://serde.rs/                     | Apache License 2.0                       |
+| serde_json 1.0.157                     | http://docs.serde.rs/serde_json/      | Apache License 2.0                       |
+| serde_spanned 1.1.3                    | https://github.com/toml-rs/toml       | Apache License 2.0                       |
 | serde-value 0.7.0                      | https://crates.io/crates/serde-value  | MIT License                              |
-| SergioBenitez/version_check 0.9.5      | https://github.com/SergioBenitez/vers | Apache License 2.0                       |
-|                                        |   ion_check.git                       |                                          |
+| SergioBenitez/version_check 0.9.5      |                                       | Apache License 2.0                       |
 | servo/core-foundation-rs 0.10.1        | https://github.com/servo/core-foundat | Apache License 2.0                       |
 |                                        |   ion-rs                              |                                          |
 | servo/core-foundation-rs 0.8.7         | https://github.com/servo/core-foundat | Apache License 2.0                       |
@@ -625,11 +624,12 @@ Components:
 |                                        |   ion-rs                              |                                          |
 | servo/ipc-channel 0.21.0               |                                       | Apache License 2.0                       |
 | servo/rust-fnv 1.0.7                   |                                       | Apache License 2.0                       |
-| servo/rust-smallvec 1.15.1             |                                       | Apache License 2.0                       |
+| servo/rust-smallvec 1.15.1             | https://smallvec.rs                   | Apache License 2.0                       |
 | shlex 2.0.1                            |                                       | Apache License 2.0                       |
 | signal-hook-registry 1.4.6             |                                       | Apache License 2.0                       |
-| simd-adler32 0.3.7                     |                                       | MIT License                              |
+| simd-adler32 0.3.10                    |                                       | MIT License                              |
 | slab 0.4.11                            | https://github.com/carllerche/slab    | MIT License                              |
+| solana-agave 0.6.3                     | https://www.anza.xyz/                 | Apache License 2.0                       |
 | srijs/rust-crc32fast 1.5.0             | https://github.com/srijs/rust-crc32fa | Apache License 2.0                       |
 |                                        |   st                                  |                                          |
 | stable_deref_trait 1.2.0               |                                       | Apache License 2.0                       |
@@ -638,49 +638,44 @@ Components:
 |                                        |   e-rs                                |                                          |
 | steffengy/schannel-rs 0.1.28           |                                       | MIT License                              |
 | subtle 2.6.1                           | https://crates.io/crates/subtle       | BSD 3-clause "New" or "Revised" License  |
-| sunng87/handlebars-rust 6.4.1          | https://github.com/sunng87/handlebars | MIT License                              |
+| sunng87/handlebars-rust 6.4.4          | https://github.com/sunng87/handlebars | MIT License                              |
 |                                        |   -rust                               |                                          |
-| syn 2.0.117                            | https://github.com/dtolnay/syn        | Apache License 2.0                       |
+| syn 2.0.119                            | https://github.com/dtolnay/syn        | Apache License 2.0                       |
+| syn 3.0.10                             | https://github.com/dtolnay/syn        | Apache License 2.0                       |
 | sync_wrapper 1.0.2                     | https://docs.rs/sync_wrapper          | Apache License 2.0                       |
-| synstructure 0.13.2                    | https://crates.io/crates/synstructure | MIT License                              |
-| system-configuration 0.6.1             | https://crates.io/crates/system-confi | Apache License 2.0                       |
-|                                        |   guration                            |                                          |
+| synstructure 0.13.2                    |                                       | MIT License                              |
+| system-configuration 0.6.1             |                                       | Apache License 2.0                       |
 | system-configuration-sys 0.6.0         | https://crates.io/crates/system-confi | Apache License 2.0                       |
 |                                        |   guration-sys                        |                                          |
-| system-deps 6.2.2                      |                                       | Apache License 2.0                       |
 | tabwriter 1.4.1                        | https://github.com/BurntSushi/tabwrit | MIT License                              |
 |                                        |   er                                  |                                          |
 | tailhook/humantime 2.3.0               | https://github.com/tailhook/humantime | Apache License 2.0                       |
 | tar (Rust) 0.4.46                      | https://github.com/alexcrichton/tar-r | Apache License 2.0                       |
 |                                        |   s                                   |                                          |
 | TedDriggs/darling 0.20.11              |                                       | MIT License                              |
-| TedDriggs/ident_case 1.0.1             | https://github.com/TedDriggs/ident_ca | Apache License 2.0                       |
-|                                        |   se.git                              |                                          |
+| TedDriggs/ident_case 1.0.1             |                                       | Apache License 2.0                       |
 | tee 0.1.0                              | https://github.com/softprops/tee      | MIT License                              |
-| terminal_size 0.4.3                    |                                       | Apache License 2.0                       |
-| thiserror 1.0.69                       |                                       | Apache License 2.0                       |
-| thiserror 2.0.18                       |                                       | Apache License 2.0                       |
-| thiserror-impl 1.0.69                  |                                       | Apache License 2.0                       |
-| thiserror-impl 2.0.18                  |                                       | Apache License 2.0                       |
+| terminal_size 0.4.4                    |                                       | Apache License 2.0                       |
+| thiserror 2.0.21                       |                                       | Apache License 2.0                       |
+| thiserror-impl 2.0.21                  |                                       | Apache License 2.0                       |
 | thread-id 5.1.0                        |                                       | Apache License 2.0                       |
 | time 0.3.47                            | https://github.com/rust-lang/time     | Apache License 2.0                       |
 | time-core 0.1.8                        |                                       | Apache License 2.0                       |
 | time-macros 0.2.27                     |                                       | Apache License 2.0                       |
 | tinystr 0.8.1                          |                                       | Unicode License v3                       |
-| tokio 1.52.3                           | https://tokio.rs                      | MIT License                              |
+| tokio 1.54.1                           | https://tokio.rs                      | MIT License                              |
 | tokio-macros 2.7.0                     | https://tokio.rs                      | MIT License                              |
 | tokio-native-tls 0.3.1                 | https://crates.io/crates/tokio-native | MIT License                              |
 |                                        |   -tls                                |                                          |
-| tokio-rs/bytes 1.11.1                  | https://github.com/carllerche/bytes   | MIT License                              |
-| tokio-rustls 0.26.4                    | https://github.com/tokio-rs/tls       | Apache License 2.0                       |
+| tokio-rs/bytes 1.12.2                  | https://github.com/carllerche/bytes   | MIT License                              |
+| tokio-rustls 0.26.6                    | https://github.com/tokio-rs/tls       | Apache License 2.0                       |
 | tokio-stream 0.1.17                    | https://tokio.rs                      | MIT License                              |
-| tokio-util 0.7.18                      | https://tokio.rs                      | MIT License                              |
-| toml_datetime 0.6.11                   | https://github.com/toml-rs/toml       | Apache License 2.0                       |
-| toml_datetime 1.1.1+spec-1.1.0         | https://github.com/toml-rs/toml       | MIT License                              |
-| toml_parser 1.1.2+spec-1.1.0           |                                       | MIT License                              |
-| toml-rs 0.8.23                         | https://crates.io/crates/toml         | Apache License 2.0                       |
-| toml-rs 1.1.2+spec-1.1.0               | https://crates.io/crates/toml         | MIT License                              |
-| toml_writer 1.1.1+spec-1.1.0           |                                       | MIT License                              |
+| tokio-util 0.7.20                      | https://tokio.rs                      | MIT License                              |
+| toml_datetime 1.1.3+spec-1.1.0         | https://github.com/toml-rs/toml       | Apache License 2.0                       |
+| toml_parser 1.1.7+spec-1.1.0           |                                       | Apache License 2.0                       |
+| toml-rs 0.2.1                          | https://crates.io/crates/toml         | (MIT License AND Apache License 2.0)     |
+| toml-rs 1.2.3+spec-1.1.0               | https://crates.io/crates/toml         | Apache License 2.0                       |
+| toml_writer 1.2.0+spec-1.1.0           |                                       | Apache License 2.0                       |
 | tower-http 0.6.8                       | https://github.com/tower-rs/tower-htt | MIT License                              |
 |                                        |   p                                   |                                          |
 | tower-rs/tower 0.3.3                   | https://github.com/tower-rs/tower     | MIT License                              |
@@ -688,22 +683,12 @@ Components:
 | tracing 0.1.44                         | https://tokio.rs                      | MIT License                              |
 | tracing-attributes 0.1.31              | https://tokio.rs                      | MIT License                              |
 | tracing-core 0.1.36                    | https://tokio.rs                      | MIT License                              |
-| typed-path 0.12.3                      | https://github.com/chipsenkbeil/typed | MIT License                              |
+| typed-path 0.13.0                      | https://github.com/chipsenkbeil/typed | Apache License 2.0                       |
 |                                        |   -path                               |                                          |
 | typemap-ors 1.0.0                      | https://crates.io/crates/typemap-ors  | MIT License                              |
 | ucd-trie 0.1.7                         | https://github.com/BurntSushi/ucd-gen | Apache License 2.0                       |
 |                                        |   erate                               |                                          |
 | unicode-ident 1.0.18                   |                                       | Unicode License v3                       |
-| unicode-org/icu4x 0.1.2                | https://github.com/unicode-org/icu4x# | Unicode License Agreement - Data Files   |
-|                                        |   readme                              |   and Software (2016)                    |
-| unicode-org/icu4x 0.1.6                | https://github.com/unicode-org/icu4x# | Unicode License v3                       |
-|                                        |   readme                              |                                          |
-| unicode-org/icu4x 0.2.2                | https://github.com/unicode-org/icu4x# | Unicode License v3                       |
-|                                        |   readme                              |                                          |
-| unicode-org/icu4x 2.0.0                | https://github.com/unicode-org/icu4x# | Unicode License v3                       |
-|                                        |   readme                              |                                          |
-| unicode-org/icu4x 2.0.1                | https://github.com/unicode-org/icu4x# | Unicode License v3                       |
-|                                        |   readme                              |                                          |
 | unicode-rs/unicode-segmentation 1.12.0 | https://github.com/unicode-rs/unicode | Apache License 2.0                       |
 |                                        |   -segmentation                       |                                          |
 | unicode-rs/unicode-width 0.2.1         | https://github.com/unicode-rs/unicode | Apache License 2.0                       |
@@ -714,26 +699,23 @@ Components:
 |                                        |   rs                                  |                                          |
 | unsafe-libyaml 0.2.11                  | https://crates.io/crates/unsafe-libya | MIT License                              |
 |                                        |   ml                                  |                                          |
-| ureq 3.3.0                             |                                       | MIT License                              |
-| ureq-proto 0.6.0                       |                                       | MIT License                              |
+| ureq 3.5.1                             |                                       | Apache License 2.0                       |
+| ureq-proto 0.7.1                       |                                       | Apache License 2.0                       |
 | urlencoding 2.1.3                      | https://lib.rs/urlencoding            | MIT License                              |
 | utf8_iter 1.0.4                        | https://docs.rs/utf8_iter/            | Apache License 2.0                       |
 | utf8parse 0.2.2                        | https://crates.io/crates/utf8parse    | Apache License 2.0                       |
-| utf8-zero 0.8.1                        | https://crates.io/crates/utf8-zero    | MIT License                              |
-| uuid-rs/uuid 1.4.1                     | http://docs.rs/uuid                   | Apache License 2.0                       |
+| utf8-zero 0.8.1                        | https://crates.io/crates/utf8-zero    | Apache License 2.0                       |
+| uuid-rs/uuid 1.4.1                     | http://docs.rs/uuid                   | (MIT License AND Apache License 2.0)     |
 | uuid-simd 0.8.0                        | https://crates.io/crates/uuid-simd    | MIT License                              |
 | vcpkg-rs 0.2.15                        | https://docs.rs/vcpkg                 | Apache License 2.0                       |
-| version-compare 0.2.1                  | https://github.com/timvisee/version-c | MIT License                              |
-|                                        |   ompare                              |                                          |
 | vorner/arc-swap 1.7.1                  |                                       | Apache License 2.0                       |
 | vsimd 0.8.0                            | https://crates.io/crates/vsimd        | MIT License                              |
 | webdesus/fs_extra 1.3.0                | https://github.com/webdesus/fs_extra  | MIT License                              |
 | widestring 0.4.3                       | https://crates.io/crates/widestring   | Apache License 2.0                       |
 | widestring 1.2.1                       | https://crates.io/crates/widestring   | Apache License 2.0                       |
-| winapi-rs 0.3.9                        | https://crates.io/crates/winapi       | Apache License 2.0                       |
-| winapi-util 0.1.10                     | https://github.com/BurntSushi/winapi- | MIT License                              |
+| winapi-rs 0.3.9                        | https://crates.io/crates/winapi       | (MIT License AND Apache License 2.0)     |
+| winapi-util 0.1.11                     | https://github.com/BurntSushi/winapi- | MIT License                              |
 |                                        |   util                                |                                          |
-| wincode 0.5.5                          |                                       | Apache License 2.0                       |
 | windows 0.61.3                         | https://github.com/DianaNites/Windows | Apache License 2.0                       |
 | windows-acl 0.3.0                      | https://trailofbits.github.io/windows | MIT License                              |
 |                                        |   -acl                                |                                          |
@@ -742,49 +724,38 @@ Components:
 | windows-future 0.2.1                   |                                       | MIT License                              |
 | windows-implement 0.60.0               |                                       | Apache License 2.0                       |
 | windows-interface 0.59.1               |                                       | Apache License 2.0                       |
-| windows-link 0.1.3                     | https://crates.io/crates/windows-link | MIT License                              |
-| windows-link 0.2.1                     | https://crates.io/crates/windows-link | MIT License                              |
-| windows-numerics 0.2.0                 | https://crates.io/crates/windows-nume | Apache License 2.0                       |
-|                                        |   rics                                |                                          |
-| windows-registry 0.5.3                 | https://crates.io/crates/windows-regi | Apache License 2.0                       |
-|                                        |   stry                                |                                          |
-| windows-result 0.3.4                   | https://crates.io/crates/windows-resu | Apache License 2.0                       |
-|                                        |   lt                                  |                                          |
-| windows-strings 0.4.2                  | https://crates.io/crates/windows-stri | Apache License 2.0                       |
-|                                        |   ngs                                 |                                          |
-| windows-sys 0.52.0                     |                                       | Apache License 2.0                       |
-| windows-sys 0.60.2                     |                                       | Apache License 2.0                       |
+| windows-link 0.1.3                     |                                       | MIT License                              |
+| windows-link 0.2.1                     |                                       | MIT License                              |
+| windows-numerics 0.2.0                 |                                       | Apache License 2.0                       |
+| windows-registry 0.5.3                 |                                       | Apache License 2.0                       |
+| windows-result 0.3.4                   |                                       | Apache License 2.0                       |
+| windows-strings 0.4.2                  |                                       | Apache License 2.0                       |
 | windows-sys 0.61.2                     |                                       | Apache License 2.0                       |
-| windows-targets 0.52.6                 |                                       | Apache License 2.0                       |
-| windows-targets 0.53.3                 |                                       | Apache License 2.0                       |
-| windows-threading 0.1.0                | https://crates.io/crates/windows-thre | Apache License 2.0                       |
-|                                        |   ading                               |                                          |
-| windows_x86_64_msvc 0.52.6             | https://crates.io/crates/windows_x86_ | Apache License 2.0                       |
-|                                        |   64_msvc                             |                                          |
-| windows_x86_64_msvc 0.53.0             | https://crates.io/crates/windows_x86_ | Apache License 2.0                       |
-|                                        |   64_msvc                             |                                          |
-| winnow 0.7.13                          |                                       | MIT License                              |
+| windows-threading 0.1.0                |                                       | Apache License 2.0                       |
 | winnow 1.0.0                           |                                       | MIT License                              |
 | winreg 0.56.0                          | https://crates.io/crates/winreg       | MIT License                              |
 | writeable 0.6.1                        |                                       | Unicode License v3                       |
 | x509-parser 0.18.0                     | https://github.com/rusticata/x509-par | Apache License 2.0                       |
 |                                        |   ser                                 |                                          |
 | xmlparser 0.13.6                       | https://crates.io/crates/xmlparser    | Apache License 2.0                       |
+| xxhash-rust 0.8.21                     |                                       | Boost Software License 1.0               |
 | xz2 0.1.7                              | https://github.com/alexcrichton/xz2-r | Apache License 2.0                       |
 |                                        |   s                                   |                                          |
 | yasna 0.6.0                            | https://github.com/qnighy/yasna.rs    | Apache License 2.0                       |
 | yoke 0.8.0                             |                                       | Unicode License v3                       |
 | yoke-derive 0.8.0                      |                                       | Unicode License v3                       |
 | zerocopy 0.8.26                        |                                       | Apache License 2.0                       |
-| zeroize 1.8.1                          | https://github.com/iqlusioninc/crates | Apache License 2.0                       |
+| zerofrom 0.1.6                         | https://crates.io/crates/zerofrom     | Unicode License v3                       |
+| zerofrom-derive 0.1.6                  |                                       | Unicode License v3                       |
+| zeroize 1.9.0                          | https://github.com/iqlusioninc/crates | Apache License 2.0                       |
 |                                        |   /                                   |                                          |
-| zeroize_derive 1.4.2                   | https://github.com/iqlusioninc/crates | Apache License 2.0                       |
+| zeroize_derive 1.5.0                   | https://github.com/iqlusioninc/crates | Apache License 2.0                       |
 |                                        |   /                                   |                                          |
-| zeromq-src 0.2.6+4.3.4                 | https://crates.io/crates/zeromq-src   | Apache License 2.0                       |
+| zerotrie 0.2.2                         | https://icu4x.unicode.org             | Unicode License v3                       |
 | zerovec 0.11.4                         |                                       | Unicode License v3                       |
 | zerovec-derive 0.11.1                  |                                       | Unicode License v3                       |
-| zip 8.5.1                              |                                       | MIT License                              |
-| zlib-rs 0.6.0                          | https://github.com/memorysafety/zlib- | zlib License                             |
+| zip 9.5.0                              |                                       | MIT License                              |
+| zlib-rs 0.6.8                          | https://github.com/memorysafety/zlib- | zlib License                             |
 |                                        |   rs                                  |                                          |
 | zmij 1.0.2                             |                                       | MIT License                              |
 | zopfli 0.8.3                           | https://github.com/zopfli-rs/zopfli   | Apache License 2.0                       |
@@ -795,7 +766,7 @@ License Data and Text:
 -------------------------------------------------------------------------------------------------------------------------
 
 Apache License 2.0
-(actix-codec 0.5.2, actix-http 3.12.1, actix-macros 0.2.4, actix-router 0.5.4, actix-rt 2.11.0, actix-server 2.6.0, actix-service 2.0.3, actix-tls 3.5.0, actix-utils 3.0.1, actix-web 4.13.0, addr2line 0.24.2, adler2 2.0.1, ahash 0.8.12, alexcrichton/cfg-if 1.0.3, alexcrichton/cmake-rs 0.1.54, alexcrichton/jobserver-rs 0.1.34, alexcrichton/openssl-probe 0.2.1, alexcrichton/proc-macro2 1.0.106, alexcrichton/rustc-demangle 0.1.26, alexcrichton/socket2-rs 0.5.10, allocator-api2 0.2.21, anstream 1.0.0, anstyle 1.0.13, anstyle-parse 1.0.0, anstyle-query 1.1.4, anstyle-wincon 3.0.10, anyhow 1.0.102, asn1-rs 0.7.1, asn1-rs-derive 0.6.0, asn1-rs-impl 0.2.0, async-trait 0.1.89, atomic-waker 1.1.2, autocfg 1.5.0, aws-config 1.8.18, aws-credential-types 1.2.14, aws-lc-rs 1.16.2, aws-lc-sys 0.39.0, aws-runtime 1.7.4, aws-sdk-ecr 1.119.0, aws-sdk-sso 1.101.0, aws-sdk-ssooidc 1.103.0, aws-sdk-sts 1.106.0, aws-sigv4 1.4.4, aws-smithy-async 1.2.14, aws-smithy-http 0.63.6, aws-smithy-http-client 1.1.12, aws-smithy-json 0.62.7, aws-smithy-observability 0.2.6, aws-smithy-query 0.60.15, aws-smithy-runtime 1.11.3, aws-smithy-runtime-api 1.12.3, aws-smithy-runtime-api-macros 1.0.0, aws-smithy-schema 0.1.0, aws-smithy-types 1.4.9, aws-smithy-xml 0.60.15, aws-types 1.3.16, bimap 0.6.3, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.12.1, block-buffer 0.10.4, block-buffer 0.12.0, bluss/arrayvec 0.7.6, bluss/either 1.15.0, bluss/indexmap 2.13.0, bluss/scopeguard 1.2.0, briansmith/ring 0.17.14, bytecount 0.6.9, bytes-utils 0.1.4, bytestring 1.4.0, caps 0.5.6, cc 1.2.63, cesarb/constant_time_eq 0.4.2, cfg-expr 0.15.8, chacha20 0.10.0, chronotope/chrono 0.4.45, clap-rs/clap 4.6.1, clap_complete 4.6.5, cobs 0.3.0, colin-kiegel/rust-derive-builder 0.20.2, colorchoice 1.0.4, const-oid 0.10.2, contain-rs/bit-set 0.8.0, cpu-time 1.0.0, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam (rust) 0.8.4, crossbeam-channel 0.5.15, crossbeam-deque 0.8.6, crossbeam-epoch 0.9.18, crossbeam-queue 0.3.12, crossbeam-utils 0.8.21, danburkert/fs2-rs 0.4.3, danburkert/prost 0.14.3, dary_heap 0.3.8, der-parser 10.0.0, deranged 0.5.5, destructure_traitobject 0.2.0, Detegr/rust-ctrlc 3.5.2, digest 0.10.7, digest 0.11.2, dirs 6.0.0, dirs-sys 0.5.0, dispatch2 0.3.0, displaydoc 0.2.5, dns-lookup 3.0.1, dtolnay/itoa 1.0.17, dtolnay/quote 1.0.45, dtolnay/ryu 1.0.23, dtolnay/serde-yaml 0.9.34+deprecated, dunce 1.0.5, embedded-io 0.4.0, embedded-io 0.6.1, env_proxy 0.4.1, equivalent 1.0.2, errno 0.3.14, fastrand 2.3.0, field-offset 0.3.6, filetime 0.2.26, fitzgen/bumpalo 3.19.0, fixedbitset 0.5.7, flate2 1.1.9, foreign-types 0.1.1, foreign-types 0.3.2, form_urlencoded 1.2.2, fraction 0.15.4, futures-task 0.3.32, getrandom 0.2.16, getrandom 0.3.3, getrandom 0.4.1, gimli-rs 0.31.1, glob 0.3.3, heck 0.5.0, hex 0.4.3, httpdate 1.0.3, hybrid-array 0.4.10, hyper-rustls 0.27.7, hyper-tls 0.6.0, hyperium/http 0.2.12, hyperium/http 1.3.1, iana-time-zone 0.1.63, idna 1.1.0, idna_adapter 1.2.1, impl-more 0.1.9, ipnet 2.11.0, iri-string 0.7.8, is_terminal_polyfill 1.70.1, Kimundi/rustc-version-rs 0.4.1, language-tags 0.3.2, lazy_static 1.5.0, linked-hash-map 0.5.6, linux-raw-sys 0.12.1, local-waker 0.1.4, lock_api 0.4.14, log 0.4.32, log-mdc 0.1.0, log4rs 1.4.0, lzma-sys 0.1.20, matklad/once_cell 1.21.3, maybe-dangling 0.1.2, minimal-lexical 0.2.1, miniz_oxide 0.8.9, mitsuhiko/rust-sha1 0.10.6, multimap 0.10.1, native-tls 0.2.18, no_std_io2 0.9.3, nox/serde_urlencoded 0.7.1, num 0.4.3, num-bigint 0.4.6, num-cmp 0.1.0, num-conv 0.2.0, num-integer 0.1.46, num-iter 0.1.45, num-modular 0.6.1, num-order 1.2.0, num-rational 0.4.2, num-traits 0.2.19, num_cpus 1.17.0, objc2-core-foundation 0.3.2, object-rs 0.36.7, oid-registry 0.8.1, once_cell_polyfill 1.70.1, openssl-macros 0.1.1, openssl-src 300.5.2+3.5.2, ordian/toml_edit 0.22.27, paholg/typenum 1.18.0, parking_lot 0.12.5, parking_lot_core 0.9.12, pastey 0.2.3, percent-encoding 2.3.2, pest-parser 2.8.1, petgraph 0.8.3, pin-project 1.1.13, pin-project-internal 1.1.13, pin-project-lite 0.2.16, pin-utils 0.1.0, pingcap/rust-prometheus 0.14.0, pkg-config 0.3.32, postcard 1.1.3, powerfmt 0.2.0, ppv-lite86 0.2.21, prettyplease 0.2.37, prost-build 0.14.3, prost-derive 0.14.3, prost-types 0.14.3, rand_chacha 0.9.0, rand_core 0.10.0, rand_core 0.9.3, rants 0.6.1, rayon 1.11.0, rayon 1.13.0, rcgen 0.14.8, ref-cast 1.0.25, ref-cast-impl 1.0.25, regex-syntax 0.8.6, rle-decode-fast 1.0.3, rust-base64 0.22.1, rust-clap_builder 4.6.0, rust-clap_derive 4.6.1, rust-clap_lex 1.0.0, rust-cli/env_logger 1.0.0, rust-itertools/itertools 0.14.0, rust-lang-nursery/futures-rs 0.3.32, rust-lang/cc-rs 0.1.9, rust-lang/hashbrown 0.15.5, rust-lang/hashbrown 0.16.1, rust-lang/libc 0.2.186, rust-num/num-complex 0.4.6, rust-openssl 0.10.80, rust-random/rand 0.10.1, rust-random/rand 0.9.4, rust-regex 0.1.7, rust-regex 1.12.3, rust-threadpool/rust-threadpool 1.8.1, rust-url 2.5.8, rust-xattr 1.5.1, rust-zmq 0.10.0, rust-zmq 0.12.0, rustc-hash 2.1.1, RustCrypto/hashes 0.10.9, RustCrypto/hashes 0.11.0, RustCrypto/MACs 0.13.0, RustCrypto/traits 0.1.6, RustCrypto/traits 0.2.1, RustCrypto/traits 0.5.3, RustCrypto/utils 0.4.2, rusticata-macros 4.1.0, rustix 1.1.4, rustls 0.23.40, rustls-native-certs 0.8.3, rustls-pki-types 1.14.1, seanmonstar/httparse 1.10.1, seanmonstar/reqwest 0.13.4, security-framework 2.15.0, security-framework 3.5.1, semver 1.0.27, serde_derive 1.0.228, serde_json 1.0.150, serde_spanned 0.6.9, SergioBenitez/version_check 0.9.5, servo/core-foundation-rs 0.10.1, servo/core-foundation-rs 0.8.7, servo/core-foundation-rs 0.9.4, servo/ipc-channel 0.21.0, servo/rust-fnv 1.0.7, servo/rust-smallvec 1.15.1, shlex 2.0.1, signal-hook-registry 1.4.6, srijs/rust-crc32fast 1.5.0, stable_deref_trait 1.2.0, state 0.6.0, Stebalien/tempfile 3.27.0, syn 2.0.117, sync_wrapper 1.0.2, system-configuration 0.6.1, system-configuration-sys 0.6.0, system-deps 6.2.2, tailhook/humantime 2.3.0, tar (Rust) 0.4.46, TedDriggs/ident_case 1.0.1, terminal_size 0.4.3, thiserror 1.0.69, thiserror 2.0.18, thiserror-impl 1.0.69, thiserror-impl 2.0.18, thread-id 5.1.0, time 0.3.47, time-core 0.1.8, time-macros 0.2.27, tokio-rustls 0.26.4, toml-rs 0.8.23, toml_datetime 0.6.11, ucd-trie 0.1.7, unicode-rs/unicode-segmentation 1.12.0, unicode-rs/unicode-width 0.2.1, unicode-rs/unicode-xid 0.2.6, utf8_iter 1.0.4, utf8parse 0.2.2, uuid-rs/uuid 1.4.1, vcpkg-rs 0.2.15, vorner/arc-swap 1.7.1, widestring 0.4.3, widestring 1.2.1, winapi-rs 0.3.9, wincode 0.5.5, windows 0.61.3, windows-collections 0.2.0, windows-core 0.61.2, windows-implement 0.60.0, windows-interface 0.59.1, windows-numerics 0.2.0, windows-registry 0.5.3, windows-result 0.3.4, windows-strings 0.4.2, windows-sys 0.52.0, windows-sys 0.60.2, windows-sys 0.61.2, windows-targets 0.52.6, windows-targets 0.53.3, windows-threading 0.1.0, windows_x86_64_msvc 0.52.6, windows_x86_64_msvc 0.53.0, x509-parser 0.18.0, xmlparser 0.13.6, xz2 0.1.7, yasna 0.6.0, zerocopy 0.8.26, zeroize 1.8.1, zeroize_derive 1.4.2, zeromq-src 0.2.6+4.3.4, zopfli 0.8.3)
+(actix-codec 0.5.2, actix-http 3.22.3, actix-macros 0.2.4, actix-router 0.5.4, actix-rt 2.16.0, actix-server 2.7.0, actix-service 2.0.3, actix-tls 3.5.0, actix-utils 3.0.1, actix-web 4.21.0, addr2line 0.24.2, adler2 2.0.1, ahash 0.8.12, alexcrichton/cfg-if 1.0.3, alexcrichton/cmake-rs 0.1.54, alexcrichton/jobserver-rs 0.1.34, alexcrichton/openssl-probe 0.2.1, alexcrichton/proc-macro2 1.0.107, alexcrichton/rustc-demangle 0.1.26, allocator-api2 0.2.21, anstream 1.0.0, anstyle 1.0.14, anstyle-parse 1.0.0, anstyle-query 1.1.5, anstyle-wincon 3.0.11, anyhow 1.0.105, asn1-rs 0.7.1, asn1-rs-derive 0.6.0, asn1-rs-impl 0.2.0, async-trait 0.1.92, atomic-waker 1.1.2, autocfg 1.5.0, aws-config 1.13.4, aws-credential-types 1.3.1, aws-lc-sys 0.44.0, aws-runtime 1.10.4, aws-sdk-ecr 1.144.0, aws-sdk-sso 1.123.0, aws-sdk-ssooidc 1.125.0, aws-sdk-sts 1.131.0, aws-sigv4 1.6.5, aws-smithy-async 1.3.1, aws-smithy-http 0.64.3, aws-smithy-http-client 1.6.0, aws-smithy-json 0.65.1, aws-smithy-observability 0.3.1, aws-smithy-query 0.64.0, aws-smithy-runtime 1.17.0, aws-smithy-runtime-api 1.22.2, aws-smithy-runtime-api-macros 1.2.0, aws-smithy-schema 1.3.0, aws-smithy-types 1.10.0, aws-smithy-xml 0.64.1, aws-types 1.7.0, bimap 0.6.3, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, block-buffer 0.12.0, bluss/arrayvec 0.7.6, bluss/either 1.15.0, bluss/indexmap 2.14.2, bluss/scopeguard 1.2.0, briansmith/ring 0.17.14, BurntSushi/regex-automata 0.4.19, bytecount 0.6.9, bytes-utils 0.1.4, bytestring 1.4.0, caps 0.5.6, cc-rs 1.13.0, cesarb/constant_time_eq 0.4.2, cesarb/constant_time_eq 0.6.1, chacha20 0.10.2, chronotope/chrono 0.4.45, clap-rs/clap 4.6.10, clap_complete 4.6.12, cobs 0.3.0, colin-kiegel/rust-derive-builder 0.20.2, colorchoice 1.0.4, const-oid 0.10.2, contain-rs/bit-set 0.8.0, cpu-time 1.0.0, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-channel 0.5.15, crossbeam-utils 0.8.21, ctor 1.0.13, danburkert/fs2-rs 0.4.3, danburkert/prost 0.14.6, dary_heap 0.3.8, der-parser 10.0.0, deranged 0.5.5, destructure_traitobject 0.2.0, Detegr/rust-ctrlc 3.5.4, digest 0.10.7, digest 0.11.2, dirs 7.0.0, dirs-sys 0.5.0, dispatch2 0.3.0, displaydoc 0.2.5, dns-lookup 4.0.2, dtolnay/itoa 1.0.17, dtolnay/quote 1.0.47, dtolnay/ryu 1.0.23, dtolnay/serde-yaml 0.9.34+deprecated, dunce 1.0.5, embedded-io 0.4.0, embedded-io 0.6.1, env_logger 0.11.12, env_proxy 0.4.1, equivalent 1.0.2, errno 0.3.15, fastrand 2.3.0, field-offset 0.3.6, filetime 0.2.30, fitzgen/bumpalo 3.19.0, fixedbitset 0.5.7, flate2 1.1.11, foreign-types 0.1.1, foreign-types 0.3.2, form_urlencoded 1.2.3, fraction 0.15.4, futures-task 0.3.34, getrandom 0.2.16, getrandom 0.3.3, getrandom 0.4.1, gimli-rs 0.31.1, glob 0.3.4, Habitat core_hab-cc-wrapper 1.0.0, Habitat core_openssl 3.5.10, heck 0.5.0, hex 0.4.3, httpdate 1.0.3, hybrid-array 0.4.10, hyper-rustls 0.27.7, hyper-tls 0.6.0, hyperium/http 0.2.12, hyperium/http 1.3.1, iana-time-zone 0.1.63, idna 1.1.0, idna_adapter 1.2.1, impl-more 0.1.9, impl-more 0.3.11, ipnet 2.11.0, iri-string 0.7.8, is_terminal_polyfill 1.70.1, Kimundi/rustc-version-rs 0.4.1, language-tags 0.3.2, lazy_static 1.5.1, libsodium-sys-stable 1.24.5, linked-hash-map 0.5.6, linux-raw-sys 0.12.1, local-waker 0.1.4, lock_api 0.4.14, log 0.4.35, log-mdc 0.1.0, log4rs 1.4.0, lzma-sys 0.1.20, madsmtm/objc2 0.3.2, matklad/once_cell 1.21.3, maybe-dangling 0.1.2, metadeps 1.1.2, minimal-lexical 0.2.1, miniz_oxide 0.9.1, mmastrac/rust-ctor 0.19.3, mmastrac/rust-ctor 0.2.3, multimap 0.10.1, native-tls 0.2.18, no_std_io2 0.9.3, nox/serde_urlencoded 0.7.1, num 0.4.3, num-bigint 0.4.6, num-cmp 0.1.0, num-conv 0.2.0, num-integer 0.1.46, num-iter 0.1.45, num-modular 0.6.1, num-order 1.2.0, num-rational 0.4.2, num-traits 0.2.19, num_cpus 1.17.0, objc2-core-foundation 0.3.2, object-rs 0.36.7, oid-registry 0.8.1, once_cell_polyfill 1.70.1, openssl-macros 0.1.1, openssl-src 300.5.2+3.5.2, paholg/typenum 1.18.0, parking_lot 0.12.5, parking_lot_core 0.9.12, pastey 0.2.3, percent-encoding 2.3.2, pest-parser 2.8.1, petgraph 0.8.3, pin-project 1.2.0, pin-project-internal 1.2.0, pin-project-lite 0.2.19, pingcap/rust-prometheus 0.14.0, pkg-config 0.3.34, postcard 1.1.3, powerfmt 0.2.0, ppv-lite86 0.2.21, prettyplease 0.3.0, prost-build 0.14.6, prost-derive 0.14.6, prost-types 0.14.6, rand_chacha 0.9.0, rand_core 0.10.0, rand_core 0.9.5, rants 0.6.1, rcgen 0.14.12, ref-cast 1.0.25, ref-cast-impl 1.0.25, regex-lite 0.1.7, regex-syntax 0.8.12, rle-decode-fast 1.0.3, rust-base64 0.22.1, rust-base64 0.23.1, rust-clap_builder 4.6.10, rust-clap_derive 4.6.9, rust-clap_lex 1.0.0, rust-cli/env_logger 2.0.0, rust-itertools/itertools 0.14.0, rust-lang-nursery/error-chain 0.10.0, rust-lang-nursery/futures-rs 0.3.34, rust-lang/cc-rs 0.1.17, rust-lang/hashbrown 0.15.5, rust-lang/hashbrown 0.16.1, rust-lang/hashbrown 0.17.2, rust-lang/libc 0.2.191, rust-num/num-complex 0.4.6, rust-openssl 0.10.80, rust-random/rand 0.10.4, rust-random/rand 0.9.5, rust-regex 1.13.2, rust-threadpool/rust-threadpool 1.8.1, rust-url 2.5.9, rust-xattr 1.5.1, rust-zmq 0.11.0, rust-zmq 0.9.2, rustc-hash 2.1.1, RustCrypto/hashes 0.10.6, RustCrypto/hashes 0.10.9, RustCrypto/hashes 0.11.0, RustCrypto/MACs 0.13.0, RustCrypto/traits 0.1.6, RustCrypto/traits 0.2.1, RustCrypto/utils 0.4.4, rusticata-macros 4.1.0, rustix 1.1.6, rustls 0.23.48, rustls-native-certs 0.8.3, rustls-pki-types 1.16.0, rustversion 1.0.22, seanmonstar/httparse 1.10.1, seanmonstar/reqwest 0.13.5, security-framework 2.15.0, security-framework 3.5.1, semver 1.0.27, serde_derive 1.0.230, serde_json 1.0.157, serde_spanned 1.1.3, SergioBenitez/version_check 0.9.5, servo/core-foundation-rs 0.10.1, servo/core-foundation-rs 0.8.7, servo/core-foundation-rs 0.9.4, servo/ipc-channel 0.21.0, servo/rust-fnv 1.0.7, servo/rust-smallvec 1.15.1, shlex 2.0.1, signal-hook-registry 1.4.6, solana-agave 0.6.3, srijs/rust-crc32fast 1.5.0, stable_deref_trait 1.2.0, state 0.6.0, Stebalien/tempfile 3.27.0, syn 2.0.119, syn 3.0.10, sync_wrapper 1.0.2, system-configuration 0.6.1, system-configuration-sys 0.6.0, tailhook/humantime 2.3.0, tar (Rust) 0.4.46, TedDriggs/ident_case 1.0.1, terminal_size 0.4.4, thiserror 2.0.21, thiserror-impl 2.0.21, thread-id 5.1.0, time 0.3.47, time-core 0.1.8, time-macros 0.2.27, tokio-rustls 0.26.6, toml-rs 0.2.1, toml-rs 1.2.3+spec-1.1.0, toml_datetime 1.1.3+spec-1.1.0, toml_parser 1.1.7+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0, typed-path 0.13.0, ucd-trie 0.1.7, unicode-rs/unicode-segmentation 1.12.0, unicode-rs/unicode-width 0.2.1, unicode-rs/unicode-xid 0.2.6, ureq 3.5.1, ureq-proto 0.7.1, utf8-zero 0.8.1, utf8_iter 1.0.4, utf8parse 0.2.2, uuid-rs/uuid 1.4.1, vcpkg-rs 0.2.15, vorner/arc-swap 1.7.1, widestring 0.4.3, widestring 1.2.1, winapi-rs 0.3.9, windows 0.61.3, windows-collections 0.2.0, windows-core 0.61.2, windows-implement 0.60.0, windows-interface 0.59.1, windows-numerics 0.2.0, windows-registry 0.5.3, windows-result 0.3.4, windows-strings 0.4.2, windows-sys 0.61.2, windows-threading 0.1.0, x509-parser 0.18.0, xmlparser 0.13.6, xz2 0.1.7, yasna 0.6.0, zerocopy 0.8.26, zeroize 1.9.0, zeroize_derive 1.5.0, zopfli 0.8.3)
 
 Apache License
 Version 2.0, January 2004
@@ -981,7 +952,7 @@ third-party archives.
 ---
 
 BSD 2-clause "Simplified" License
-(arrayref 0.3.9, Habitat core_file 5.46)
+(Habitat core_file 5.46)
 
 BSD Two Clause License
 ======================
@@ -1007,7 +978,7 @@ DAMAGE.
 ---
 
 BSD 3-clause "New" or "Revised" License
-(aws-lc-sys 0.39.0, encoding_rs 0.8.35, Habitat core_libcap 2.73, Habitat core_libpcre2 10.42, Habitat core_pcre2 10.42, Habitat core_zstd 1.5.7, subtle 2.6.1)
+(aws-lc-sys 0.44.0, encoding_rs 0.8.35, Habitat core_libcap 2.73, Habitat core_libpcre2 10.42, Habitat core_pcre2 10.42, Habitat core_zstd 1.5.7, subtle 2.6.1)
 
 [Copyright notice for each component version subject to this license can be located via the origin url provided in the Component Summary above]
 
@@ -1059,6 +1030,35 @@ THIS SOFTWARE.
 
 ---
 
+Boost Software License 1.0
+(xxhash-rust 0.8.21)
+
+Boost Software License - Version 1.0
+====================================
+
+August 17th, 2003
+-----------------
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by this
+license (the "Software") to use, reproduce, display, distribute, execute, and
+transmit the Software, and to prepare derivative works of the Software, and to
+permit third-parties to whom the Software is furnished to do so, all subject to
+the following:
+The copyright notices in the Software and this entire statement, including the
+above license grant, this restriction and the following disclaimer, must be
+included in all copies of the Software, in whole or in part, and all derivative
+works of the Software, unless such copies or derivative works are solely in the
+form of machine-executable object code generated by a source language processor.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES
+OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
 Bzip2 License
 (Habitat core_bzip2 1.0.8)
 
@@ -1099,7 +1099,7 @@ DAMAGE.
 ---
 
 Creative Commons Zero v1.0 Universal
-(notify 2.0.0, notify 8.2.0)
+(notify 2.3.1, notify 9.0.0)
 
 Creative Commons CC0 1.0 Universal
 ==================================
@@ -1248,7 +1248,7 @@ case Affirmer hereby affirms that he or she will not
 ---
 
 GNU General Public License v2.0 only
-(Habitat core_acl 2.3.2, Habitat core_attr 2.5.2, Habitat core_busybox-static 1.36.1, Habitat core_lzip 1.25, Habitat core_lzo 2.10, Habitat core_lzop 1.04, Habitat core_util-linux 2.40.4)
+(Habitat core_acl 2.3.2, Habitat core_attr 2.5.2, Habitat core_busybox-static 1.36.1, Habitat core_lzip 1.25, Habitat core_lzo 2.10, Habitat core_lzop 1.04)
 
 The GNU General Public License (GPL)
 ====================================
@@ -1515,7 +1515,7 @@ END OF TERMS AND CONDITIONS
 ---
 
 GNU General Public License v2.0 or later
-(Habitat core_xz 5.8.1)
+(Habitat core_xz 5.8.3)
 
 The GNU General Public License (GPL)
 ====================================
@@ -2759,7 +2759,7 @@ this License. But first, please read
 ---
 
 GNU General Public License v3.0 or later
-(Habitat core_binutils 2.44, Habitat core_diffutils 3.11, Habitat core_gettext 0.24, Habitat core_gzip 1.14, Habitat core_libidn2 2.3.3, Habitat core_make 4.4.1, Habitat core_patch 2.7.6, Habitat core_sed 4.9, Habitat core_tar 1.35, Habitat core_wget 1.25.0, Habitat core_zeromq 4.3.4, Habitat core_zeromq 4.3.5)
+(Habitat core_binutils 2.44, Habitat core_diffutils 3.11, Habitat core_gettext 0.24, Habitat core_libidn2 2.3.3, Habitat core_make 4.4.1, Habitat core_patch 2.7.6, Habitat core_sed 4.9, Habitat core_tar 1.35, Habitat core_wget 1.25.0, Habitat core_zeromq 4.3.4, Habitat core_zeromq 4.3.5)
 
 GNU GENERAL PUBLIC LICENSE
 ==========================
@@ -4039,7 +4039,7 @@ this License. But first, please read
 ---
 
 GNU Lesser General Public License v2.1 only
-(Habitat core_7zip 26.01, Habitat core_acl 2.3.2, Habitat core_attr 2.5.2, Habitat core_glibc 2.41)
+(Habitat core_acl 2.3.2, Habitat core_attr 2.5.2, Habitat core_glibc 2.41)
 
 GNU Lesser General Public License Version 2.1 Only
 --------------------------------------------------
@@ -4047,6 +4047,496 @@ GNU Lesser General Public License Version 2.1 Only
 "This library is free software; you can redistribute it and/or modify it under
 the terms of the GNU Lesser General Public License as published by the Free
 Software Foundation[,][;] version 2.1 of the License."
+
+GNU Lesser General Public License
+=================================
+
+Version 2.1, February 1999
+
+      Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+
+      59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+      Everyone is permitted to copy and distribute verbatim copies
+
+      of this license document, but changing it is not allowed.
+
+      [This is the first released version of the Lesser GPL. It also counts
+
+      as the successor of the GNU Library Public License, version 2, hence
+
+      the version number 2.1.]
+
+Preamble
+--------
+
+The licenses for most software are designed to take away your freedom to share
+and change it. By contrast, the GNU General Public Licenses are intended to
+guarantee your freedom to share and change free software--to make sure the
+software is free for all its users.
+
+This license, the Lesser General Public License, applies to some specially
+designated software packages--typically libraries--of the Free Software
+Foundation and other authors who decide to use it. You can use it too, but we
+suggest you first think carefully about whether this license or the ordinary
+General Public License is the better strategy to use in any particular case,
+based on the explanations below.
+
+When we speak of free software, we are referring to freedom of use, not price.
+Our General Public Licenses are designed to make sure that you have the freedom
+to distribute copies of free software (and charge for this service if you wish);
+that you receive source code or can get it if you want it; that you can change
+the software and use pieces of it in new free programs; and that you are informed
+that you can do these things.
+
+To protect your rights, we need to make restrictions that forbid distributors to
+deny you these rights or to ask you to surrender these rights. These restrictions
+translate to certain responsibilities for you if you distribute copies of the
+library or if you modify it.
+
+For example, if you distribute copies of the library, whether gratis or for a
+fee, you must give the recipients all the rights that we gave you. You must make
+sure that they, too, receive or can get the source code. If you link other code
+with the library, you must provide complete object files to the recipients, so
+that they can relink them with the library after making changes to the library
+and recompiling it. And you must show them these terms so they know their rights.
+
+We protect your rights with a two-step method: (1) we copyright the library, and
+(2) we offer you this license, which gives you legal permission to copy,
+distribute and/or modify the library.
+
+To protect each distributor, we want to make it very clear that there is no
+warranty for the free library. Also, if the library is modified by someone else
+and passed on, the recipients should know that what they have is not the original
+version, so that the original author's reputation will not be affected by
+problems that might be introduced by others.
+
+Finally, software patents pose a constant threat to the existence of any free
+program. We wish to make sure that a company cannot effectively restrict the
+users of a free program by obtaining a restrictive license from a patent holder.
+Therefore, we insist that any patent license obtained for a version of the
+library must be consistent with the full freedom of use specified in this
+license.
+
+Most GNU software, including some libraries, is covered by the ordinary GNU
+General Public License. This license, the GNU Lesser General Public License,
+applies to certain designated libraries, and is quite different from the ordinary
+General Public License. We use this license for certain libraries in order to
+permit linking those libraries into non-free programs.
+
+When a program is linked with a library, whether statically or using a shared
+library, the combination of the two is legally speaking a combined work, a
+derivative of the original library. The ordinary General Public License therefore
+permits such linking only if the entire combination fits its criteria of freedom.
+The Lesser General Public License permits more lax criteria for linking other
+code with the library.
+
+We call this license the "Lesser" General Public License because it does Less to
+protect the user's freedom than the ordinary General Public License. It also
+provides other free software developers Less of an advantage over competing
+non-free programs. These disadvantages are the reason we use the ordinary General
+Public License for many libraries. However, the Lesser license provides
+advantages in certain special circumstances.
+
+For example, on rare occasions, there may be a special need to encourage the
+widest possible use of a certain library, so that it becomes a de-facto standard.
+To achieve this, non-free programs must be allowed to use the library. A more
+frequent case is that a free library does the same job as widely used non-free
+libraries. In this case, there is little to gain by limiting the free library to
+free software only, so we use the Lesser General Public License.
+
+In other cases, permission to use a particular library in non-free programs
+enables a greater number of people to use a large body of free software. For
+example, permission to use the GNU C Library in non-free programs enables many
+more people to use the whole GNU operating system, as well as its variant, the
+GNU/Linux operating system.
+
+Although the Lesser General Public License is Less protective of the users'
+freedom, it does ensure that the user of a program that is linked with the
+Library has the freedom and the wherewithal to run that program using a modified
+version of the Library.
+
+The precise terms and conditions for copying, distribution and modification
+follow. Pay close attention to the difference between a "work based on the
+library" and a "work that uses the library". The former contains code derived
+from the library, whereas the latter must be combined with the library in order
+to run.
+
+TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+---------------------------------------------------------------
+
+0. This License Agreement applies to any software library or other program which
+contains a notice placed by the copyright holder or other authorized party saying
+it may be distributed under the terms of this Lesser General Public License (also
+called "this License"). Each licensee is addressed as "you".
+
+A "library" means a collection of software functions and/or data prepared so as
+to be conveniently linked with application programs (which use some of those
+functions and data) to form executables.
+
+The "Library", below, refers to any such software library or work which has been
+distributed under these terms. A "work based on the Library" means either the
+Library or any derivative work under copyright law: that is to say, a work
+containing the Library or a portion of it, either verbatim or with modifications
+and/or translated straightforwardly into another language. (Hereinafter,
+translation is included without limitation in the term "modification".)
+
+"Source code" for a work means the preferred form of the work for making
+modifications to it. For a library, complete source code means all the source
+code for all modules it contains, plus any associated interface definition files,
+plus the scripts used to control compilation and installation of the library.
+
+Activities other than copying, distribution and modification are not covered by
+this License; they are outside its scope. The act of running a program using the
+Library is not restricted, and output from such a program is covered only if its
+contents constitute a work based on the Library (independent of the use of the
+Library in a tool for writing it). Whether that is true depends on what the
+Library does and what the program that uses the Library does.
+
+1. You may copy and distribute verbatim copies of the Library's complete source
+code as you receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice and disclaimer
+of warranty; keep intact all the notices that refer to this License and to the
+absence of any warranty; and distribute a copy of this License along with the
+Library.
+
+You may charge a fee for the physical act of transferring a copy, and you may at
+your option offer warranty protection in exchange for a fee.
+
+2. You may modify your copy or copies of the Library or any portion of it, thus
+forming a work based on the Library, and copy and distribute such modifications
+or work under the terms of Section 1 above, provided that you also meet all of
+these conditions:
+
+      a) The modified work must itself be a software library.
+
+      b) You must cause the files modified to carry prominent notices stating
+      that you changed the files and the date of any change.
+
+      c) You must cause the whole of the work to be licensed at no charge to all
+      third parties under the terms of this License.
+
+      d) If a facility in the modified Library refers to a function or a table of
+      data to be supplied by an application program that uses the facility, other
+      than as an argument passed when the facility is invoked, then you must make
+      a good faith effort to ensure that, in the event an application does not
+      supply such function or table, the facility still operates, and performs
+      whatever part of its purpose remains meaningful.
+
+      (For example, a function in a library to compute square roots has a purpose
+      that is entirely well-defined independent of the application. Therefore,
+      Subsection 2d requires that any application-supplied function or table used
+      by this function must be optional: if the application does not supply it,
+      the square root function must still compute square roots.)
+
+      These requirements apply to the modified work as a whole. If identifiable
+      sections of that work are not derived from the Library, and can be
+      reasonably considered independent and separate works in themselves, then
+      this License, and its terms, do not apply to those sections when you
+      distribute them as separate works. But when you distribute the same
+      sections as part of a whole which is a work based on the Library, the
+      distribution of the whole must be on the terms of this License, whose
+      permissions for other licensees extend to the entire whole, and thus to
+      each and every part regardless of who wrote it.
+
+      Thus, it is not the intent of this section to claim rights or contest your
+      rights to work written entirely by you; rather, the intent is to exercise
+      the right to control the distribution of derivative or collective works
+      based on the Library.
+
+      In addition, mere aggregation of another work not based on the Library with
+      the Library (or with a work based on the Library) on a volume of a storage
+      or distribution medium does not bring the other work under the scope of
+      this License.
+
+3. You may opt to apply the terms of the ordinary GNU General Public License
+instead of this License to a given copy of the Library. To do this, you must
+alter all the notices that refer to this License, so that they refer to the
+ordinary GNU General Public License, version 2, instead of to this License. (If a
+newer version than version 2 of the ordinary GNU General Public License has
+appeared, then you can specify that version instead if you wish.) Do not make any
+other change in these notices.
+
+Once this change is made in a given copy, it is irreversible for that copy, so
+the ordinary GNU General Public License applies to all subsequent copies and
+derivative works made from that copy.
+
+This option is useful when you wish to copy part of the code of the Library into
+a program that is not a library.
+
+4. You may copy and distribute the Library (or a portion or derivative of it,
+under Section 2) in object code or executable form under the terms of Sections 1
+and 2 above provided that you accompany it with the complete corresponding
+machine-readable source code, which must be distributed under the terms of
+Sections 1 and 2 above on a medium customarily used for software interchange.
+
+If distribution of object code is made by offering access to copy from a
+designated place, then offering equivalent access to copy the source code from
+the same place satisfies the requirement to distribute the source code, even
+though third parties are not compelled to copy the source along with the object
+code.
+
+5. A program that contains no derivative of any portion of the Library, but is
+designed to work with the Library by being compiled or linked with it, is called
+a "work that uses the Library". Such a work, in isolation, is not a derivative
+work of the Library, and therefore falls outside the scope of this License.
+
+However, linking a "work that uses the Library" with the Library creates an
+executable that is a derivative of the Library (because it contains portions of
+the Library), rather than a "work that uses the library". The executable is
+therefore covered by this License. Section 6 states terms for distribution of
+such executables.
+
+When a "work that uses the Library" uses material from a header file that is part
+of the Library, the object code for the work may be a derivative work of the
+Library even though the source code is not. Whether this is true is especially
+significant if the work can be linked without the Library, or if the work is
+itself a library. The threshold for this to be true is not precisely defined by
+law.
+
+If such an object file uses only numerical parameters, data structure layouts and
+accessors, and small macros and small inline functions (ten lines or less in
+length), then the use of the object file is unrestricted, regardless of whether
+it is legally a derivative work. (Executables containing this object code plus
+portions of the Library will still fall under Section 6.)
+
+Otherwise, if the work is a derivative of the Library, you may distribute the
+object code for the work under the terms of Section 6. Any executables containing
+that work also fall under Section 6, whether or not they are linked directly with
+the Library itself.
+
+6. As an exception to the Sections above, you may also combine or link a "work
+that uses the Library" with the Library to produce a work containing portions of
+the Library, and distribute that work under terms of your choice, provided that
+the terms permit modification of the work for the customer's own use and reverse
+engineering for debugging such modifications.
+
+You must give prominent notice with each copy of the work that the Library is
+used in it and that the Library and its use are covered by this License. You must
+supply a copy of this License. If the work during execution displays copyright
+notices, you must include the copyright notice for the Library among them, as
+well as a reference directing the user to the copy of this License. Also, you
+must do one of these things:
+
+      a) Accompany the work with the complete corresponding machine-readable
+      source code for the Library including whatever changes were used in the
+      work (which must be distributed under Sections 1 and 2 above); and, if the
+      work is an executable linked with the Library, with the complete
+      machine-readable "work that uses the Library", as object code and/or source
+      code, so that the user can modify the Library and then relink to produce a
+      modified executable containing the modified Library. (It is understood that
+      the user who changes the contents of definitions files in the Library will
+      not necessarily be able to recompile the application to use the modified
+      definitions.)
+
+      b) Use a suitable shared library mechanism for linking with the Library. A
+      suitable mechanism is one that (1) uses at run time a copy of the library
+      already present on the user's computer system, rather than copying library
+      functions into the executable, and (2) will operate properly with a
+      modified version of the library, if the user installs one, as long as the
+      modified version is interface-compatible with the version that the work was
+      made with.
+
+      c) Accompany the work with a written offer, valid for at least three years,
+      to give the same user the materials specified in Subsection 6a, above, for
+      a charge no more than the cost of performing this distribution.
+
+      d) If distribution of the work is made by offering access to copy from a
+      designated place, offer equivalent access to copy the above specified
+      materials from the same place.
+
+      e) Verify that the user has already received a copy of these materials or
+      that you have already sent this user a copy.
+
+For an executable, the required form of the "work that uses the Library" must
+include any data and utility programs needed for reproducing the executable from
+it. However, as a special exception, the materials to be distributed need not
+include anything that is normally distributed (in either source or binary form)
+with the major components (compiler, kernel, and so on) of the operating system
+on which the executable runs, unless that component itself accompanies the
+executable.
+
+It may happen that this requirement contradicts the license restrictions of other
+proprietary libraries that do not normally accompany the operating system. Such a
+contradiction means you cannot use both them and the Library together in an
+executable that you distribute.
+
+7. You may place library facilities that are a work based on the Library
+side-by-side in a single library together with other library facilities not
+covered by this License, and distribute such a combined library, provided that
+the separate distribution of the work based on the Library and of the other
+library facilities is otherwise permitted, and provided that you do these two
+things:
+
+      a) Accompany the combined library with a copy of the same work based on the
+      Library, uncombined with any other library facilities. This must be
+      distributed under the terms of the Sections above.
+
+      b) Give prominent notice with the combined library of the fact that part of
+      it is a work based on the Library, and explaining where to find the
+      accompanying uncombined form of the same work.
+
+8. You may not copy, modify, sublicense, link with, or distribute the Library
+except as expressly provided under this License. Any attempt otherwise to copy,
+modify, sublicense, link with, or distribute the Library is void, and will
+automatically terminate your rights under this License. However, parties who have
+received copies, or rights, from you under this License will not have their
+licenses terminated so long as such parties remain in full compliance.
+
+9. You are not required to accept this License, since you have not signed it.
+However, nothing else grants you permission to modify or distribute the Library
+or its derivative works. These actions are prohibited by law if you do not accept
+this License. Therefore, by modifying or distributing the Library (or any work
+based on the Library), you indicate your acceptance of this License to do so, and
+all its terms and conditions for copying, distributing or modifying the Library
+or works based on it.
+
+10. Each time you redistribute the Library (or any work based on the Library),
+the recipient automatically receives a license from the original licensor to
+copy, distribute, link with or modify the Library subject to these terms and
+conditions. You may not impose any further restrictions on the recipients'
+exercise of the rights granted herein. You are not responsible for enforcing
+compliance by third parties with this License.
+
+11. If, as a consequence of a court judgment or allegation of patent infringement
+or for any other reason (not limited to patent issues), conditions are imposed on
+you (whether by court order, agreement or otherwise) that contradict the
+conditions of this License, they do not excuse you from the conditions of this
+License. If you cannot distribute so as to satisfy simultaneously your
+obligations under this License and any other pertinent obligations, then as a
+consequence you may not distribute the Library at all. For example, if a patent
+license would not permit royalty-free redistribution of the Library by all those
+who receive copies directly or indirectly through you, then the only way you
+could satisfy both it and this License would be to refrain entirely from
+distribution of the Library.
+
+If any portion of this section is held invalid or unenforceable under any
+particular circumstance, the balance of the section is intended to apply, and the
+section as a whole is intended to apply in other circumstances.
+
+It is not the purpose of this section to induce you to infringe any patents or
+other property right claims or to contest validity of any such claims; this
+section has the sole purpose of protecting the integrity of the free software
+distribution system which is implemented by public license practices. Many people
+have made generous contributions to the wide range of software distributed
+through that system in reliance on consistent application of that system; it is
+up to the author/donor to decide if he or she is willing to distribute software
+through any other system and a licensee cannot impose that choice.
+
+This section is intended to make thoroughly clear what is believed to be a
+consequence of the rest of this License.
+
+12. If the distribution and/or use of the Library is restricted in certain
+countries either by patents or by copyrighted interfaces, the original copyright
+holder who places the Library under this License may add an explicit geographical
+distribution limitation excluding those countries, so that distribution is
+permitted only in or among countries not thus excluded. In such case, this
+License incorporates the limitation as if written in the body of this License.
+
+13. The Free Software Foundation may publish revised and/or new versions of the
+Lesser General Public License from time to time. Such new versions will be
+similar in spirit to the present version, but may differ in detail to address new
+problems or concerns.
+
+Each version is given a distinguishing version number. If the Library specifies a
+version number of this License which applies to it and "any later version", you
+have the option of following the terms and conditions either of that version or
+of any later version published by the Free Software Foundation. If the Library
+does not specify a license version number, you may choose any version ever
+published by the Free Software Foundation.
+
+14. If you wish to incorporate parts of the Library into other free programs
+whose distribution conditions are incompatible with these, write to the author to
+ask for permission. For software which is copyrighted by the Free Software
+Foundation, write to the Free Software Foundation; we sometimes make exceptions
+for this. Our decision will be guided by the two goals of preserving the free
+status of all derivatives of our free software and of promoting the sharing and
+reuse of software generally.
+
+NO WARRANTY
+
+15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY FOR THE
+LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED
+IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE LIBRARY "AS IS"
+WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE
+LIBRARY IS WITH YOU. SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL
+ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY AND/OR REDISTRIBUTE THE
+LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL,
+SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY
+TO USE THE LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
+RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF
+THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF SUCH HOLDER OR OTHER
+PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+END OF TERMS AND CONDITIONS
+
+How to Apply These Terms to Your New Libraries
+----------------------------------------------
+
+If you develop a new library, and you want it to be of the greatest possible use
+to the public, we recommend making it free software that everyone can
+redistribute and change. You can do so by permitting redistribution under these
+terms (or, alternatively, under the terms of the ordinary General Public
+License).
+
+To apply these terms, attach the following notices to the library. It is safest
+to attach them to the start of each source file to most effectively convey the
+exclusion of warranty; and each file should have at least the "copyright" line
+and a pointer to where the full notice is found.
+
+      one line to give the library's name and an idea of what it does.
+
+      Copyright (C) year name of author
+
+      This library is free software; you can redistribute it and/or
+
+      modify it under the terms of the GNU Lesser General Public
+
+      License as published by the Free Software Foundation; either
+
+      version 2.1 of the License, or (at your option) any later version.
+
+      This library is distributed in the hope that it will be useful,
+
+      but WITHOUT ANY WARRANTY; without even the implied warranty of
+
+      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+
+      Lesser General Public License for more details.
+
+      You should have received a copy of the GNU Lesser General Public
+
+      License along with this library; if not, write to the Free Software
+
+      Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+Also add information on how to contact you by electronic and paper mail.
+
+You should also get your employer (if you work as a programmer) or your school,
+if any, to sign a "copyright disclaimer" for the library, if necessary. Here is a
+sample; alter the names:
+
+      Yoyodyne, Inc., hereby disclaims all copyright interest in
+
+      the library `Frob' (a library for tweaking knobs) written
+
+      by James Random Hacker.
+
+      signature of Ty Coon, 1 April 1990
+
+      Ty Coon, President of Vice
+
+That's all there is to it!
+
+---
+
+GNU Lesser General Public License v2.1 or later
+(Habitat core_7zip 26.04)
 
 GNU Lesser General Public License
 =================================
@@ -5330,7 +5820,7 @@ this License. But first, please read
 ---
 
 GNU Lesser General Public License v3.0 or later
-(Habitat core_libunistring 1.0, Habitat core_mpfr 4.2.1, Habitat core_zeromq 4.3.4)
+(Habitat core_gzip 1.15, Habitat core_libunistring 1.0, Habitat core_mpfr 4.2.1, Habitat core_zeromq 4.3.4)
 
 GNU LESSER GENERAL PUBLIC LICENSE
 =================================
@@ -6116,8 +6606,475 @@ this License. But first, please read
 
 ---
 
+GNU Library General Public License v2 or later
+(Habitat core_util-linux 2.41.6)
+
+GNU Library General Public License
+==================================
+
+Version 2, June 1991
+
+      Copyright (C) 1991 Free Software Foundation, Inc.
+
+      59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+      Everyone is permitted to copy and distribute verbatim copies
+
+      of this license document, but changing it is not allowed.
+
+      [This is the first released version of the Library GPL. It is numbered 2
+      because it goes with version 2 of the ordinary GPL.]
+
+Preamble
+--------
+
+The licenses for most software are designed to take away your freedom to share
+and change it. By contrast, the GNU General Public Licenses are intended to
+guarantee your freedom to share and change free software--to make sure the
+software is free for all its users.
+
+This license, the Library General Public License, applies to some specially
+designated Free Software Foundation software, and to other libraries whose
+authors who decide to use it. You can use it for your libraries too.
+
+When we speak of free software, we are referring to freedom, not price. Our
+General Public Licenses are designed to make sure that you have the freedom to
+distribute copies of free software (and charge for this service if you wish),
+that you receive source code or can get it if you want it, that you can change
+the software or use pieces of it in new free programs; and that you know you can
+do these things.
+
+To protect your rights, we need to make restrictions that forbid anyone to deny
+you these rights or to ask you to surrender the rights. These restrictions
+translate to certain responsibilities for you if you distribute copies of the
+library, or if you modify it.
+
+For example, if you distribute copies of the library, whether gratis or for a
+fee, you must give the recipients all the rights that we gave you. You must make
+sure that they, too, receive or can get the source code. If you link a program
+with the library, you must provide complete object files to the recipients so
+that they can relink them with the library after making changes to the library
+and recompiling it. And you must show them these terms so they know their rights.
+
+Our method of protecting your rights has two steps: (1) copyright the library,
+and (2) offer you this license, which gives you legal permission to copy,
+distribute and/or modify the library.
+
+Also, for each distributor's protection, we want to make certain that everyone
+understands that there is no warranty for this free library. If the library is
+modified by someone else and passed on, we want its recipients to know that what
+they have is not the original version, so that any problems introduced by others
+will not reflect on the original authors' reputations.
+
+Finally, any free program is threatened constantly by software patents. We wish
+to avoid the danger that companies distributing free software will individually
+obtain patent licenses, thus in effect transforming the program into proprietary
+software. To prevent this, we have made it clear that any patent must be licensed
+for everyone's free use or not licensed at all.
+
+Most GNU software, including some libraries, is covered by the ordinary GNU
+General Public License, which was designed for utility programs. This license,
+the GNU Library General Public License, applies to certain designated libraries.
+This license is quite different from the ordinary one; be sure to read it in
+full, and don't assume that anything in it is the same as in the ordinary
+license.
+
+The reason we have a separate public license for some libraries is that they blur
+the distinction we usually make between modifying or adding to a program and
+simply using it. Linking a program with a library, without changing the library,
+is in some sense simply using the library, and is analogous to running a utility
+program or application program. However, in a textual and legal sense, the linked
+executable is a combined work, a derivative of the original library, and the
+ordinary General Public License treats it as such.
+
+Because of this blurred distinction, using the ordinary General Public License
+for libraries did not effectively promote software sharing, because most
+developers did not use the libraries. We concluded that weaker conditions might
+promote sharing better.
+
+However, unrestricted linking of non-free programs would deprive the users of
+those programs of all benefit from the free status of the libraries themselves.
+This Library General Public License is intended to permit developers of non-free
+programs to use free libraries, while preserving your freedom as a user of such
+programs to change the free libraries that are incorporated in them. (We have not
+seen how to achieve this as regards changes in header files, but we have achieved
+it as regards changes in the actual functions of the Library.) The hope is that
+this will lead to faster development of free libraries.
+
+The precise terms and conditions for copying, distribution and modification
+follow. Pay close attention to the difference between a "work based on the
+library" and a "work that uses the library". The former contains code derived
+from the library, while the latter only works together with the library.
+
+Note that it is possible for a library to be covered by the ordinary General
+Public License rather than by this special one.
+
+TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+---------------------------------------------------------------
+
+0. This License Agreement applies to any software library which contains a notice
+placed by the copyright holder or other authorized party saying it may be
+distributed under the terms of this Library General Public License (also called
+"this License"). Each licensee is addressed as "you".
+
+A "library" means a collection of software functions and/or data prepared so as
+to be conveniently linked with application programs (which use some of those
+functions and data) to form executables.
+
+The "Library", below, refers to any such software library or work which has been
+distributed under these terms. A "work based on the Library" means either the
+Library or any derivative work under copyright law: that is to say, a work
+containing the Library or a portion of it, either verbatim or with modifications
+and/or translated straightforwardly into another language. (Hereinafter,
+translation is included without limitation in the term "modification".)
+
+"Source code" for a work means the preferred form of the work for making
+modifications to it. For a library, complete source code means all the source
+code for all modules it contains, plus any associated interface definition files,
+plus the scripts used to control compilation and installation of the library.
+
+Activities other than copying, distribution and modification are not covered by
+this License; they are outside its scope. The act of running a program using the
+Library is not restricted, and output from such a program is covered only if its
+contents constitute a work based on the Library (independent of the use of the
+Library in a tool for writing it). Whether that is true depends on what the
+Library does and what the program that uses the Library does.
+
+1. You may copy and distribute verbatim copies of the Library's complete source
+code as you receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice and disclaimer
+of warranty; keep intact all the notices that refer to this License and to the
+absence of any warranty; and distribute a copy of this License along with the
+Library.
+
+You may charge a fee for the physical act of transferring a copy, and you may at
+your option offer warranty protection in exchange for a fee.
+
+2. You may modify your copy or copies of the Library or any portion of it, thus
+forming a work based on the Library, and copy and distribute such modifications
+or work under the terms of Section 1 above, provided that you also meet all of
+these conditions:
+
+      a) The modified work must itself be a software library.
+
+      b) You must cause the files modified to carry prominent notices stating
+      that you changed the files and the date of any change.
+
+      c) You must cause the whole of the work to be licensed at no charge to all
+      third parties under the terms of this License.
+
+      d) If a facility in the modified Library refers to a function or a table of
+      data to be supplied by an application program that uses the facility, other
+      than as an argument passed when the facility is invoked, then you must make
+      a good faith effort to ensure that, in the event an application does not
+      supply such function or table, the facility still operates, and performs
+      whatever part of its purpose remains meaningful.
+
+      (For example, a function in a library to compute square roots has a purpose
+      that is entirely well-defined independent of the application. Therefore,
+      Subsection 2d requires that any application-supplied function or table used
+      by this function must be optional: if the application does not supply it,
+      the square root function must still compute square roots.)
+
+      These requirements apply to the modified work as a whole. If identifiable
+      sections of that work are not derived from the Library, and can be
+      reasonably considered independent and separate works in themselves, then
+      this License, and its terms, do not apply to those sections when you
+      distribute them as separate works. But when you distribute the same
+      sections as part of a whole which is a work based on the Library, the
+      distribution of the whole must be on the terms of this License, whose
+      permissions for other licensees extend to the entire whole, and thus to
+      each and every part regardless of who wrote it.
+
+      Thus, it is not the intent of this section to claim rights or contest your
+      rights to work written entirely by you; rather, the intent is to exercise
+      the right to control the distribution of derivative or collective works
+      based on the Library.
+
+      In addition, mere aggregation of another work not based on the Library with
+      the Library (or with a work based on the Library) on a volume of a storage
+      or distribution medium does not bring the other work under the scope of
+      this License.
+
+3. You may opt to apply the terms of the ordinary GNU General Public License
+instead of this License to a given copy of the Library. To do this, you must
+alter all the notices that refer to this License, so that they refer to the
+ordinary GNU General Public License, version 2, instead of to this License. (If a
+newer version than version 2 of the ordinary GNU General Public License has
+appeared, then you can specify that version instead if you wish.) Do not make any
+other change in these notices.
+
+Once this change is made in a given copy, it is irreversible for that copy, so
+the ordinary GNU General Public License applies to all subsequent copies and
+derivative works made from that copy.
+
+This option is useful when you wish to copy part of the code of the Library into
+a program that is not a library.
+
+4. You may copy and distribute the Library (or a portion or derivative of it,
+under Section 2) in object code or executable form under the terms of Sections 1
+and 2 above provided that you accompany it with the complete corresponding
+machine-readable source code, which must be distributed under the terms of
+Sections 1 and 2 above on a medium customarily used for software interchange.
+
+If distribution of object code is made by offering access to copy from a
+designated place, then offering equivalent access to copy the source code from
+the same place satisfies the requirement to distribute the source code, even
+though third parties are not compelled to copy the source along with the object
+code.
+
+5. A program that contains no derivative of any portion of the Library, but is
+designed to work with the Library by being compiled or linked with it, is called
+a "work that uses the Library". Such a work, in isolation, is not a derivative
+work of the Library, and therefore falls outside the scope of this License.
+
+However, linking a "work that uses the Library" with the Library creates an
+executable that is a derivative of the Library (because it contains portions of
+the Library), rather than a "work that uses the library". The executable is
+therefore covered by this License. Section 6 states terms for distribution of
+such executables.
+
+When a "work that uses the Library" uses material from a header file that is part
+of the Library, the object code for the work may be a derivative work of the
+Library even though the source code is not. Whether this is true is especially
+significant if the work can be linked without the Library, or if the work is
+itself a library. The threshold for this to be true is not precisely defined by
+law.
+
+If such an object file uses only numerical parameters, data structure layouts and
+accessors, and small macros and small inline functions (ten lines or less in
+length), then the use of the object file is unrestricted, regardless of whether
+it is legally a derivative work. (Executables containing this object code plus
+portions of the Library will still fall under Section 6.)
+
+Otherwise, if the work is a derivative of the Library, you may distribute the
+object code for the work under the terms of Section 6. Any executables containing
+that work also fall under Section 6, whether or not they are linked directly with
+the Library itself.
+
+6. As an exception to the Sections above, you may also compile or link a "work
+that uses the Library" with the Library to produce a work containing portions of
+the Library, and distribute that work under terms of your choice, provided that
+the terms permit modification of the work for the customer's own use and reverse
+engineering for debugging such modifications.
+
+You must give prominent notice with each copy of the work that the Library is
+used in it and that the Library and its use are covered by this License. You must
+supply a copy of this License. If the work during execution displays copyright
+notices, you must include the copyright notice for the Library among them, as
+well as a reference directing the user to the copy of this License. Also, you
+must do one of these things:
+
+      a) Accompany the work with the complete corresponding machine-readable
+      source code for the Library including whatever changes were used in the
+      work (which must be distributed under Sections 1 and 2 above); and, if the
+      work is an executable linked with the Library, with the complete
+      machine-readable "work that uses the Library", as object code and/or source
+      code, so that the user can modify the Library and then relink to produce a
+      modified executable containing the modified Library. (It is understood that
+      the user who changes the contents of definitions files in the Library will
+      not necessarily be able to recompile the application to use the modified
+      definitions.)
+
+      b) Accompany the work with a written offer, valid for at least three years,
+      to give the same user the materials specified in Subsection 6a, above, for
+      a charge no more than the cost of performing this distribution.
+
+      c) If distribution of the work is made by offering access to copy from a
+      designated place, offer equivalent access to copy the above specified
+      materials from the same place.
+
+      d) Verify that the user has already received a copy of these materials or
+      that you have already sent this user a copy.
+
+For an executable, the required form of the "work that uses the Library" must
+include any data and utility programs needed for reproducing the executable from
+it. However, as a special exception, the source code distributed need not include
+anything that is normally distributed (in either source or binary form) with the
+major components (compiler, kernel, and so on) of the operating system on which
+the executable runs, unless that component itself accompanies the executable.
+
+It may happen that this requirement contradicts the license restrictions of other
+proprietary libraries that do not normally accompany the operating system. Such a
+contradiction means you cannot use both them and the Library together in an
+executable that you distribute.
+
+7. You may place library facilities that are a work based on the Library
+side-by-side in a single library together with other library facilities not
+covered by this License, and distribute such a combined library, provided that
+the separate distribution of the work based on the Library and of the other
+library facilities is otherwise permitted, and provided that you do these two
+things:
+
+      a) Accompany the combined library with a copy of the same work based on the
+      Library, uncombined with any other library facilities. This must be
+      distributed under the terms of the Sections above.
+
+      b) Give prominent notice with the combined library of the fact that part of
+      it is a work based on the Library, and explaining where to find the
+      accompanying uncombined form of the same work.
+
+8. You may not copy, modify, sublicense, link with, or distribute the Library
+except as expressly provided under this License. Any attempt otherwise to copy,
+modify, sublicense, link with, or distribute the Library is void, and will
+automatically terminate your rights under this License. However, parties who have
+received copies, or rights, from you under this License will not have their
+licenses terminated so long as such parties remain in full compliance.
+
+9. You are not required to accept this License, since you have not signed it.
+However, nothing else grants you permission to modify or distribute the Library
+or its derivative works. These actions are prohibited by law if you do not accept
+this License. Therefore, by modifying or distributing the Library (or any work
+based on the Library), you indicate your acceptance of this License to do so, and
+all its terms and conditions for copying, distributing or modifying the Library
+or works based on it.
+
+10. Each time you redistribute the Library (or any work based on the Library),
+the recipient automatically receives a license from the original licensor to
+copy, distribute, link with or modify the Library subject to these terms and
+conditions. You may not impose any further restrictions on the recipients'
+exercise of the rights granted herein. You are not responsible for enforcing
+compliance by third parties to this License.
+
+11. If, as a consequence of a court judgment or allegation of patent infringement
+or for any other reason (not limited to patent issues), conditions are imposed on
+you (whether by court order, agreement or otherwise) that contradict the
+conditions of this License, they do not excuse you from the conditions of this
+License. If you cannot distribute so as to satisfy simultaneously your
+obligations under this License and any other pertinent obligations, then as a
+consequence you may not distribute the Library at all. For example, if a patent
+license would not permit royalty-free redistribution of the Library by all those
+who receive copies directly or indirectly through you, then the only way you
+could satisfy both it and this License would be to refrain entirely from
+distribution of the Library.
+
+If any portion of this section is held invalid or unenforceable under any
+particular circumstance, the balance of the section is intended to apply, and the
+section as a whole is intended to apply in other circumstances.
+
+It is not the purpose of this section to induce you to infringe any patents or
+other property right claims or to contest validity of any such claims; this
+section has the sole purpose of protecting the integrity of the free software
+distribution system which is implemented by public license practices. Many people
+have made generous contributions to the wide range of software distributed
+through that system in reliance on consistent application of that system; it is
+up to the author/donor to decide if he or she is willing to distribute software
+through any other system and a licensee cannot impose that choice.
+
+This section is intended to make thoroughly clear what is believed to be a
+consequence of the rest of this License.
+
+12. If the distribution and/or use of the Library is restricted in certain
+countries either by patents or by copyrighted interfaces, the original copyright
+holder who places the Library under this License may add an explicit geographical
+distribution limitation excluding those countries, so that distribution is
+permitted only in or among countries not thus excluded. In such case, this
+License incorporates the limitation as if written in the body of this License.
+
+13. The Free Software Foundation may publish revised and/or new versions of the
+Library General Public License from time to time. Such new versions will be
+similar in spirit to the present version, but may differ in detail to address new
+problems or concerns.
+
+Each version is given a distinguishing version number. If the Library specifies a
+version number of this License which applies to it and "any later version", you
+have the option of following the terms and conditions either of that version or
+of any later version published by the Free Software Foundation. If the Library
+does not specify a license version number, you may choose any version ever
+published by the Free Software Foundation.
+
+14. If you wish to incorporate parts of the Library into other free programs
+whose distribution conditions are incompatible with these, write to the author to
+ask for permission. For software which is copyrighted by the Free Software
+Foundation, write to the Free Software Foundation; we sometimes make exceptions
+for this. Our decision will be guided by the two goals of preserving the free
+status of all derivatives of our free software and of promoting the sharing and
+reuse of software generally.
+
+NO WARRANTY
+
+15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY FOR THE
+LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED
+IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE LIBRARY "AS IS"
+WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE
+LIBRARY IS WITH YOU. SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL
+ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY AND/OR REDISTRIBUTE THE
+LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL,
+SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY
+TO USE THE LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
+RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF
+THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF SUCH HOLDER OR OTHER
+PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+END OF TERMS AND CONDITIONS
+
+How to Apply These Terms to Your New Libraries
+----------------------------------------------
+
+If you develop a new library, and you want it to be of the greatest possible use
+to the public, we recommend making it free software that everyone can
+redistribute and change. You can do so by permitting redistribution under these
+terms (or, alternatively, under the terms of the ordinary General Public
+License).
+
+To apply these terms, attach the following notices to the library. It is safest
+to attach them to the start of each source file to most effectively convey the
+exclusion of warranty; and each file should have at least the "copyright" line
+and a pointer to where the full notice is found.
+
+      one line to give the library's name and an idea of what it does.
+
+      Copyright (C) year name of author
+
+      This library is free software; you can redistribute it and/or
+
+      modify it under the terms of the GNU Library General Public
+
+      License as published by the Free Software Foundation; either
+
+      version 2 of the License, or (at your option) any later version.
+
+      This library is distributed in the hope that it will be useful,
+
+      but WITHOUT ANY WARRANTY; without even the implied warranty of
+
+      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+
+      Library General Public License for more details.
+
+      You should have received a copy of the GNU Library General Public
+
+      License along with this library; if not, write to the Free Software
+
+      Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+Also add information on how to contact you by electronic and paper mail.
+
+You should also get your employer (if you work as a programmer) or your school,
+if any, to sign a "copyright disclaimer" for the library, if necessary. Here is a
+sample; alter the names:
+
+      Yoyodyne, Inc., hereby disclaims all copyright interest in
+
+      the library `Frob' (a library for tweaking knobs) written
+
+      by James Random Hacker.
+
+      signature of Ty Coon, 1 April 1990
+
+      Ty Coon, President of Vice
+
+That's all there is to it!
+
+---
+
 ISC License
-(aws-lc-sys 0.39.0, briansmith/ring 0.17.14, briansmith/untrusted 0.9.0, Habitat core_libsodium 1.0.20, inotify 0.11.0, rustls-webpki 0.103.13)
+(aws-lc-rs 1.18.0, aws-lc-sys 0.44.0, briansmith/ring 0.17.14, briansmith/untrusted 0.9.0, Habitat core_libsodium 1.0.20, inotify 0.11.5, inotify-sys 0.1.8, rustls-webpki 0.103.17)
 
 ISC License (ISCL)
 ==================
@@ -6135,25 +7092,6 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
-
----
-
-ISC License
-(inotify-sys 0.1.5)
-
-Copyright (c) Hanno Braun and contributors
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE
 
 ---
 
@@ -6220,7 +7158,7 @@ the above disclaimer and the following restrictions:
 ---
 
 MIT License
-(a8m/pb 1.1.1, alexcrichton/socket2-rs 0.6.3, aws-lc-sys 0.39.0, base64-simd 0.8.0, block2 0.6.2, borrow-or-share 0.2.4, broadcast 0.1.0, BurntSushi/regex-automata 0.4.12, BurntSushi/rust-memchr 2.7.5, BurntSushi/same-file 1.0.6, cfg_aliases 0.2.1, ct-codecs 1.1.6, ctor 0.9.1, dguo/strsim-rs 0.11.1, dircpy 0.3.19, email_address 0.2.9, env_logger 0.11.10, fancy-regex 0.16.2, fluent-uri 0.3.2, fsevent-sys 4.1.0, generic-array 0.14.7, Gilnaa/memoffset 0.9.1, Habitat core_findutils 4.10.0, Habitat core_libpsl 0.21.1, Habitat core_libxml2 2.14.3, Habitat core_ncurses 6.5, Habitat core_powershell 7.5.7, Habitat core_toml-cli 0.2.3, hyper 1.10.1, hyper-util 0.1.16, hyperium/h2 0.3.27, hyperium/h2 0.4.14, hyperium/http-body 0.1.3, hyperium/http-body 0.4.6, hyperium/http-body 1.0.1, hyperium/mime 0.3.17, ia0/data-encoding 2.9.0, JelteF/derive_more 2.0.1, jiff 0.2.23, jsonschema 0.33.0, jwalk 0.8.1, libflate 2.3.0, libflate_lz77 2.3.0, libsodium-rs 0.2.4, libsodium-sys-stable 1.24.0, minisign-verify 0.2.5, miniz-oxide 0.8.9, mmastrac/rust-ctor 0.0.12, mmastrac/rust-ctor 0.6.0, nix 0.31.3, objc2 0.6.3, objc2-encode 4.1.0, objc2-foundation 0.3.2, oconnor663/blake2_simd 1.0.4, ordered-float 2.10.1, os_info 3.15.0, outref 0.5.2, pem 3.0.6, referencing 0.33.0, retry 1.0.0, rust-mio 1.2.1, rust-nom 7.1.3, rust-openssl 0.9.116, safer_owning_ref 0.5.1, seanmonstar/try-lock 0.2.5, seanmonstar/want 0.3.1, serde-value 0.7.0, serde_spanned 1.1.1, simd-adler32 0.3.7, slab 0.4.11, steffengy/schannel-rs 0.1.28, sunng87/handlebars-rust 6.4.1, synstructure 0.13.2, tabwriter 1.4.1, TedDriggs/darling 0.20.11, tee 0.1.0, tokio 1.52.3, tokio-macros 2.7.0, tokio-native-tls 0.3.1, tokio-rs/bytes 1.11.1, tokio-stream 0.1.17, tokio-util 0.7.18, toml-rs 1.1.2+spec-1.1.0, toml_datetime 1.1.1+spec-1.1.0, toml_parser 1.1.2+spec-1.1.0, toml_writer 1.1.1+spec-1.1.0, tower-http 0.6.8, tower-rs/tower 0.3.3, tower-rs/tower 0.5.2, tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36, typed-path 0.12.3, typemap-ors 1.0.0, unsafe-any-ors 1.0.0, unsafe-libyaml 0.2.11, ureq 3.3.0, ureq-proto 0.6.0, urlencoding 2.1.3, utf8-zero 0.8.1, uuid-simd 0.8.0, version-compare 0.2.1, vsimd 0.8.0, webdesus/fs_extra 1.3.0, winapi-util 0.1.10, windows-acl 0.3.0, windows-future 0.2.1, windows-link 0.1.3, windows-link 0.2.1, winnow 0.7.13, winnow 1.0.0, winreg 0.56.0, zip 8.5.1, zmij 1.0.2)
+(a8m/pb 1.1.1, actix-http 3.22.3, alexcrichton/socket2-rs 0.6.3, aws-lc-sys 0.44.0, base64-simd 0.8.0, block2 0.6.2, bluss/indexmap 2.14.2, borrow-or-share 0.2.4, broadcast 0.1.0, BurntSushi/byteorder 1.5.1, BurntSushi/rust-memchr 2.7.5, BurntSushi/same-file 1.0.6, BurntSushi/walkdir 2.5.1, cfg_aliases 0.2.2, ct-codecs 1.1.8, dguo/strsim-rs 0.11.1, email_address 0.2.9, fancy-regex 0.16.2, fluent-uri 0.3.2, generic-array 0.14.7, Gilnaa/memoffset 0.9.1, Habitat core_findutils 4.10.0, Habitat core_libpsl 0.21.1, Habitat core_libxml2 2.14.3, Habitat core_ncurses 6.5, Habitat core_powershell 7.5.7, Habitat core_toml-cli 0.2.3, Hyper HTTP library 1.13.0, hyper-util 0.1.16, hyperium/h2 0.4.16, hyperium/http-body 0.1.3, hyperium/http-body 1.0.1, hyperium/mime 0.3.17, ia0/data-encoding 2.9.0, impl-more 0.3.11, JelteF/derive_more 2.0.1, jiff 1.1.0, jiff-core 1.1.0, jiff-static 1.1.0, jiff-tzdb 1.0.0, jiff-tzdb-platform 1.0.0, jsonschema 0.33.0, libflate 2.3.2, libflate_lz77 2.3.0, libsodium-rs 0.3.1, minisign-verify 0.3.0, miniz-oxide 0.9.1, nix-rust/nix 0.31.4, nix-rust/nix 0.32.0, objc2 0.6.3, objc2-encode 4.1.0, objc2-foundation 0.3.2, oconnor663/blake2_simd 1.0.5, ordered-float 2.10.1, os_info 3.15.0, outref 0.5.2, pem 4.0.0, referencing 0.33.0, retry 1.0.0, rust-mio 1.2.5, rust-nom 7.1.3, rust-openssl 0.9.116, RustCrypto/traits 0.5.4, safer_owning_ref 0.5.1, seanmonstar/try-lock 0.2.5, seanmonstar/want 0.3.2, serde-value 0.7.0, simd-adler32 0.3.10, slab 0.4.11, steffengy/schannel-rs 0.1.28, sunng87/handlebars-rust 6.4.4, synstructure 0.13.2, tabwriter 1.4.1, TedDriggs/darling 0.20.11, tee 0.1.0, tokio 1.54.1, tokio-macros 2.7.0, tokio-native-tls 0.3.1, tokio-rs/bytes 1.12.2, tokio-stream 0.1.17, tokio-util 0.7.20, toml-rs 0.2.1, tower-http 0.6.8, tower-rs/tower 0.3.3, tower-rs/tower 0.5.2, tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36, typemap-ors 1.0.0, unsafe-any-ors 1.0.0, unsafe-libyaml 0.2.11, urlencoding 2.1.3, uuid-rs/uuid 1.4.1, uuid-simd 0.8.0, vsimd 0.8.0, webdesus/fs_extra 1.3.0, winapi-rs 0.3.9, winapi-util 0.1.11, windows-acl 0.3.0, windows-future 0.2.1, windows-link 0.1.3, windows-link 0.2.1, winnow 1.0.0, winreg 0.56.0, zip 9.5.0, zmij 1.0.2)
 
 The MIT License
 ===============
@@ -6827,139 +7765,8 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ---
 
-OpenSSL Combined License
-(Habitat core_openssl 3.5.6)
-
-LICENSE ISSUES
-==============
-
-The OpenSSL toolkit stays under a dual license, i.e. both the conditions of the
-OpenSSL License and the original SSLeay license apply to the toolkit. See below
-for the actual license texts. Actually both licenses are BSD-style Open Source
-licenses. In case of any license issues related to OpenSSL please contact
-openssl-core@openssl.org.
-
-OpenSSL License
-===============
-
----------------
-
-====================================================================
-Copyright (c) 1998-2008 The OpenSSL Project. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-  1. Redistributions of source code must retain the above copyright notice, this
-    list of conditions and the following disclaimer.
-
-  2.  Redistributions in binary form must reproduce the above copyright notice,
-    this list of conditions and the following disclaimer in the documentation
-    and/or other materials provided with the distribution.
-
-  3. All advertising materials mentioning features or use of this software must
-    display the following acknowledgment:
-
-      "This product includes software developed by the OpenSSL Project for use in
-      the OpenSSL Toolkit. (http://www.openssl.org/)"
-
-  4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
-    endorse or promote products derived from this software without prior written
-    permission. For written permission, please contact openssl-core@openssl.org.
-
-  5. Products derived from this software may not be called "OpenSSL" nor may
-    "OpenSSL" appear in their names without prior written permission of the
-    OpenSSL Project.
-
-  6.  Redistributions of any form whatsoever must retain the following
-    acknowledgment:
-
-      "This product includes software developed by the OpenSSL Project for use in
-      the OpenSSL Toolkit (http://www.openssl.org/)"
-
-THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT "AS IS" AND ANY EXPRESSED OR
-IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
-SHALL THE OpenSSL PROJECT OR ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
-INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
-WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
-OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGE.
-====================================================================
-
-This product includes cryptographic software written by Eric Young
-(eay@cryptsoft.com). This product includes software written by Tim Hudson
-(tjh@cryptsoft.com).
-
- 
-
-Original SSLeay License
-=======================
-
------------------------
-
-Copyright (C) 1995-1998 Eric Young (eay@cryptsoft.com)
-All rights reserved.
-
-This package is an SSL implementation written by Eric Young (eay@cryptsoft.com).
-The implementation was written so as to conform with Netscapes SSL.
-
-This library is free for commercial and non-commercial use as long as the
-following conditions are aheared to. The following conditions apply to all code
-found in this distribution, be it the RC4, RSA, lhash, DES, etc., code; not just
-the SSL code. The SSL documentation included with this distribution is covered by
-the same copyright terms except that the holder is Tim Hudson
-(tjh@cryptsoft.com). Copyright remains Eric Young's, and as such any Copyright
-notices in the code are not to be removed.
-If this package is used in a product, Eric Young should be given attribution as
-the author of the parts of the library used.
-This can be in the form of a textual message at program startup or in
-documentation (online or textual) provided with the package.
-
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-  1. Redistributions of source code must retain the copyright notice, this list
-    of conditions and the following disclaimer.
-
-  2.  Redistributions in binary form must reproduce the above copyright notice,
-    this list of conditions and the following disclaimer in the documentation
-    and/or other materials provided with the distribution.
-
-  3. All advertising materials mentioning features or use of this software must
-    display the following acknowledgement:
-
-      "This product includes cryptographic software written by Eric Young
-      (eay@cryptsoft.com)"
-
-    The word 'cryptographic' can be left out if the rouines from the library
-    being used are not cryptographic related :-).
-
-  4.  If you include any Windows specific code (or a derivative thereof) from the
-    apps directory (application code) you must include an acknowledgement: "This
-    product includes software written by Tim Hudson (tjh@cryptsoft.com)"
-
-THIS SOFTWARE IS PROVIDED BY ERIC YOUNG "AS IS" AND ANY EXPRESS OR IMPLIED
-WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
-SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
-BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
-IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-SUCH DAMAGE.
-
-The licence and distribution terms for any publically available version or
-derivative of this code cannot be changed. i.e. this code cannot simply be copied
-and put under another distribution licence [including the GNU Public Licence.]
-
----
-
 PSC Product License
-(Habitat core_hab-cc-wrapper 1.0.0, Habitat core_hab-ld-wrapper 1.0.0)
+(Habitat core_hab-ld-wrapper 1.0.0)
 
 See Progress License
 
@@ -6973,7 +7780,7 @@ Public domain code is not subject to any license.
 ---
 
 The Unlicense
-(BurntSushi/byteorder 1.5.0, BurntSushi/termcolor 1.4.1, BurntSushi/walkdir 2.5.0, rust-aho-corasick 1.1.3)
+(BurntSushi/same-file 1.0.6, BurntSushi/termcolor 1.4.1, rust-aho-corasick 1.1.3)
 
 The Unlicense
 =============
@@ -7003,7 +7810,7 @@ For more information, please refer to http://unlicense.org/
 ---
 
 Unicode License Agreement - Data Files and Software (2016)
-(unicode-org/icu4x 0.1.2)
+(potential_utf 0.1.2)
 
 UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
 =========================================================
@@ -7063,7 +7870,7 @@ holder.
 ---
 
 Unicode License v3
-(Habitat core_icu 74.2, icu_normalizer 2.0.0, icu_provider 2.0.0, litemap 0.8.0, tinystr 0.8.1, unicode-ident 1.0.18, unicode-org/icu4x 0.1.6, unicode-org/icu4x 0.2.2, unicode-org/icu4x 2.0.0, unicode-org/icu4x 2.0.1, writeable 0.6.1, yoke 0.8.0, yoke-derive 0.8.0, zerovec 0.11.4, zerovec-derive 0.11.1)
+(Habitat core_icu 74.2, icu_collections 2.0.0, icu_locale_core 2.0.0, icu_normalizer 2.0.0, icu_normalizer_data 2.0.0, icu_properties 2.0.1, icu_properties_data 2.0.1, icu_provider 2.0.0, litemap 0.8.0, tinystr 0.8.1, unicode-ident 1.0.18, writeable 0.6.1, yoke 0.8.0, yoke-derive 0.8.0, zerofrom 0.1.6, zerofrom-derive 0.1.6, zerotrie 0.2.2, zerovec 0.11.4, zerovec-derive 0.11.1)
 
 UNICODE LICENSE V3
 
@@ -7176,7 +7983,7 @@ VIM LICENSE
 ---
 
 zlib License
-(foldhash 0.1.5, foldhash 0.2.0, Habitat core_zlib 1.3.1, remram44/adler32-rs 1.2.0, zlib-rs 0.6.0)
+(foldhash 0.1.5, foldhash 0.2.0, Habitat core_zlib 1.3.1, remram44/adler32-rs 1.2.0, zlib-rs 0.6.8)
 
 The zlib/libpng License
 =======================
