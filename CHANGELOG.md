@@ -1,16 +1,17 @@
 # Habitat CHANGELOG
 
-<!-- latest_release 2.2.27 -->
-## [2.2.27](https://github.com/habitat-sh/habitat/tree/2.2.27) (2026-12-20)
+<!-- latest_release 2.2.28 -->
+## [2.2.28](https://github.com/habitat-sh/habitat/tree/2.2.28) (2026-12-31)
 
 #### Merged Pull Requests
-- fixing an e2e test [#10728](https://github.com/habitat-sh/habitat/pull/10728) ([mwrock](https://github.com/mwrock))
+- bump field-offset to 0.3.8 [#10736](https://github.com/habitat-sh/habitat/pull/10736) ([mwrock](https://github.com/mwrock))
 <!-- latest_release -->
 
 <!-- release_rollup since=2.1.23-->
 ### Changes since 2.1.23 release
 
 #### Merged Pull Requests
+- bump field-offset to 0.3.8 [#10736](https://github.com/habitat-sh/habitat/pull/10736) ([mwrock](https://github.com/mwrock)) <!-- 2.2.28 -->
 - fixing an e2e test [#10728](https://github.com/habitat-sh/habitat/pull/10728) ([mwrock](https://github.com/mwrock)) <!-- 2.2.27 -->
 - Bump actix-http from 3.22.2 to 3.22.3 [#10720](https://github.com/habitat-sh/habitat/pull/10720) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.26 -->
 - Bump rcgen from 0.14.11 to 0.14.12 [#10724](https://github.com/habitat-sh/habitat/pull/10724) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 2.2.26 -->
